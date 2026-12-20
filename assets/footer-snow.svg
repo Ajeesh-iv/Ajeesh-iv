@@ -1,8 +1,8 @@
-<svg width="900" height="165" viewBox="0 0 900 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="185" viewBox="0 0 900 185" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     
     <clipPath id="footClip">
-      <rect x="0" y="0" width="900" height="165" rx="16"/>
+      <rect x="0" y="0" width="900" height="185" rx="16"/>
     </clipPath>
     <linearGradient id="arcticBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070b14"/>
@@ -10,19 +10,19 @@
       <stop offset="100%" stop-color="#0a1220"/>
     </linearGradient>
     <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="65%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+      <stop offset="58%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.86"/>
     </linearGradient>
     <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
@@ -31,50 +31,108 @@
     </radialGradient>
     <linearGradient id="footAurora" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
     @keyframes snowFallA {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      10%  { opacity: 0.95; }
-      50%  { transform: translate(13px, 97px); opacity: 0.9; }
-      90%  { opacity: 0.92; }
-      100% { transform: translate(-8px, 195px); opacity: 0; }
+      10%  { opacity: 0.92; }
+      50%  { transform: translate(13px, 107px); opacity: 0.85; }
+      90%  { opacity: 0.88; }
+      100% { transform: translate(-8px, 215px); opacity: 0; }
     }
     @keyframes snowFallB {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      12%  { opacity: 0.85; }
-      50%  { transform: translate(-14px, 97px); opacity: 0.78; }
-      88%  { opacity: 0.82; }
-      100% { transform: translate(9px, 195px); opacity: 0; }
+      12%  { opacity: 0.82; }
+      50%  { transform: translate(-14px, 107px); opacity: 0.76; }
+      88%  { opacity: 0.8; }
+      100% { transform: translate(9px, 215px); opacity: 0; }
     }
     @keyframes crystalSpin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
     @keyframes frostTwinkle {
-      0%, 100% { opacity: 0.3; transform: scale(0.75); }
-      50%      { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.32; transform: scale(0.75); }
+      50%      { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes bulbGlowA {
+      0%, 100% { opacity: 0.48; }
+      50%      { opacity: 1; }
+    }
+    @keyframes bulbGlowB {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
     }
     .sf-a { animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }
     .sf-b { animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }
     .sf-spin { animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }
     .twinkle { animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+    .bulb-a { animation: bulbGlowA 2.2s ease-in-out var(--dl, 0s) infinite; }
+    .bulb-b { animation: bulbGlowB 2.2s ease-in-out var(--dl, 0s) infinite; }
     @keyframes footerGlow {
       0%, 100% { opacity: 0.65; }
       50%      { opacity: 1; }
     }
     .f-glow { animation: footerGlow 4s ease-in-out infinite; }</style>
   <g clip-path="url(#footClip)">
-    <rect width="900" height="165" fill="url(#arcticBg)"/>
-    <path class="f-glow" d="M 0,105 Q 230,30 460,92 T 900,55 L 900,165 L 0,165 Z" fill="url(#footAurora)"/>
-    <path d="M 0,136 Q 210,110 450,134 T 900,124 L 900,165 L 0,165 Z" fill="#132038"/>
-    <path d="M 0,148 Q 270,130 560,148 T 900,140 L 900,165 L 0,165 Z" fill="#e0f2fe" opacity="0.18"/>
+    <rect width="900" height="185" fill="url(#arcticBg)"/>
+    <path class="f-glow" d="M 0,115 Q 230,40 460,102 T 900,65 L 900,185 L 0,185 Z" fill="url(#footAurora)"/>
+    <path d="M 0,148 Q 210,122 450,146 T 900,136 L 900,185 L 0,185 Z" fill="#132038"/>
 
-    <text x="450" y="58" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
-    <text x="450" y="86" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="12">CRAFTED BY AJEESH I V • CONNECTED TO Ajeesh-iv/Ajeesh-iv • WINTER 2026</text>
+    <!-- Cozy Snowy Christmas Houses + Pine Trees -->
+    
+  <g transform="translate(88, 126) scale(0.85)">
+    <rect x="-6" y="34" width="12" height="14" rx="2" fill="#78350f"/>
+    <polygon points="0,-42 -22,-10 22,-10" fill="#15803d"/>
+    <polygon points="0,-24 -28,12 28,12" fill="#166534"/>
+    <polygon points="0,-6 -34,36 34,36" fill="#14532d"/>
+    <!-- Snow on branches -->
+    <path d="M -14,-16 Q 0,-12 14,-16 L 10,-22 Q 0,-18 -10,-22 Z" fill="#e0f2fe" opacity="0.88"/>
+    <path d="M -21,4 Q 0,9 21,4 L 16,-2 Q 0,3 -16,-2 Z" fill="#e0f2fe" opacity="0.88"/>
+    <!-- Star Topper -->
+    <polygon class="twinkle" points="0,-54 3,-46 11,-46 5,-41 7,-33 0,-38 -7,-33 -5,-41 -11,-46 -3,-46" fill="#fbbf24"/>
+    <!-- Ornaments -->
+    <circle class="bulb-a" cx="-8" cy="-16" r="3" fill="#fb7185"/>
+    <circle class="bulb-b" cx="9" cy="-12" r="3" fill="#7dd3fc"/>
+    <circle class="bulb-a" cx="-13" cy="6" r="3.2" fill="#fbbf24"/>
+    <circle class="bulb-b" cx="6" cy="9" r="3.2" fill="#f472b6"/>
+    <circle class="bulb-a" cx="-18" cy="26" r="3.4" fill="#38bdf8"/>
+    <circle class="bulb-b" cx="15" cy="24" r="3.4" fill="#fb7185"/>
+    <circle class="bulb-a" cx="0" cy="20" r="3.2" fill="#fbbf24"/>
+  </g>
+    <g><rect x="122" y="146" width="20" height="16" rx="3" fill="#dc2626"/><rect x="120.5" y="143" width="23" height="6" rx="2" fill="#dc2626" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.8"/><rect x="129.8" y="143" width="4.4" height="19" fill="#fbbf24"/><rect x="122" y="152.7" width="20" height="3.5" fill="#fbbf24"/><circle cx="129.0" cy="141" r="3" fill="none" stroke="#fbbf24" stroke-width="1.8"/><circle cx="135.0" cy="141" r="3" fill="none" stroke="#fbbf24" stroke-width="1.8"/></g>
+    <g transform="translate(730, 118)">
+      <rect x="0" y="16" width="38" height="28" fill="#1e293b"/>
+      <polygon points="-5,16 19,-2 43,16" fill="#e0f2fe"/>
+      <rect x="8" y="24" width="9" height="9" rx="1" fill="#fde047"/>
+      <rect x="22" y="24" width="9" height="9" rx="1" fill="#fde047"/>
+    </g>
+    
+  <g transform="translate(812, 126) scale(0.88)">
+    <rect x="-6" y="34" width="12" height="14" rx="2" fill="#78350f"/>
+    <polygon points="0,-42 -22,-10 22,-10" fill="#15803d"/>
+    <polygon points="0,-24 -28,12 28,12" fill="#166534"/>
+    <polygon points="0,-6 -34,36 34,36" fill="#14532d"/>
+    <!-- Snow on branches -->
+    <path d="M -14,-16 Q 0,-12 14,-16 L 10,-22 Q 0,-18 -10,-22 Z" fill="#e0f2fe" opacity="0.88"/>
+    <path d="M -21,4 Q 0,9 21,4 L 16,-2 Q 0,3 -16,-2 Z" fill="#e0f2fe" opacity="0.88"/>
+    <!-- Star Topper -->
+    <polygon class="twinkle" points="0,-54 3,-46 11,-46 5,-41 7,-33 0,-38 -7,-33 -5,-41 -11,-46 -3,-46" fill="#fbbf24"/>
+    <!-- Ornaments -->
+    <circle class="bulb-a" cx="-8" cy="-16" r="3" fill="#fb7185"/>
+    <circle class="bulb-b" cx="9" cy="-12" r="3" fill="#7dd3fc"/>
+    <circle class="bulb-a" cx="-13" cy="6" r="3.2" fill="#fbbf24"/>
+    <circle class="bulb-b" cx="6" cy="9" r="3.2" fill="#f472b6"/>
+    <circle class="bulb-a" cx="-18" cy="26" r="3.4" fill="#38bdf8"/>
+    <circle class="bulb-b" cx="15" cy="24" r="3.4" fill="#fb7185"/>
+    <circle class="bulb-a" cx="0" cy="20" r="3.2" fill="#fbbf24"/>
+  </g>
+
+    <text x="450" y="76" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
+    <text x="450" y="104" text-anchor="middle" fill="#fecdd3" font-family="'Fira Code', monospace" font-size="12">MERRY CHRISTMAS &amp; HAPPY CODING • AJEESH I V • WINTER 2026</text>
 
     <g class="falling-snow" pointer-events="none">
   <g class="sf-a" style="--d:8.70s;--dl:-7.16s;" opacity="0.72"><g transform="translate(701,0)"><g class="sf-spin"><path d="M0,-3.7 L0,3.7 M-3.2,-1.9 L3.2,1.9 M-3.2,1.9 L3.2,-1.9" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
@@ -111,12 +169,19 @@
   <g class="sf-b" style="--d:10.15s;--dl:-2.70s;"><circle cx="572" cy="0" r="1.5" fill="#f0f9ff" opacity="0.78"/></g>
   </g>
     
-  <g class="corner-snow" pointer-events="none">
-    <g transform="translate(0,0) scale(1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(900,0) scale(-1.00,1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(0,165) scale(1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(900,165) scale(-1.00,1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+  <g class="full-snow-frame" pointer-events="none">
+    <!-- Full Top Snow Blanket + Icicles -->
+    <path d="M 0,0.0 L 0.0,31.5 Q 0.0,31.5 37.5,26.8 Q 75.0,22.0 112.5,19.2 Q 150.0,16.3 187.5,14.4 Q 225.0,12.5 262.5,13.3 Q 300.0,14.0 337.5,16.1 Q 375.0,18.1 412.5,17.9 Q 450.0,17.6 487.5,15.5 Q 525.0,13.4 562.5,13.1 Q 600.0,12.9 637.5,14.9 Q 675.0,17.0 712.5,17.7 Q 750.0,18.5 787.5,18.3 Q 825.0,18.1 862.5,23.2 L 900.0,28.3 L 900,0.0 Z" fill="#7dd3fc" opacity="0.28"/>
+    <path d="M 0,0.0 L 0.0,27.0 Q 0.0,27.0 37.5,22.3 Q 75.0,17.5 112.5,14.7 Q 150.0,11.8 187.5,9.9 Q 225.0,8.0 262.5,8.8 Q 300.0,9.5 337.5,11.6 Q 375.0,13.6 412.5,13.4 Q 450.0,13.1 487.5,11.0 Q 525.0,8.9 562.5,8.6 Q 600.0,8.4 637.5,10.4 Q 675.0,12.5 712.5,13.2 Q 750.0,14.0 787.5,13.8 Q 825.0,13.6 862.5,18.7 L 900.0,23.8 L 900,0.0 Z" fill="url(#snowCapGrad)"/>
+    <path d="M 72.0,15.5 Q 75.0,28.0 78.0,15.5 Z" fill="#bae6fd" opacity="0.72"/><path d="M 222.0,6.0 Q 225.0,15.0 228.0,6.0 Z" fill="#bae6fd" opacity="0.72"/><path d="M 372.0,11.6 Q 375.0,27.6 378.0,11.6 Z" fill="#bae6fd" opacity="0.72"/><path d="M 522.0,6.9 Q 525.0,19.4 528.0,6.9 Z" fill="#bae6fd" opacity="0.72"/><path d="M 672.0,10.5 Q 675.0,19.5 678.0,10.5 Z" fill="#bae6fd" opacity="0.72"/><path d="M 822.0,11.6 Q 825.0,27.6 828.0,11.6 Z" fill="#bae6fd" opacity="0.72"/>
+    <path d="M 42.0,16.5 L 87.3,20.0 L 132.7,20.9 L 178.0,18.4 L 223.3,18.5 L 268.7,20.9 L 314.0,20.0 L 359.3,16.6 L 404.7,20.1 L 450.0,20.9 L 495.3,18.4 L 540.7,18.6 L 586.0,20.9 L 631.3,19.9 L 676.7,16.7 L 722.0,20.1 L 767.3,20.8 L 812.7,18.3 L 858.0,18.6" stroke="#334155" stroke-width="1.1" fill="none" opacity="0.8"/><line x1="42.0" y1="16.5" x2="42.0" y2="20.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="22.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="22.5" r="2.7" fill="#fb7185"/><line x1="87.3" y1="20.0" x2="87.3" y2="24.0" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.35s" cx="87.3" cy="26.0" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.35s" cx="87.3" cy="26.0" r="2.7" fill="#fbbf24"/><line x1="132.7" y1="20.9" x2="132.7" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.70s" cx="132.7" cy="26.9" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.70s" cx="132.7" cy="26.9" r="2.7" fill="#4ade80"/><line x1="178.0" y1="18.4" x2="178.0" y2="22.4" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.05s" cx="178.0" cy="24.4" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.05s" cx="178.0" cy="24.4" r="2.7" fill="#38bdf8"/><line x1="223.3" y1="18.5" x2="223.3" y2="22.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.40s" cx="223.3" cy="24.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.40s" cx="223.3" cy="24.5" r="2.7" fill="#fb7185"/><line x1="268.7" y1="20.9" x2="268.7" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.00s" cx="268.7" cy="26.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.00s" cx="268.7" cy="26.9" r="2.7" fill="#fbbf24"/><line x1="314.0" y1="20.0" x2="314.0" y2="24.0" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.35s" cx="314.0" cy="26.0" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.35s" cx="314.0" cy="26.0" r="2.7" fill="#4ade80"/><line x1="359.3" y1="16.6" x2="359.3" y2="20.6" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.70s" cx="359.3" cy="22.6" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.70s" cx="359.3" cy="22.6" r="2.7" fill="#38bdf8"/><line x1="404.7" y1="20.1" x2="404.7" y2="24.1" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.05s" cx="404.7" cy="26.1" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.05s" cx="404.7" cy="26.1" r="2.7" fill="#fb7185"/><line x1="450.0" y1="20.9" x2="450.0" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.40s" cx="450.0" cy="26.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.40s" cx="450.0" cy="26.9" r="2.7" fill="#fbbf24"/><line x1="495.3" y1="18.4" x2="495.3" y2="22.4" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.00s" cx="495.3" cy="24.4" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.00s" cx="495.3" cy="24.4" r="2.7" fill="#4ade80"/><line x1="540.7" y1="18.6" x2="540.7" y2="22.6" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.35s" cx="540.7" cy="24.6" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.35s" cx="540.7" cy="24.6" r="2.7" fill="#38bdf8"/><line x1="586.0" y1="20.9" x2="586.0" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.70s" cx="586.0" cy="26.9" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.70s" cx="586.0" cy="26.9" r="2.7" fill="#fb7185"/><line x1="631.3" y1="19.9" x2="631.3" y2="23.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.05s" cx="631.3" cy="25.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.05s" cx="631.3" cy="25.9" r="2.7" fill="#fbbf24"/><line x1="676.7" y1="16.7" x2="676.7" y2="20.7" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.40s" cx="676.7" cy="22.7" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.40s" cx="676.7" cy="22.7" r="2.7" fill="#4ade80"/><line x1="722.0" y1="20.1" x2="722.0" y2="24.1" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.00s" cx="722.0" cy="26.1" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.00s" cx="722.0" cy="26.1" r="2.7" fill="#38bdf8"/><line x1="767.3" y1="20.8" x2="767.3" y2="24.8" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.35s" cx="767.3" cy="26.8" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.35s" cx="767.3" cy="26.8" r="2.7" fill="#fb7185"/><line x1="812.7" y1="18.3" x2="812.7" y2="22.3" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.70s" cx="812.7" cy="24.3" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.70s" cx="812.7" cy="24.3" r="2.7" fill="#fbbf24"/>
+
+    <!-- Full Bottom Snowbank -->
+    <path d="M 0,185.0 L 0.0,149.5 Q 0.0,149.5 37.5,157.0 Q 75.0,164.5 112.5,167.8 Q 150.0,171.2 187.5,170.8 Q 225.0,170.3 262.5,168.5 Q 300.0,166.6 337.5,166.2 Q 375.0,165.8 412.5,167.5 Q 450.0,169.2 487.5,170.4 Q 525.0,171.5 562.5,170.3 Q 600.0,169.1 637.5,167.4 Q 675.0,165.8 712.5,166.2 Q 750.0,166.7 787.5,166.9 Q 825.0,167.1 862.5,161.1 L 900.0,155.1 L 900,185.0 Z" fill="#38bdf8" opacity="0.24"/>
+    <path d="M 0,185.0 L 0.0,154.0 Q 0.0,154.0 37.5,161.5 Q 75.0,169.0 112.5,172.3 Q 150.0,175.7 187.5,175.3 Q 225.0,174.8 262.5,173.0 Q 300.0,171.1 337.5,170.7 Q 375.0,170.3 412.5,172.0 Q 450.0,173.7 487.5,174.9 Q 525.0,176.0 562.5,174.8 Q 600.0,173.6 637.5,171.9 Q 675.0,170.3 712.5,170.7 Q 750.0,171.2 787.5,171.4 Q 825.0,171.6 862.5,165.6 L 900.0,159.6 L 900,185.0 Z" fill="url(#snowBankGrad)"/>
+    <path class="twinkle" style="--dl:-0.5s" d="M 28,177 L 28,171 M 25,174 L 31,174" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+    <path class="twinkle" style="--dl:-1.4s" d="M 872,177 L 872,171 M 869,174 L 875,174" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
   </g>
   </g>
-  <rect x="0.75" y="0.75" width="898.5" height="163.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="898.5" height="183.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>

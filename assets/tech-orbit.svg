@@ -1,8 +1,8 @@
-<svg width="900" height="275" viewBox="0 0 900 275" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="290" viewBox="0 0 900 290" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     
     <clipPath id="orbitClip">
-      <rect x="0" y="0" width="900" height="275" rx="16"/>
+      <rect x="0" y="0" width="900" height="290" rx="16"/>
     </clipPath>
     <linearGradient id="arcticBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070b14"/>
@@ -10,19 +10,19 @@
       <stop offset="100%" stop-color="#0a1220"/>
     </linearGradient>
     <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="65%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+      <stop offset="58%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.86"/>
     </linearGradient>
     <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
@@ -30,43 +30,58 @@
       <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
       <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#090f1d" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ringGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="ringGradB" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7dd3fc"/>
       <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
   </defs>
   <style>
     @keyframes snowFallA {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      10%  { opacity: 0.95; }
-      50%  { transform: translate(13px, 152px); opacity: 0.9; }
-      90%  { opacity: 0.92; }
-      100% { transform: translate(-8px, 305px); opacity: 0; }
+      10%  { opacity: 0.92; }
+      50%  { transform: translate(13px, 160px); opacity: 0.85; }
+      90%  { opacity: 0.88; }
+      100% { transform: translate(-8px, 320px); opacity: 0; }
     }
     @keyframes snowFallB {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      12%  { opacity: 0.85; }
-      50%  { transform: translate(-14px, 152px); opacity: 0.78; }
-      88%  { opacity: 0.82; }
-      100% { transform: translate(9px, 305px); opacity: 0; }
+      12%  { opacity: 0.82; }
+      50%  { transform: translate(-14px, 160px); opacity: 0.76; }
+      88%  { opacity: 0.8; }
+      100% { transform: translate(9px, 320px); opacity: 0; }
     }
     @keyframes crystalSpin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
     @keyframes frostTwinkle {
-      0%, 100% { opacity: 0.3; transform: scale(0.75); }
-      50%      { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.32; transform: scale(0.75); }
+      50%      { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes bulbGlowA {
+      0%, 100% { opacity: 0.48; }
+      50%      { opacity: 1; }
+    }
+    @keyframes bulbGlowB {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
     }
     .sf-a { animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }
     .sf-b { animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }
     .sf-spin { animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }
     .twinkle { animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+    .bulb-a { animation: bulbGlowA 2.2s ease-in-out var(--dl, 0s) infinite; }
+    .bulb-b { animation: bulbGlowB 2.2s ease-in-out var(--dl, 0s) infinite; }
     @keyframes spinCw  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes corePulse {
       0%, 100% { transform: scale(1); }
@@ -81,46 +96,52 @@
     .pill-anim { animation: pillPulse 3.6s ease-in-out var(--dl, 0s) infinite; }</style>
 
   <g clip-path="url(#orbitClip)">
-    <rect width="900" height="275" fill="url(#arcticBg)"/>
+    <rect width="900" height="290" fill="url(#arcticBg)"/>
 
-    <g transform="translate(192, 138)">
-      <circle cx="0" cy="0" r="112" fill="url(#orbitGlow)"/>
-
+    <g transform="translate(192, 148)">
+      <circle cx="0" cy="0" r="108" fill="url(#orbitGlow)"/>
       <g class="orbit-cw">
-        <circle cx="0" cy="0" r="95" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 7"/>
+        <circle cx="0" cy="0" r="92" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 7"/>
       </g>
 
       <g transform="rotate(-24)">
-        <path id="orbTrack1" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="2" fill="none" opacity="0.9"/>
-        <circle r="5" fill="#7dd3fc">
+        <path id="orbTrack1" d="M -98,0 A 98,33 0 1,0 98,0 A 98,33 0 1,0 -98,0 Z" stroke="url(#ringGradA)" stroke-width="2" fill="none" opacity="0.92"/>
+        <circle r="5" fill="#fb7185">
           <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
         </circle>
-        <circle r="4" fill="#f472b6">
+        <circle r="4.5" fill="#fbbf24">
           <animateMotion dur="5.5s" begin="-2.75s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
         </circle>
       </g>
 
       <g transform="rotate(32)">
-        <path id="orbTrack2" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="1.8" fill="none" opacity="0.8"/>
-        <circle r="4.5" fill="#4ade80">
+        <path id="orbTrack2" d="M -98,0 A 98,33 0 1,0 98,0 A 98,33 0 1,0 -98,0 Z" stroke="url(#ringGradB)" stroke-width="1.8" fill="none" opacity="0.85"/>
+        <circle r="4.8" fill="#4ade80">
           <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#orbTrack2"/></animateMotion>
+        </circle>
+        <circle r="4.2" fill="#7dd3fc">
+          <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#orbTrack2"/></animateMotion>
         </circle>
       </g>
 
       <g transform="rotate(86)">
-        <ellipse cx="0" cy="0" rx="85" ry="25" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <ellipse cx="0" cy="0" rx="82" ry="24" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
       </g>
 
       <g class="core-p">
-        <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.2"/>
-        <circle cx="0" cy="0" r="24" fill="#172554" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1"/>
+        <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#fbbf24" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="24" fill="#172554" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.2"/>
         <text x="0" y="6" text-anchor="middle" fill="#e0f2fe" font-family="'Fira Code', monospace" font-size="16" font-weight="700">&lt;/&gt;</text>
       </g>
     </g>
 
-    <line x1="362" y1="36" x2="362" y2="239" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="362" y1="46" x2="362" y2="246" stroke="#1e293b" stroke-width="1.5"/>
 
-    <g transform="translate(390, 35)"><path d="M 6,0 L 1,8 L 5,8 L 4,14 L 10,6 L 6,6 Z" fill="#7dd3fc"/></g><text x="408" y="46" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">CORE FRONTEND &amp; UI</text><rect class="pill-anim" style="--dl:-0.00s" x="390" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="403" cy="70" r="3.2" fill="#38bdf8"/><text x="413" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">React.js</text><rect class="pill-anim" style="--dl:-0.35s" x="488" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#7dd3fc" stroke-width="1.2"/><circle cx="501" cy="70" r="3.2" fill="#7dd3fc"/><text x="511" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Next.js</text><rect class="pill-anim" style="--dl:-0.70s" x="586" y="56" width="96" height="28" rx="8" fill="#131c2e" stroke="#60a5fa" stroke-width="1.2"/><circle cx="599" cy="70" r="3.2" fill="#60a5fa"/><text x="609" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">TypeScript</text><rect class="pill-anim" style="--dl:-1.05s" x="692" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="705" cy="70" r="3.2" fill="#a78bfa"/><text x="715" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Three.js</text><g transform="translate(390, 111)"><rect x="1" y="2" width="10" height="10" rx="2" stroke="#c4b5fd" stroke-width="1.4" fill="none"/><circle cx="6" cy="7" r="2" fill="#c4b5fd"/></g><text x="408" y="122" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">AI, MOBILE &amp; LANGUAGES</text><rect class="pill-anim" style="--dl:-1.40s" x="390" y="132" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="403" cy="146" r="3.2" fill="#a78bfa"/><text x="413" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Kotlin</text><rect class="pill-anim" style="--dl:-1.75s" x="488" y="132" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="501" cy="146" r="3.2" fill="#4ade80"/><text x="511" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Python</text><rect class="pill-anim" style="--dl:-2.10s" x="586" y="132" width="96" height="28" rx="8" fill="#131c2e" stroke="#f472b6" stroke-width="1.2"/><circle cx="599" cy="146" r="3.2" fill="#f472b6"/><text x="609" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">AI Prompts</text><rect class="pill-anim" style="--dl:-2.45s" x="692" y="132" width="96" height="28" rx="8" fill="#131c2e" stroke="#fb7185" stroke-width="1.2"/><circle cx="705" cy="146" r="3.2" fill="#fb7185"/><text x="715" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">HTML / CSS</text><g transform="translate(390, 187)"><path d="M 3,11 H 10 A 2.5,2.5 0 0,0 10,6 A 3.5,3.5 0 0,0 3.3,5.5 A 2.5,2.5 0 0,0 3,11 Z" fill="#5eead4"/></g><text x="408" y="198" fill="#5eead4" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">BACKEND, CLOUD &amp; WORKFLOW</text><rect class="pill-anim" style="--dl:-2.80s" x="390" y="208" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="403" cy="222" r="3.2" fill="#4ade80"/><text x="413" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Node.js</text><rect class="pill-anim" style="--dl:-3.15s" x="488" y="208" width="96" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="501" cy="222" r="3.2" fill="#38bdf8"/><text x="511" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">PostgreSQL</text><rect class="pill-anim" style="--dl:-3.50s" x="594" y="208" width="117" height="28" rx="8" fill="#131c2e" stroke="#fbbf24" stroke-width="1.2"/><circle cx="607" cy="222" r="3.2" fill="#fbbf24"/><text x="617" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Git / Actions</text><rect class="pill-anim" style="--dl:-3.85s" x="721" y="208" width="88" height="28" rx="8" fill="#131c2e" stroke="#2dd4bf" stroke-width="1.2"/><circle cx="734" cy="222" r="3.2" fill="#2dd4bf"/><text x="744" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Docker</text>
+    <g transform="translate(390, 47)"><path d="M 6,0 L 1,8 L 5,8 L 4,14 L 10,6 L 6,6 Z" fill="#7dd3fc"/></g><text x="408" y="58" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">CORE FRONTEND &amp; UI</text><rect class="pill-anim" style="--dl:-0.00s" x="390" y="68" width="88" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="403" cy="82" r="3.2" fill="#38bdf8"/><text x="413" y="86" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">React.js</text><rect class="pill-anim" style="--dl:-0.35s" x="488" y="68" width="88" height="28" rx="8" fill="#131c2e" stroke="#7dd3fc" stroke-width="1.2"/><circle cx="501" cy="82" r="3.2" fill="#7dd3fc"/><text x="511" y="86" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Next.js</text><rect class="pill-anim" style="--dl:-0.70s" x="586" y="68" width="96" height="28" rx="8" fill="#131c2e" stroke="#60a5fa" stroke-width="1.2"/><circle cx="599" cy="82" r="3.2" fill="#60a5fa"/><text x="609" y="86" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">TypeScript</text><rect class="pill-anim" style="--dl:-1.05s" x="692" y="68" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="705" cy="82" r="3.2" fill="#a78bfa"/><text x="715" y="86" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Three.js</text><g transform="translate(390, 121)"><rect x="1" y="2" width="10" height="10" rx="2" stroke="#c4b5fd" stroke-width="1.4" fill="none"/><circle cx="6" cy="7" r="2" fill="#c4b5fd"/></g><text x="408" y="132" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">AI, MOBILE &amp; LANGUAGES</text><rect class="pill-anim" style="--dl:-1.40s" x="390" y="142" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="403" cy="156" r="3.2" fill="#a78bfa"/><text x="413" y="160" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Kotlin</text><rect class="pill-anim" style="--dl:-1.75s" x="488" y="142" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="501" cy="156" r="3.2" fill="#4ade80"/><text x="511" y="160" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Python</text><rect class="pill-anim" style="--dl:-2.10s" x="586" y="142" width="96" height="28" rx="8" fill="#131c2e" stroke="#f472b6" stroke-width="1.2"/><circle cx="599" cy="156" r="3.2" fill="#f472b6"/><text x="609" y="160" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">AI Prompts</text><rect class="pill-anim" style="--dl:-2.45s" x="692" y="142" width="96" height="28" rx="8" fill="#131c2e" stroke="#fb7185" stroke-width="1.2"/><circle cx="705" cy="156" r="3.2" fill="#fb7185"/><text x="715" y="160" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">HTML / CSS</text><g transform="translate(390, 195)"><path d="M 3,11 H 10 A 2.5,2.5 0 0,0 10,6 A 3.5,3.5 0 0,0 3.3,5.5 A 2.5,2.5 0 0,0 3,11 Z" fill="#5eead4"/></g><text x="408" y="206" fill="#5eead4" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">BACKEND, CLOUD &amp; WORKFLOW</text><rect class="pill-anim" style="--dl:-2.80s" x="390" y="216" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="403" cy="230" r="3.2" fill="#4ade80"/><text x="413" y="234" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Node.js</text><rect class="pill-anim" style="--dl:-3.15s" x="488" y="216" width="96" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="501" cy="230" r="3.2" fill="#38bdf8"/><text x="511" y="234" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">PostgreSQL</text><rect class="pill-anim" style="--dl:-3.50s" x="594" y="216" width="117" height="28" rx="8" fill="#131c2e" stroke="#fbbf24" stroke-width="1.2"/><circle cx="607" cy="230" r="3.2" fill="#fbbf24"/><text x="617" y="234" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Git / Actions</text><rect class="pill-anim" style="--dl:-3.85s" x="721" y="216" width="88" height="28" rx="8" fill="#131c2e" stroke="#2dd4bf" stroke-width="1.2"/><circle cx="734" cy="230" r="3.2" fill="#2dd4bf"/><text x="744" y="234" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Docker</text>
+
+    <!-- Christmas Elements -->
+    <g transform="translate(842,260) scale(0.90)"><path d="M 0,0 Q -12,-8 -16,2 Q -8,8 0,0 Z" fill="#16a34a"/><path d="M 0,0 Q 12,-8 16,2 Q 8,8 0,0 Z" fill="#15803d"/><circle cx="-3" cy="1" r="3" fill="#ef4444"/><circle cx="3" cy="1" r="3" fill="#dc2626"/><circle cx="0" cy="-3" r="3" fill="#f43f5e"/></g>
+    <g><rect x="42" y="238" width="22" height="18" rx="3" fill="#dc2626"/><rect x="40.5" y="235" width="25" height="6" rx="2" fill="#dc2626" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.8"/><rect x="50.8" y="235" width="4.4" height="21" fill="#fde047"/><rect x="42" y="245.6" width="22" height="3.5" fill="#fde047"/><circle cx="50.0" cy="233" r="3" fill="none" stroke="#fde047" stroke-width="1.8"/><circle cx="56.0" cy="233" r="3" fill="none" stroke="#fde047" stroke-width="1.8"/></g>
 
     <g class="falling-snow" pointer-events="none">
   <g class="sf-a" style="--d:10.60s;--dl:-9.44s;" opacity="0.72"><g transform="translate(103,0)"><g class="sf-spin"><path d="M0,-3.7 L0,3.7 M-3.2,-1.9 L3.2,1.9 M-3.2,1.9 L3.2,-1.9" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
@@ -153,12 +174,19 @@
   <g class="sf-b" style="--d:6.29s;--dl:-5.92s;" opacity="0.76"><circle cx="28" cy="0" r="4.9" fill="url(#flakeGlow)"/><circle cx="28" cy="0" r="1.8" fill="#ffffff" opacity="0.88"/></g>
   </g>
     
-  <g class="corner-snow" pointer-events="none">
-    <g transform="translate(0,0) scale(1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(900,0) scale(-1.00,1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(0,275) scale(1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(900,275) scale(-1.00,1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+  <g class="full-snow-frame" pointer-events="none">
+    <!-- Full Top Snow Blanket + Icicles -->
+    <path d="M 0,0.0 L 0.0,31.5 Q 0.0,31.5 37.5,26.8 Q 75.0,22.0 112.5,19.2 Q 150.0,16.3 187.5,14.4 Q 225.0,12.5 262.5,13.3 Q 300.0,14.0 337.5,16.1 Q 375.0,18.1 412.5,17.9 Q 450.0,17.6 487.5,15.5 Q 525.0,13.4 562.5,13.1 Q 600.0,12.9 637.5,14.9 Q 675.0,17.0 712.5,17.7 Q 750.0,18.5 787.5,18.3 Q 825.0,18.1 862.5,23.2 L 900.0,28.3 L 900,0.0 Z" fill="#7dd3fc" opacity="0.28"/>
+    <path d="M 0,0.0 L 0.0,27.0 Q 0.0,27.0 37.5,22.3 Q 75.0,17.5 112.5,14.7 Q 150.0,11.8 187.5,9.9 Q 225.0,8.0 262.5,8.8 Q 300.0,9.5 337.5,11.6 Q 375.0,13.6 412.5,13.4 Q 450.0,13.1 487.5,11.0 Q 525.0,8.9 562.5,8.6 Q 600.0,8.4 637.5,10.4 Q 675.0,12.5 712.5,13.2 Q 750.0,14.0 787.5,13.8 Q 825.0,13.6 862.5,18.7 L 900.0,23.8 L 900,0.0 Z" fill="url(#snowCapGrad)"/>
+    <path d="M 72.0,15.5 Q 75.0,28.0 78.0,15.5 Z" fill="#bae6fd" opacity="0.72"/><path d="M 222.0,6.0 Q 225.0,15.0 228.0,6.0 Z" fill="#bae6fd" opacity="0.72"/><path d="M 372.0,11.6 Q 375.0,27.6 378.0,11.6 Z" fill="#bae6fd" opacity="0.72"/><path d="M 522.0,6.9 Q 525.0,19.4 528.0,6.9 Z" fill="#bae6fd" opacity="0.72"/><path d="M 672.0,10.5 Q 675.0,19.5 678.0,10.5 Z" fill="#bae6fd" opacity="0.72"/><path d="M 822.0,11.6 Q 825.0,27.6 828.0,11.6 Z" fill="#bae6fd" opacity="0.72"/>
+    <path d="M 42.0,16.5 L 87.3,20.0 L 132.7,20.9 L 178.0,18.4 L 223.3,18.5 L 268.7,20.9 L 314.0,20.0 L 359.3,16.6 L 404.7,20.1 L 450.0,20.9 L 495.3,18.4 L 540.7,18.6 L 586.0,20.9 L 631.3,19.9 L 676.7,16.7 L 722.0,20.1 L 767.3,20.8 L 812.7,18.3 L 858.0,18.6" stroke="#334155" stroke-width="1.1" fill="none" opacity="0.8"/><line x1="42.0" y1="16.5" x2="42.0" y2="20.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="22.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="22.5" r="2.7" fill="#fb7185"/><line x1="87.3" y1="20.0" x2="87.3" y2="24.0" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.35s" cx="87.3" cy="26.0" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.35s" cx="87.3" cy="26.0" r="2.7" fill="#fbbf24"/><line x1="132.7" y1="20.9" x2="132.7" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.70s" cx="132.7" cy="26.9" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.70s" cx="132.7" cy="26.9" r="2.7" fill="#4ade80"/><line x1="178.0" y1="18.4" x2="178.0" y2="22.4" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.05s" cx="178.0" cy="24.4" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.05s" cx="178.0" cy="24.4" r="2.7" fill="#38bdf8"/><line x1="223.3" y1="18.5" x2="223.3" y2="22.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.40s" cx="223.3" cy="24.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.40s" cx="223.3" cy="24.5" r="2.7" fill="#fb7185"/><line x1="268.7" y1="20.9" x2="268.7" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.00s" cx="268.7" cy="26.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.00s" cx="268.7" cy="26.9" r="2.7" fill="#fbbf24"/><line x1="314.0" y1="20.0" x2="314.0" y2="24.0" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.35s" cx="314.0" cy="26.0" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.35s" cx="314.0" cy="26.0" r="2.7" fill="#4ade80"/><line x1="359.3" y1="16.6" x2="359.3" y2="20.6" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.70s" cx="359.3" cy="22.6" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.70s" cx="359.3" cy="22.6" r="2.7" fill="#38bdf8"/><line x1="404.7" y1="20.1" x2="404.7" y2="24.1" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.05s" cx="404.7" cy="26.1" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.05s" cx="404.7" cy="26.1" r="2.7" fill="#fb7185"/><line x1="450.0" y1="20.9" x2="450.0" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.40s" cx="450.0" cy="26.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.40s" cx="450.0" cy="26.9" r="2.7" fill="#fbbf24"/><line x1="495.3" y1="18.4" x2="495.3" y2="22.4" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.00s" cx="495.3" cy="24.4" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.00s" cx="495.3" cy="24.4" r="2.7" fill="#4ade80"/><line x1="540.7" y1="18.6" x2="540.7" y2="22.6" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.35s" cx="540.7" cy="24.6" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.35s" cx="540.7" cy="24.6" r="2.7" fill="#38bdf8"/><line x1="586.0" y1="20.9" x2="586.0" y2="24.9" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.70s" cx="586.0" cy="26.9" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.70s" cx="586.0" cy="26.9" r="2.7" fill="#fb7185"/><line x1="631.3" y1="19.9" x2="631.3" y2="23.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.05s" cx="631.3" cy="25.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.05s" cx="631.3" cy="25.9" r="2.7" fill="#fbbf24"/><line x1="676.7" y1="16.7" x2="676.7" y2="20.7" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.40s" cx="676.7" cy="22.7" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.40s" cx="676.7" cy="22.7" r="2.7" fill="#4ade80"/><line x1="722.0" y1="20.1" x2="722.0" y2="24.1" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.00s" cx="722.0" cy="26.1" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.00s" cx="722.0" cy="26.1" r="2.7" fill="#38bdf8"/><line x1="767.3" y1="20.8" x2="767.3" y2="24.8" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.35s" cx="767.3" cy="26.8" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.35s" cx="767.3" cy="26.8" r="2.7" fill="#fb7185"/><line x1="812.7" y1="18.3" x2="812.7" y2="22.3" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.70s" cx="812.7" cy="24.3" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.70s" cx="812.7" cy="24.3" r="2.7" fill="#fbbf24"/>
+
+    <!-- Full Bottom Snowbank -->
+    <path d="M 0,290.0 L 0.0,255.5 Q 0.0,255.5 37.5,263.0 Q 75.0,270.5 112.5,273.8 Q 150.0,277.2 187.5,276.8 Q 225.0,276.3 262.5,274.5 Q 300.0,272.6 337.5,272.2 Q 375.0,271.8 412.5,273.5 Q 450.0,275.2 487.5,276.4 Q 525.0,277.5 562.5,276.3 Q 600.0,275.1 637.5,273.4 Q 675.0,271.8 712.5,272.2 Q 750.0,272.7 787.5,272.9 Q 825.0,273.1 862.5,267.1 L 900.0,261.1 L 900,290.0 Z" fill="#38bdf8" opacity="0.24"/>
+    <path d="M 0,290.0 L 0.0,260.0 Q 0.0,260.0 37.5,267.5 Q 75.0,275.0 112.5,278.3 Q 150.0,281.7 187.5,281.3 Q 225.0,280.8 262.5,279.0 Q 300.0,277.1 337.5,276.7 Q 375.0,276.3 412.5,278.0 Q 450.0,279.7 487.5,280.9 Q 525.0,282.0 562.5,280.8 Q 600.0,279.6 637.5,277.9 Q 675.0,276.3 712.5,276.7 Q 750.0,277.2 787.5,277.4 Q 825.0,277.6 862.5,271.6 L 900.0,265.6 L 900,290.0 Z" fill="url(#snowBankGrad)"/>
+    <path class="twinkle" style="--dl:-0.5s" d="M 28,282 L 28,276 M 25,279 L 31,279" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+    <path class="twinkle" style="--dl:-1.4s" d="M 872,282 L 872,276 M 869,279 L 875,279" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
   </g>
   </g>
-  <rect x="0.75" y="0.75" width="898.5" height="273.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="898.5" height="288.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>

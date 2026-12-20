@@ -202,12 +202,9 @@
 <br />
 
 <div align="center">
-  <img src="./assets/snake-banner.svg" width="100%" alt="Snowy Contribution Snake Banner" />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake-dark.svg" width="100%" />
-  </picture>
+  <a href="https://github.com/Ajeesh-iv">
+    <img src="./assets/winter-snake.svg" width="100%" alt="Winter Christmas Contribution Snake" />
+  </a>
 </div>
 
 <div align="center">

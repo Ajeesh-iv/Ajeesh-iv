@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate fully animated, snowy, GitHub-safe SVG profile cards for Ajeesh-iv."""
+"""Generate fully animated, snowy Christmas & Winter GitHub profile SVGs for Ajeesh-iv."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -50,7 +51,7 @@ FALLBACK_DATA: dict[str, Any] = {
         ("Python", 1.1, "#4ade80"),
     ],
     "recent_repos": [
-        {"name": "Ajeesh-iv", "lang": "SVG / Actions", "pushed": "Today", "desc": "Animated Winter Profile"},
+        {"name": "Ajeesh-iv", "lang": "SVG / Actions", "pushed": "Today", "desc": "Winter Christmas Profile"},
         {"name": "typing-game-", "lang": "TypeScript", "pushed": "Dec 15", "desc": "Interactive typing speed app"},
         {"name": "amal-reminder-agent", "lang": "Python", "pushed": "Dec 11", "desc": "Smart ERP task agent"},
     ],
@@ -215,19 +216,19 @@ def snow_shared_defs(w: int, h: int, clip_id: str = "cardClip", rx: int = 16) ->
       <stop offset="100%" stop-color="#0a1220"/>
     </linearGradient>
     <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="65%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+      <stop offset="58%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.86"/>
     </linearGradient>
     <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
@@ -242,16 +243,16 @@ def snow_shared_css(h: int) -> str:
     return f"""
     @keyframes snowFallA {{
       0%   {{ transform: translate(0px, -18px); opacity: 0; }}
-      10%  {{ opacity: 0.95; }}
-      50%  {{ transform: translate(13px, {mid}px); opacity: 0.9; }}
-      90%  {{ opacity: 0.92; }}
+      10%  {{ opacity: 0.92; }}
+      50%  {{ transform: translate(13px, {mid}px); opacity: 0.85; }}
+      90%  {{ opacity: 0.88; }}
       100% {{ transform: translate(-8px, {travel}px); opacity: 0; }}
     }}
     @keyframes snowFallB {{
       0%   {{ transform: translate(0px, -18px); opacity: 0; }}
-      12%  {{ opacity: 0.85; }}
-      50%  {{ transform: translate(-14px, {mid}px); opacity: 0.78; }}
-      88%  {{ opacity: 0.82; }}
+      12%  {{ opacity: 0.82; }}
+      50%  {{ transform: translate(-14px, {mid}px); opacity: 0.76; }}
+      88%  {{ opacity: 0.8; }}
       100% {{ transform: translate(9px, {travel}px); opacity: 0; }}
     }}
     @keyframes crystalSpin {{
@@ -259,13 +260,23 @@ def snow_shared_css(h: int) -> str:
       to   {{ transform: rotate(360deg); }}
     }}
     @keyframes frostTwinkle {{
-      0%, 100% {{ opacity: 0.3; transform: scale(0.75); }}
-      50%      {{ opacity: 1; transform: scale(1.2); }}
+      0%, 100% {{ opacity: 0.32; transform: scale(0.75); }}
+      50%      {{ opacity: 1; transform: scale(1.18); }}
+    }}
+    @keyframes bulbGlowA {{
+      0%, 100% {{ opacity: 0.48; }}
+      50%      {{ opacity: 1; }}
+    }}
+    @keyframes bulbGlowB {{
+      0%, 100% {{ opacity: 1; }}
+      50%      {{ opacity: 0.45; }}
     }}
     .sf-a {{ animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }}
     .sf-b {{ animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }}
     .sf-spin {{ animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }}
-    .twinkle {{ animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }}"""
+    .twinkle {{ animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }}
+    .bulb-a {{ animation: bulbGlowA 2.2s ease-in-out var(--dl, 0s) infinite; }}
+    .bulb-b {{ animation: bulbGlowB 2.2s ease-in-out var(--dl, 0s) infinite; }}"""
 
 
 def falling_snow_layer(w: int, h: int, seed: int, count: int = 28) -> str:
@@ -307,51 +318,237 @@ def falling_snow_layer(w: int, h: int, seed: int, count: int = 28) -> str:
     return "\n  ".join(parts)
 
 
-def corner_snow_layer(w: int, h: int, scale: float = 1.0) -> str:
-    """Render soft drifted snow caps, icicles, and sparkles in all 4 corners."""
-    s = scale
-    top_cap = (
-        '<path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" '
-        'fill="#7dd3fc" opacity="0.3"/>'
-        '<path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" '
-        'fill="url(#snowCapGrad)"/>'
-        '<path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/>'
-        '<path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/>'
-        '<path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/>'
-        '<circle cx="22" cy="7" r="1.5" fill="#ffffff"/>'
-        '<path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>'
-    )
-    bottom_bank = (
-        '<path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" '
-        'fill="#38bdf8" opacity="0.28"/>'
-        '<path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" '
-        'fill="url(#snowBankGrad)"/>'
-        '<path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/>'
-        '<circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/>'
-        '<circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/>'
-        '<path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>'
-    )
+def full_snow_frame_layer(
+    w: int,
+    h: int,
+    scale: float = 1.0,
+    show_lights: bool = True,
+    top_thick: float = 12.0,
+    bot_thick: float = 11.0,
+) -> str:
+    """Render continuous snow across the ENTIRE top & bottom edges, corner snowdrifts, icicles, and Christmas string lights."""
+    # Build smooth undulating full-width top snow wave
+    steps = max(8, w // 70)
+    dx = w / steps
+    top_pts = []
+    bot_pts = []
+    icicles = []
+    for i in range(steps + 1):
+        x = i * dx
+        # Thicker near both corners, gentler wave across middle
+        edge_dist = min(x, w - x)
+        corner_boost = max(0.0, 1.0 - edge_dist / (95.0 * scale))
+        ty = top_thick + corner_boost * (16.0 * scale) + math.sin(i * 1.45) * 3.2
+        by = h - (bot_thick + corner_boost * (16.0 * scale) + math.cos(i * 1.35) * 3.0)
+        top_pts.append((x, ty))
+        bot_pts.append((x, by))
+        if 0 < i < steps and i % 2 == 1 and top_thick >= 7:
+            ih = 7.0 + (i % 3) * 3.5
+            icicles.append(
+                f'<path d="M {x-3:.1f},{ty-2:.1f} Q {x:.1f},{ty+ih:.1f} {x+3:.1f},{ty-2:.1f} Z" '
+                f'fill="#bae6fd" opacity="0.72"/>'
+            )
+
+    def wave_path(pts: list[tuple[float, float]], base_y: float) -> str:
+        d = [f"M 0,{base_y:.1f} L {pts[0][0]:.1f},{pts[0][1]:.1f}"]
+        for idx in range(len(pts) - 1):
+            x0, y0 = pts[idx]
+            x1, y1 = pts[idx + 1]
+            mx = (x0 + x1) / 2
+            my = (y0 + y1) / 2
+            d.append(f"Q {x0:.1f},{y0:.1f} {mx:.1f},{my:.1f}")
+        d.append(f"L {pts[-1][0]:.1f},{pts[-1][1]:.1f} L {w},{base_y:.1f} Z")
+        return " ".join(d)
+
+    top_shadow_pts = [(x, y + 4.5) for x, y in top_pts]
+    bot_shadow_pts = [(x, y - 4.5) for x, y in bot_pts]
+
+    lights_svg = ""
+    if show_lights:
+        wire_pts = []
+        bulbs = []
+        bulb_colors = ["#fb7185", "#fbbf24", "#4ade80", "#38bdf8"]
+        n_bulbs = max(6, w // 48)
+        bx_step = (w - 84) / n_bulbs
+        for k in range(n_bulbs + 1):
+            bx = 42 + k * bx_step
+            sag = 4.5 * abs(math.sin(k * 0.9))
+            by = top_thick + 5.5 + sag
+            wire_pts.append((bx, by))
+            if k < n_bulbs:
+                col = bulb_colors[k % len(bulb_colors)]
+                cls = "bulb-a" if k % 2 == 0 else "bulb-b"
+                dl = -0.35 * (k % 5)
+                bulbs.append(
+                    f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{bx:.1f}" y2="{by+4:.1f}" stroke="#475569" stroke-width="1"/>'
+                    f'<circle class="{cls}" style="--dl:{dl:.2f}s" cx="{bx:.1f}" cy="{by+6:.1f}" r="5.2" fill="{col}" opacity="0.26"/>'
+                    f'<circle class="{cls}" style="--dl:{dl:.2f}s" cx="{bx:.1f}" cy="{by+6:.1f}" r="2.7" fill="{col}"/>'
+                )
+        wire_d = "M " + " L ".join(f"{px:.1f},{py:.1f}" for px, py in wire_pts)
+        lights_svg = (
+            f'<path d="{wire_d}" stroke="#334155" stroke-width="1.1" fill="none" opacity="0.8"/>'
+            + "".join(bulbs)
+        )
+
     return f"""
-  <g class="corner-snow" pointer-events="none">
-    <g transform="translate(0,0) scale({s:.2f})">{top_cap}</g>
-    <g transform="translate({w},0) scale({-s:.2f},{s:.2f})">{top_cap}</g>
-    <g transform="translate(0,{h}) scale({s:.2f})">{bottom_bank}</g>
-    <g transform="translate({w},{h}) scale({-s:.2f},{s:.2f})">{bottom_bank}</g>
+  <g class="full-snow-frame" pointer-events="none">
+    <!-- Full Top Snow Blanket + Icicles -->
+    <path d="{wave_path(top_shadow_pts, 0)}" fill="#7dd3fc" opacity="0.28"/>
+    <path d="{wave_path(top_pts, 0)}" fill="url(#snowCapGrad)"/>
+    {''.join(icicles)}
+    {lights_svg}
+
+    <!-- Full Bottom Snowbank -->
+    <path d="{wave_path(bot_shadow_pts, h)}" fill="#38bdf8" opacity="0.24"/>
+    <path d="{wave_path(bot_pts, h)}" fill="url(#snowBankGrad)"/>
+    <path class="twinkle" style="--dl:-0.5s" d="M 28,{h-8} L 28,{h-14} M 25,{h-11} L 31,{h-11}" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+    <path class="twinkle" style="--dl:-1.4s" d="M {w-28},{h-8} L {w-28},{h-14} M {w-31},{h-11} L {w-25},{h-11}" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
   </g>"""
 
 
+def draw_santa_claus(cx: int, cy: int) -> str:
+    """Crisp animated Christmas Grandpa (Santa Claus) with gift sack & waving hand."""
+    return f"""
+  <g transform="translate({cx}, {cy})">
+    <g class="santa-bob">
+      <!-- Toy Sack Behind Shoulder -->
+      <ellipse cx="-24" cy="14" rx="18" ry="24" fill="#991b1b" stroke="#fca5a5" stroke-opacity="0.4" stroke-width="1.2" transform="rotate(-14 -24 14)"/>
+      <path d="M -30,-6 L -22,-14 L -16,-6 Z" fill="#b91c1c"/>
+      <rect x="-28" y="-8" width="12" height="3" rx="1.5" fill="#fbbf24"/>
+
+      <!-- Boots -->
+      <ellipse cx="-11" cy="52" rx="10" ry="6" fill="#0f172a"/>
+      <ellipse cx="11" cy="52" rx="10" ry="6" fill="#0f172a"/>
+
+      <!-- Red Velvet Coat & Fluffy Fur Hem -->
+      <path d="M -26,46 Q -28,10 -15,0 L 15,0 Q 28,10 26,46 Z" fill="#dc2626" stroke="#fecaca" stroke-opacity="0.35" stroke-width="1"/>
+      <rect x="-28" y="41" width="56" height="9" rx="4.5" fill="#f8fafc"/>
+      <!-- Black Belt + Gold Buckle -->
+      <rect x="-25" y="23" width="50" height="7" rx="2" fill="#0f172a"/>
+      <rect x="-7" y="21.5" width="14" height="10" rx="2" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+
+      <!-- Left Arm Resting -->
+      <path d="M -21,8 Q -31,20 -24,28" stroke="#dc2626" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="-24" cy="29" r="5" fill="#f8fafc"/>
+
+      <!-- Right Waving Arm -->
+      <g class="santa-wave" transform="translate(18, 8)">
+        <path d="M 0,0 Q 15,-8 21,-22" stroke="#dc2626" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="21" cy="-22" r="5.5" fill="#f8fafc"/>
+        <circle cx="22" cy="-24" r="4.5" fill="#16a34a"/>
+      </g>
+
+      <!-- Head & Rosy Face -->
+      <circle cx="0" cy="-14" r="16" fill="#fed7aa"/>
+      <circle cx="-7" cy="-12" r="3" fill="#fb7185" opacity="0.55"/>
+      <circle cx="7" cy="-12" r="3" fill="#fb7185" opacity="0.55"/>
+      <!-- Glasses & Eyes -->
+      <circle cx="-5.5" cy="-16" r="4.2" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+      <circle cx="5.5" cy="-16" r="4.2" fill="none" stroke="#fbbf24" stroke-width="1.3"/>
+      <line x1="-1.3" y1="-16" x2="1.3" y2="-16" stroke="#fbbf24" stroke-width="1.2"/>
+      <circle cx="-5.5" cy="-16" r="1.6" fill="#0f172a"/>
+      <circle cx="5.5" cy="-16" r="1.6" fill="#0f172a"/>
+      <circle cx="0" cy="-12" r="2.2" fill="#f43f5e"/>
+
+      <!-- Fluffy White Beard & Mustache -->
+      <path d="M -16,-11 C -19,6 -9,18 0,18 C 9,18 19,6 16,-11 C 11,-5 5,-3 0,-4 C -5,-3 -11,-5 -16,-11 Z" fill="#ffffff"/>
+      <path d="M -12,-9 Q -5,-5 0,-9 Q 5,-5 12,-9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.6"/>
+
+      <!-- Santa Hat -->
+      <path d="M -16,-22 Q -2,-44 17,-26 L 23,-14 Q 15,-12 13,-18 Q 2,-24 -16,-22 Z" fill="#dc2626"/>
+      <rect x="-18" y="-26" width="35" height="7.5" rx="3.75" fill="#ffffff"/>
+      <circle cx="24" cy="-13" r="5" fill="#ffffff"/>
+    </g>
+  </g>"""
+
+
+def draw_christmas_tree(cx: int, cy: int, scale: float = 1.0) -> str:
+    return f"""
+  <g transform="translate({cx}, {cy}) scale({scale:.2f})">
+    <rect x="-6" y="34" width="12" height="14" rx="2" fill="#78350f"/>
+    <polygon points="0,-42 -22,-10 22,-10" fill="#15803d"/>
+    <polygon points="0,-24 -28,12 28,12" fill="#166534"/>
+    <polygon points="0,-6 -34,36 34,36" fill="#14532d"/>
+    <!-- Snow on branches -->
+    <path d="M -14,-16 Q 0,-12 14,-16 L 10,-22 Q 0,-18 -10,-22 Z" fill="#e0f2fe" opacity="0.88"/>
+    <path d="M -21,4 Q 0,9 21,4 L 16,-2 Q 0,3 -16,-2 Z" fill="#e0f2fe" opacity="0.88"/>
+    <!-- Star Topper -->
+    <polygon class="twinkle" points="0,-54 3,-46 11,-46 5,-41 7,-33 0,-38 -7,-33 -5,-41 -11,-46 -3,-46" fill="#fbbf24"/>
+    <!-- Ornaments -->
+    <circle class="bulb-a" cx="-8" cy="-16" r="3" fill="#fb7185"/>
+    <circle class="bulb-b" cx="9" cy="-12" r="3" fill="#7dd3fc"/>
+    <circle class="bulb-a" cx="-13" cy="6" r="3.2" fill="#fbbf24"/>
+    <circle class="bulb-b" cx="6" cy="9" r="3.2" fill="#f472b6"/>
+    <circle class="bulb-a" cx="-18" cy="26" r="3.4" fill="#38bdf8"/>
+    <circle class="bulb-b" cx="15" cy="24" r="3.4" fill="#fb7185"/>
+    <circle class="bulb-a" cx="0" cy="20" r="3.2" fill="#fbbf24"/>
+  </g>"""
+
+
+def draw_gift_box(x: int, y: int, w: int = 24, h: int = 20, box_col: str = "#e11d48", rib_col: str = "#fbbf24") -> str:
+    cx = x + w / 2
+    return (
+        f'<g>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{box_col}"/>'
+        f'<rect x="{x-1.5}" y="{y-3}" width="{w+3}" height="6" rx="2" fill="{box_col}" stroke="#ffffff" stroke-opacity="0.25" stroke-width="0.8"/>'
+        f'<rect x="{cx-2.2:.1f}" y="{y-3}" width="4.4" height="{h+3}" fill="{rib_col}"/>'
+        f'<rect x="{x}" y="{y+h*0.42:.1f}" width="{w}" height="3.5" fill="{rib_col}"/>'
+        f'<circle cx="{cx-3:.1f}" cy="{y-5}" r="3" fill="none" stroke="{rib_col}" stroke-width="1.8"/>'
+        f'<circle cx="{cx+3:.1f}" cy="{y-5}" r="3" fill="none" stroke="{rib_col}" stroke-width="1.8"/>'
+        f'</g>'
+    )
+
+
+def draw_candy_cane(x: int, y: int, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({x},{y}) scale({scale:.2f})">'
+        f'<path d="M 0,26 L 0,8 A 8,8 0 0,1 16,8" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>'
+        f'<path d="M 0,26 L 0,8 A 8,8 0 0,1 16,8" stroke="#ef4444" stroke-width="5.5" stroke-dasharray="4 4" stroke-linecap="butt" fill="none"/>'
+        f'</g>'
+    )
+
+
+def draw_holly(x: int, y: int, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({x},{y}) scale({scale:.2f})">'
+        f'<path d="M 0,0 Q -12,-8 -16,2 Q -8,8 0,0 Z" fill="#16a34a"/>'
+        f'<path d="M 0,0 Q 12,-8 16,2 Q 8,8 0,0 Z" fill="#15803d"/>'
+        f'<circle cx="-3" cy="1" r="3" fill="#ef4444"/>'
+        f'<circle cx="3" cy="1" r="3" fill="#dc2626"/>'
+        f'<circle cx="0" cy="-3" r="3" fill="#f43f5e"/>'
+        f'</g>'
+    )
+
+
+def draw_santa_hat(cx: int, cy: int, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({cx},{cy}) scale({scale:.2f}) rotate(12)">'
+        f'<path d="M -22,4 Q -4,-30 22,-6 L 26,6 Q 16,6 15,-2 Q 2,-6 -22,4 Z" fill="#dc2626"/>'
+        f'<rect x="-24" y="0" width="44" height="8" rx="4" fill="#ffffff"/>'
+        f'<circle cx="27" cy="7" r="5.5" fill="#ffffff"/>'
+        f'</g>'
+    )
+
+
 def build_hero_banner(data: dict[str, Any]) -> str:
-    w, h = 900, 250
+    w, h = 900, 265
     css = snow_shared_css(h) + """
     @keyframes auroraShift {
       0%, 100% { transform: translateX(0px) scaleY(1); opacity: 0.72; }
       50%      { transform: translateX(-28px) scaleY(1.08); opacity: 0.96; }
     }
+    @keyframes santaBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-5px); }
+    }
+    @keyframes santaWave {
+      0%, 100% { transform: rotate(0deg); }
+      35%      { transform: rotate(14deg); }
+      70%      { transform: rotate(-6deg); }
+    }
     @keyframes waveCrystal {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      25%      { transform: rotate(15deg) scale(1.08); }
-      50%      { transform: rotate(-10deg) scale(1); }
-      75%      { transform: rotate(12deg) scale(1.06); }
+      50%      { transform: rotate(180deg) scale(1.08); }
     }
     @keyframes caretBlink {
       0%, 49%  { opacity: 1; }
@@ -363,7 +560,9 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     }
     .aurora-1 { animation: auroraShift 9s ease-in-out infinite; }
     .aurora-2 { animation: auroraShift 12s ease-in-out -4s infinite reverse; }
-    .wave-emblem { animation: waveCrystal 2.8s ease-in-out infinite; transform-origin: 0px 0px; }
+    .santa-bob { animation: santaBob 3.4s ease-in-out infinite; }
+    .santa-wave { animation: santaWave 1.8s ease-in-out infinite; transform-origin: 0px 0px; }
+    .wave-emblem { animation: waveCrystal 10s linear infinite; transform-origin: 0px 0px; }
     .caret { animation: caretBlink 1.1s steps(1) infinite; }
     .anim-float { animation: badgeFloat 4s ease-in-out infinite; }"""
 
@@ -371,7 +570,7 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     rng = random.Random(2026)
     for _ in range(30):
         sx = rng.randint(25, w - 25)
-        sy = rng.randint(18, h - 55)
+        sy = rng.randint(32, h - 60)
         sr = rng.uniform(0.9, 1.8)
         dl = -rng.uniform(0.0, 2.8)
         stars.append(
@@ -383,71 +582,80 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     {snow_shared_defs(w, h, "heroClip", 18)}
     <linearGradient id="auroraA" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.34"/>
-      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.36"/>
-      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.18"/>
     </linearGradient>
     <linearGradient id="auroraB" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.26"/>
-      <stop offset="80%" stop-color="#7dd3fc" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#4ade80" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#7dd3fc" stop-opacity="0.3"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="heroTitleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="55%" stop-color="#bae6fd"/>
-      <stop offset="100%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#fecdd3"/>
     </linearGradient>
   </defs>
   <style>{css}</style>
 
   <g clip-path="url(#heroClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <path class="aurora-1" d="M -40,68 Q 180,15 390,72 T 780,45 T 960,65 L 960,0 L -40,0 Z" fill="url(#auroraA)"/>
-    <path class="aurora-2" d="M -20,92 Q 240,38 480,88 T 940,58 L 940,0 L -20,0 Z" fill="url(#auroraB)"/>
+    <path class="aurora-1" d="M -40,78 Q 180,25 390,82 T 780,55 T 960,75 L 960,0 L -40,0 Z" fill="url(#auroraA)"/>
+    <path class="aurora-2" d="M -20,102 Q 240,48 480,98 T 940,68 L 940,0 L -20,0 Z" fill="url(#auroraB)"/>
     {''.join(stars)}
 
-    <path d="M 0,218 Q 190,192 410,216 T 900,204 L 900,250 L 0,250 Z" fill="#111c33" opacity="0.85"/>
-    <path d="M 0,232 Q 270,212 540,234 T 900,224 L 900,250 L 0,250 Z" fill="#162440" opacity="0.92"/>
+    <path d="M 0,224 Q 190,198 410,222 T 900,210 L 900,265 L 0,265 Z" fill="#111c33" opacity="0.85"/>
+    <path d="M 0,238 Q 270,218 540,240 T 900,230 L 900,265 L 0,265 Z" fill="#162440" opacity="0.92"/>
 
-    <!-- Winter Edition Pill -->
+    <!-- Left: Animated Christmas Grandpa (Santa Claus) + Gifts -->
+    {draw_santa_claus(106, 178)}
+    {draw_gift_box(144, 218, 22, 18, "#e11d48", "#fbbf24")}
+
+    <!-- Right: Decorated Snowy Christmas Tree + Gifts -->
+    {draw_christmas_tree(802, 184, scale=1.22)}
+    {draw_gift_box(750, 218, 20, 16, "#0284c7", "#fde047")}
+    {draw_gift_box(828, 221, 19, 15, "#16a34a", "#fb7185")}
+
+    <!-- Center: Festive Holiday Pill -->
     <g class="anim-float">
-      <rect x="312" y="34" width="276" height="28" rx="14" fill="#132038" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1"/>
-      <circle cx="332" cy="48" r="4" fill="#4ade80"/>
-      <text x="458" y="52" text-anchor="middle" fill="#bae6fd" font-family="'Fira Code', monospace" font-size="11.5" font-weight="600">WINTER 2026 • INTERACTIVE PROFILE</text>
+      <rect x="292" y="46" width="316" height="28" rx="14" fill="#132038" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1"/>
+      <circle cx="312" cy="60" r="4" fill="#4ade80"/>
+      <text x="456" y="64" text-anchor="middle" fill="#ffe4e6" font-family="'Fira Code', monospace" font-size="11" font-weight="600">MERRY CHRISTMAS • WINTER 2026 PROFILE</text>
     </g>
 
-    <!-- Main Greeting + Animated Vector Snowflake Emblem -->
-    <text x="428" y="118" text-anchor="middle" fill="url(#heroTitleGrad)" font-family="'Segoe UI', -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5">Hi there, I'm Ajeesh</text>
-    <g transform="translate(662, 102)">
+    <!-- Main Greeting -->
+    <text x="436" y="128" text-anchor="middle" fill="url(#heroTitleGrad)" font-family="'Segoe UI', -apple-system, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">Hi there, I'm Ajeesh</text>
+    <g transform="translate(652, 113)">
       <g class="wave-emblem">
-        <circle cx="0" cy="0" r="17" fill="#172554" stroke="#7dd3fc" stroke-width="1.5"/>
-        <path d="M 0,-11 L 0,11 M -9.5,-5.5 L 9.5,5.5 M -9.5,5.5 L 9.5,-5.5" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="3" fill="#a78bfa"/>
+        <circle cx="0" cy="0" r="15" fill="#172554" stroke="#7dd3fc" stroke-width="1.5"/>
+        <path d="M 0,-9.5 L 0,9.5 M -8.2,-4.7 L 8.2,4.7 M -8.2,4.7 L 8.2,-4.7" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="2.6" fill="#fb7185"/>
       </g>
     </g>
 
-    <!-- Subtitle + Cleanly Spaced Caret -->
-    <text x="444" y="156" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" font-weight="500">Building modern applications, AI agents &amp; interactive web experiences</text>
-    <rect x="706" y="142" width="8" height="16" rx="2" fill="#7dd3fc" class="caret"/>
+    <!-- Subtitle + Blinking Caret -->
+    <text x="444" y="164" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.8" font-weight="500">Building modern apps, AI agents &amp; interactive web code</text>
+    <rect x="652" y="150" width="8" height="15" rx="2" fill="#7dd3fc" class="caret"/>
 
-    <!-- Wide Telemetry Strip -->
-    <rect x="170" y="182" width="560" height="34" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
-    <text x="258" y="203" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12">{data['repos']} Public Repos</text>
-    <circle cx="348" cy="199" r="2.2" fill="#475569"/>
-    <text x="440" y="203" text-anchor="middle" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="12">{data['contribs']} Contributions</text>
-    <circle cx="532" cy="199" r="2.2" fill="#475569"/>
-    <text x="628" y="203" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="12">Nagercoil • Open to Build</text>
+    <!-- Telemetry Strip -->
+    <rect x="210" y="186" width="480" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
+    <text x="288" y="207" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.5">{data['repos']} Public Repos</text>
+    <circle cx="364" cy="203" r="2" fill="#fb7185"/>
+    <text x="446" y="207" text-anchor="middle" fill="#fde047" font-family="'Fira Code', monospace" font-size="11.5">{data['contribs']} Contributions</text>
+    <circle cx="528" cy="203" r="2" fill="#4ade80"/>
+    <text x="610" y="207" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">Nagercoil • Open to Build</text>
 
     {falling_snow_layer(w, h, seed=101, count=36)}
-    {corner_snow_layer(w, h, scale=1.08)}
+    {full_snow_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=12, bot_thick=12)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="18" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_snow_divider(seed: int = 77) -> str:
-    w, h = 900, 32
+    w, h = 900, 38
     css = snow_shared_css(h) + """
     @keyframes beamSlide {
       0%   { transform: translateX(-260px); }
@@ -458,30 +666,30 @@ def build_snow_divider(seed: int = 77) -> str:
   <defs>
     {snow_shared_defs(w, h, "divClip", 12)}
     <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.1"/>
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.25"/>
     </linearGradient>
     <linearGradient id="divBeam" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#fde047" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>{css}</style>
   <g clip-path="url(#divClip)">
     <rect width="{w}" height="{h}" fill="#080d18" rx="12"/>
-    <rect x="60" y="15" width="780" height="2" rx="1" fill="url(#divLine)"/>
-    <rect class="beam" x="0" y="14" width="190" height="4" rx="2" fill="url(#divBeam)"/>
-    <circle cx="450" cy="16" r="4" fill="#7dd3fc" class="twinkle"/>
+    <rect x="60" y="18" width="780" height="2" rx="1" fill="url(#divLine)"/>
+    <rect class="beam" x="0" y="17" width="180" height="4" rx="2" fill="url(#divBeam)"/>
+    {draw_holly(450, 19, scale=0.85)}
     {falling_snow_layer(w, h, seed=seed, count=12)}
-    {corner_snow_layer(w, h, scale=0.48)}
+    {full_snow_frame_layer(w, h, scale=0.45, show_lights=False, top_thick=6, bot_thick=6)}
   </g>
 </svg>"""
 
 
 def build_card_interfaces() -> str:
-    w, h = 438, 240
+    w, h = 438, 255
     css = snow_shared_css(h) + """
     @keyframes barGrowA { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
     @keyframes barGrowB { 0%, 100% { transform: scaleY(0.95); } 50% { transform: scaleY(0.5); } }
@@ -504,7 +712,7 @@ def build_card_interfaces() -> str:
     {snow_shared_defs(w, h, "ifaceClip", 16)}
     <linearGradient id="uiBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
     <linearGradient id="sheenUi" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -515,48 +723,52 @@ def build_card_interfaces() -> str:
   <style>{css}</style>
   <g clip-path="url(#ifaceClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <text x="219" y="34" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Interfaces people remember</text>
+    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Interfaces people remember</text>
 
-    <rect x="44" y="50" width="350" height="128" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
-    <circle cx="62" cy="64" r="4" fill="#fb7185"/>
-    <circle cx="75" cy="64" r="4" fill="#fbbf24"/>
-    <circle cx="88" cy="64" r="4" fill="#4ade80"/>
-    <rect x="110" y="59" width="160" height="10" rx="5" fill="#1e293b"/>
-    <rect x="330" y="58" width="50" height="12" rx="6" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-opacity="0.5"/>
-    <text x="355" y="67" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="8">LIVE UI</text>
+    <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
+    <circle cx="62" cy="74" r="4" fill="#fb7185"/>
+    <circle cx="75" cy="74" r="4" fill="#fbbf24"/>
+    <circle cx="88" cy="74" r="4" fill="#4ade80"/>
+    <rect x="110" y="69" width="160" height="10" rx="5" fill="#1e293b"/>
+    <rect x="330" y="68" width="50" height="12" rx="6" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="355" y="77" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="8">LIVE UI</text>
 
-    <rect x="58" y="80" width="150" height="84" rx="8" fill="#090f1d" stroke="#1e293b"/>
-    <rect x="70" y="94" width="70" height="6" rx="3" fill="#38bdf8" opacity="0.85"/>
-    <rect x="70" y="107" width="112" height="6" rx="3" fill="#a78bfa" opacity="0.65"/>
-    <rect x="82" y="120" width="90" height="6" rx="3" fill="#2dd4bf" opacity="0.7"/>
-    <rect x="82" y="133" width="64" height="6" rx="3" fill="#f472b6" opacity="0.7"/>
-    <rect x="70" y="146" width="102" height="6" rx="3" fill="#64748b" opacity="0.55"/>
+    <rect x="58" y="90" width="150" height="82" rx="8" fill="#090f1d" stroke="#1e293b"/>
+    <rect x="70" y="102" width="70" height="6" rx="3" fill="#38bdf8" opacity="0.85"/>
+    <rect x="70" y="115" width="112" height="6" rx="3" fill="#a78bfa" opacity="0.65"/>
+    <rect x="82" y="128" width="90" height="6" rx="3" fill="#4ade80" opacity="0.7"/>
+    <rect x="82" y="141" width="64" height="6" rx="3" fill="#fb7185" opacity="0.75"/>
+    <rect x="70" y="154" width="102" height="6" rx="3" fill="#64748b" opacity="0.55"/>
 
-    <rect x="220" y="80" width="160" height="84" rx="8" fill="#090f1d" stroke="#1e293b"/>
-    <g transform="translate(238, 152)"><rect class="bar-a" x="0" y="-44" width="14" height="44" rx="4" fill="url(#uiBarGrad)"/></g>
-    <g transform="translate(260, 152)"><rect class="bar-b" x="0" y="-56" width="14" height="56" rx="4" fill="url(#uiBarGrad)"/></g>
-    <g transform="translate(282, 152)"><rect class="bar-a" style="animation-delay:-0.8s" x="0" y="-38" width="14" height="38" rx="4" fill="url(#uiBarGrad)"/></g>
-    <g transform="translate(304, 152)"><rect class="bar-b" style="animation-delay:-1.2s" x="0" y="-52" width="14" height="52" rx="4" fill="url(#uiBarGrad)"/></g>
-    <g transform="translate(326, 152)"><rect class="bar-a" style="animation-delay:-1.6s" x="0" y="-46" width="14" height="46" rx="4" fill="url(#uiBarGrad)"/></g>
-    <g transform="translate(348, 152)"><rect class="bar-b" style="animation-delay:-0.5s" x="0" y="-32" width="14" height="32" rx="4" fill="url(#uiBarGrad)"/></g>
+    <rect x="220" y="90" width="160" height="82" rx="8" fill="#090f1d" stroke="#1e293b"/>
+    <g transform="translate(238, 160)"><rect class="bar-a" x="0" y="-42" width="14" height="42" rx="4" fill="url(#uiBarGrad)"/></g>
+    <g transform="translate(260, 160)"><rect class="bar-b" x="0" y="-54" width="14" height="54" rx="4" fill="url(#uiBarGrad)"/></g>
+    <g transform="translate(282, 160)"><rect class="bar-a" style="animation-delay:-0.8s" x="0" y="-36" width="14" height="36" rx="4" fill="url(#uiBarGrad)"/></g>
+    <g transform="translate(304, 160)"><rect class="bar-b" style="animation-delay:-1.2s" x="0" y="-50" width="14" height="50" rx="4" fill="url(#uiBarGrad)"/></g>
+    <g transform="translate(326, 160)"><rect class="bar-a" style="animation-delay:-1.6s" x="0" y="-44" width="14" height="44" rx="4" fill="url(#uiBarGrad)"/></g>
+    <g transform="translate(348, 160)"><rect class="bar-b" style="animation-delay:-0.5s" x="0" y="-30" width="14" height="30" rx="4" fill="url(#uiBarGrad)"/></g>
 
-    <rect class="ui-scan" x="0" y="50" width="90" height="128" fill="url(#sheenUi)"/>
-    <g class="cursor-ptr" transform="translate(270, 128)">
+    <rect class="ui-scan" x="0" y="60" width="90" height="124" fill="url(#sheenUi)"/>
+    <g class="cursor-ptr" transform="translate(270, 136)">
       <path d="M0,0 L0,16 L4,12 L8,19 L11,17 L7,10 L13,10 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
     </g>
 
-    <text x="219" y="198" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Crafting responsive, pixel-accurate web applications</text>
-    <text x="219" y="214" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">and fluid 60fps micro-interactions. ↗ Visit portfolio</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Crafting responsive, pixel-accurate web applications</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">and fluid 60fps micro-interactions. ↗ Visit portfolio</text>
+
+    <!-- Christmas Theme Elements -->
+    {draw_gift_box(382, 215, 20, 16, "#e11d48", "#fbbf24")}
+    {draw_candy_cane(32, 208, 0.8)}
 
     {falling_snow_layer(w, h, seed=202, count=22)}
-    {corner_snow_layer(w, h, scale=0.84)}
+    {full_snow_frame_layer(w, h, scale=0.84, show_lights=True, top_thick=10, bot_thick=10)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_card_mindset() -> str:
-    w, h = 438, 240
+    w, h = 438, 255
     css = snow_shared_css(h) + """
     @keyframes coreBreath {
       0%, 100% { transform: scale(1); opacity: 0.85; }
@@ -581,50 +793,54 @@ def build_card_mindset() -> str:
   <style>{css}</style>
   <g clip-path="url(#mindClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <text x="219" y="34" text-anchor="middle" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Healthy body, curious mind</text>
+    <text x="219" y="46" text-anchor="middle" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Healthy body, curious mind</text>
 
-    <rect x="44" y="50" width="350" height="128" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
-    <circle cx="219" cy="114" r="64" fill="url(#mindGlow)"/>
+    <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
+    <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
 
-    <path id="sigPath1" d="M 88,92 Q 154,68 219,114 T 350,92" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
-    <path id="sigPath2" d="M 88,136 Q 154,160 219,114 T 350,136" stroke="#a78bfa" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
-    <circle cx="219" cy="114" r="38" stroke="#7dd3fc" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="1.4" class="ring-dash"/>
+    <path id="sigPath1" d="M 88,100 Q 154,76 219,122 T 350,100" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
+    <path id="sigPath2" d="M 88,144 Q 154,168 219,122 T 350,144" stroke="#fb7185" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
+    <circle cx="219" cy="122" r="38" stroke="#fbbf24" stroke-opacity="0.38" stroke-dasharray="6 6" stroke-width="1.4" class="ring-dash"/>
 
     <circle r="4" fill="#7dd3fc">
       <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#sigPath1"/></animateMotion>
     </circle>
-    <circle r="4" fill="#f472b6">
+    <circle r="4" fill="#fb7185">
       <animateMotion dur="3.7s" begin="-1.4s" repeatCount="indefinite"><mpath href="#sigPath2"/></animateMotion>
     </circle>
 
     <g>
-      <circle cx="88" cy="92" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-      <text x="88" y="96" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">AI</text>
-      <circle cx="88" cy="136" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
-      <text x="88" y="140" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">UI</text>
-      <circle cx="350" cy="92" r="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
-      <text x="350" y="96" text-anchor="middle" fill="#99f6e4" font-family="monospace" font-size="9.5">API</text>
-      <circle cx="350" cy="136" r="14" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
-      <text x="350" y="140" text-anchor="middle" fill="#fbcfe8" font-family="monospace" font-size="9.5">OPS</text>
+      <circle cx="88" cy="100" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">AI</text>
+      <circle cx="88" cy="144" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="88" y="148" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">UI</text>
+      <circle cx="350" cy="100" r="14" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="9.5">API</text>
+      <circle cx="350" cy="144" r="14" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="350" y="148" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-size="9.5">OPS</text>
     </g>
 
     <g class="core-orb">
-      <circle cx="219" cy="114" r="22" fill="#172554" stroke="#a78bfa" stroke-width="2"/>
-      <text x="219" y="118" text-anchor="middle" fill="#f0f9ff" font-family="monospace" font-size="11" font-weight="700">SYS</text>
+      <circle cx="219" cy="122" r="22" fill="#172554" stroke="#fbbf24" stroke-width="2"/>
+      <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="700">SYS</text>
     </g>
 
-    <text x="219" y="198" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Continuous exploration, scalable system designs,</text>
-    <text x="219" y="214" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Continuous exploration, scalable system designs,</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
+
+    <!-- Christmas Theme Elements -->
+    {draw_holly(42, 232, 0.9)}
+    {draw_christmas_tree(396, 208, scale=0.48)}
 
     {falling_snow_layer(w, h, seed=303, count=22)}
-    {corner_snow_layer(w, h, scale=0.84)}
+    {full_snow_frame_layer(w, h, scale=0.84, show_lights=True, top_thick=10, bot_thick=10)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_tech_orbit() -> str:
-    w, h = 900, 275
+    w, h = 900, 290
     css = snow_shared_css(h) + """
     @keyframes spinCw  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes corePulse {
@@ -639,19 +855,18 @@ def build_tech_orbit() -> str:
     .core-p    { animation: corePulse 2.8s ease-in-out infinite; transform-origin: 0px 0px; }
     .pill-anim { animation: pillPulse 3.6s ease-in-out var(--dl, 0s) infinite; }"""
 
-    # Vector section icons instead of emojis
     icon_bolt = '<path d="M 6,0 L 1,8 L 5,8 L 4,14 L 10,6 L 6,6 Z" fill="#7dd3fc"/>'
     icon_chip = '<rect x="1" y="2" width="10" height="10" rx="2" stroke="#c4b5fd" stroke-width="1.4" fill="none"/><circle cx="6" cy="7" r="2" fill="#c4b5fd"/>'
     icon_cloud = '<path d="M 3,11 H 10 A 2.5,2.5 0 0,0 10,6 A 3.5,3.5 0 0,0 3.3,5.5 A 2.5,2.5 0 0,0 3,11 Z" fill="#5eead4"/>'
 
     groups = [
-        (icon_bolt, "CORE FRONTEND & UI", 46, "#7dd3fc", [
+        (icon_bolt, "CORE FRONTEND & UI", 58, "#7dd3fc", [
             ("React.js", "#38bdf8"), ("Next.js", "#7dd3fc"), ("TypeScript", "#60a5fa"), ("Three.js", "#a78bfa"),
         ]),
-        (icon_chip, "AI, MOBILE & LANGUAGES", 122, "#c4b5fd", [
+        (icon_chip, "AI, MOBILE & LANGUAGES", 132, "#c4b5fd", [
             ("Kotlin", "#a78bfa"), ("Python", "#4ade80"), ("AI Prompts", "#f472b6"), ("HTML / CSS", "#fb7185"),
         ]),
-        (icon_cloud, "BACKEND, CLOUD & WORKFLOW", 198, "#5eead4", [
+        (icon_cloud, "BACKEND, CLOUD & WORKFLOW", 206, "#5eead4", [
             ("Node.js", "#4ade80"), ("PostgreSQL", "#38bdf8"), ("Git / Actions", "#fbbf24"), ("Docker", "#2dd4bf"),
         ]),
     ]
@@ -680,14 +895,19 @@ def build_tech_orbit() -> str:
   <defs>
     {snow_shared_defs(w, h, "orbitClip", 16)}
     <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.28"/>
       <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#090f1d" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ringGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="ringGradB" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7dd3fc"/>
       <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fb7185"/>
     </linearGradient>
   </defs>
   <style>{css}</style>
@@ -695,54 +915,60 @@ def build_tech_orbit() -> str:
   <g clip-path="url(#orbitClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
 
-    <g transform="translate(192, 138)">
-      <circle cx="0" cy="0" r="112" fill="url(#orbitGlow)"/>
-
+    <g transform="translate(192, 148)">
+      <circle cx="0" cy="0" r="108" fill="url(#orbitGlow)"/>
       <g class="orbit-cw">
-        <circle cx="0" cy="0" r="95" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 7"/>
+        <circle cx="0" cy="0" r="92" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 7"/>
       </g>
 
       <g transform="rotate(-24)">
-        <path id="orbTrack1" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="2" fill="none" opacity="0.9"/>
-        <circle r="5" fill="#7dd3fc">
+        <path id="orbTrack1" d="M -98,0 A 98,33 0 1,0 98,0 A 98,33 0 1,0 -98,0 Z" stroke="url(#ringGradA)" stroke-width="2" fill="none" opacity="0.92"/>
+        <circle r="5" fill="#fb7185">
           <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
         </circle>
-        <circle r="4" fill="#f472b6">
+        <circle r="4.5" fill="#fbbf24">
           <animateMotion dur="5.5s" begin="-2.75s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
         </circle>
       </g>
 
       <g transform="rotate(32)">
-        <path id="orbTrack2" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="1.8" fill="none" opacity="0.8"/>
-        <circle r="4.5" fill="#4ade80">
+        <path id="orbTrack2" d="M -98,0 A 98,33 0 1,0 98,0 A 98,33 0 1,0 -98,0 Z" stroke="url(#ringGradB)" stroke-width="1.8" fill="none" opacity="0.85"/>
+        <circle r="4.8" fill="#4ade80">
           <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#orbTrack2"/></animateMotion>
+        </circle>
+        <circle r="4.2" fill="#7dd3fc">
+          <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#orbTrack2"/></animateMotion>
         </circle>
       </g>
 
       <g transform="rotate(86)">
-        <ellipse cx="0" cy="0" rx="85" ry="25" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <ellipse cx="0" cy="0" rx="82" ry="24" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
       </g>
 
       <g class="core-p">
-        <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.2"/>
-        <circle cx="0" cy="0" r="24" fill="#172554" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1"/>
+        <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#fbbf24" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="24" fill="#172554" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.2"/>
         <text x="0" y="6" text-anchor="middle" fill="#e0f2fe" font-family="'Fira Code', monospace" font-size="16" font-weight="700">&lt;/&gt;</text>
       </g>
     </g>
 
-    <line x1="362" y1="36" x2="362" y2="239" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="362" y1="46" x2="362" y2="246" stroke="#1e293b" stroke-width="1.5"/>
 
     {''.join(pills_svg)}
 
+    <!-- Christmas Elements -->
+    {draw_holly(842, 260, 0.9)}
+    {draw_gift_box(42, 238, 22, 18, "#dc2626", "#fde047")}
+
     {falling_snow_layer(w, h, seed=404, count=28)}
-    {corner_snow_layer(w, h, scale=1.0)}
+    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
-    w, h = 900, 315
+    w, h = 900, 330
     css = snow_shared_css(h) + """
     @keyframes ringSpin {
       from { transform: rotate(0deg); }
@@ -765,22 +991,22 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
       100% { transform: translateX(520px); }
     }
     .ring-spin { animation: ringSpin 9s linear infinite; transform-origin: 0px 0px; }
-    .badge-swing { animation: badgeSwing 5s ease-in-out infinite; transform-origin: 155px 14px; }
+    .badge-swing { animation: badgeSwing 5s ease-in-out infinite; transform-origin: 155px 22px; }
     .sheen { animation: sheenSweep 4.8s ease-in-out infinite; }
     .dot-live { animation: dotPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .bar-shimmer { animation: barShimmer 3.2s linear infinite; }"""
 
     avatar_markup = (
-        f'<image href="{avatar_uri}" xlink:href="{avatar_uri}" x="103" y="64" width="104" height="104" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image href="{avatar_uri}" xlink:href="{avatar_uri}" x="103" y="74" width="104" height="104" preserveAspectRatio="xMidYMid slice"/>'
         if avatar_uri
-        else '<circle cx="155" cy="116" r="52" fill="#1e293b"/>'
-             '<text x="155" y="124" text-anchor="middle" fill="#7dd3fc" font-size="26" font-weight="700">A</text>'
+        else '<circle cx="155" cy="126" r="52" fill="#1e293b"/>'
+             '<text x="155" y="134" text-anchor="middle" fill="#7dd3fc" font-size="26" font-weight="700">A</text>'
     )
 
     skills = [
-        ("Frontend, React & Interactive UI", 92, 460, "#7dd3fc", "#a78bfa", 206),
-        ("AI Prompts, RAG & Automation", 87, 435, "#a78bfa", "#f472b6", 246),
-        ("Kotlin, Node.js & Cloud Systems", 84, 420, "#2dd4bf", "#38bdf8", 286),
+        ("Frontend, React & Interactive UI", 92, 460, "#7dd3fc", "#a78bfa", 214),
+        ("AI Prompts, RAG & Automation", 87, 435, "#fb7185", "#fbbf24", 252),
+        ("Kotlin, Node.js & Cloud Systems", 84, 420, "#4ade80", "#38bdf8", 290),
     ]
     skill_bars = []
     for label, pct, fill_w, c1, c2, sy in skills:
@@ -802,15 +1028,15 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
   <defs>
     {snow_shared_defs(w, h, "idCardClip", 16)}
     <clipPath id="avatarClip">
-      <circle cx="155" cy="116" r="50"/>
+      <circle cx="155" cy="126" r="50"/>
     </clipPath>
     <clipPath id="innerBadgeClip">
-      <rect x="46" y="34" width="218" height="252" rx="14"/>
+      <rect x="46" y="42" width="218" height="252" rx="14"/>
     </clipPath>
     <linearGradient id="avatarRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="50%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#f472b6"/>
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
     </linearGradient>
     <linearGradient id="holoSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -824,52 +1050,59 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
 
     <g class="badge-swing">
-      <line x1="155" y1="0" x2="155" y2="26" stroke="#7dd3fc" stroke-width="5"/>
-      <circle cx="155" cy="28" r="8" fill="#0f172a" stroke="#a78bfa" stroke-width="2.5"/>
-      <rect x="46" y="34" width="218" height="252" rx="14" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="5 3" stroke-width="1.3"/>
+      <line x1="155" y1="0" x2="155" y2="34" stroke="#7dd3fc" stroke-width="5"/>
+      <circle cx="155" cy="36" r="8" fill="#0f172a" stroke="#fb7185" stroke-width="2.5"/>
+      <rect x="46" y="42" width="218" height="252" rx="14" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="5 3" stroke-width="1.3"/>
 
       <g clip-path="url(#innerBadgeClip)">
-        <circle cx="155" cy="116" r="62" fill="#38bdf8" fill-opacity="0.12"/>
+        <circle cx="155" cy="126" r="62" fill="#38bdf8" fill-opacity="0.12"/>
         <g clip-path="url(#avatarClip)">
           {avatar_markup}
         </g>
-        <g transform="translate(155, 116)">
+        <g transform="translate(155, 126)">
           <circle class="ring-spin" cx="0" cy="0" r="52" stroke="url(#avatarRingGrad)" stroke-width="3" stroke-dasharray="55 18 28 16"/>
         </g>
-        <circle cx="155" cy="116" r="50" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="155" cy="126" r="50" stroke="#e0f2fe" stroke-opacity="0.45" stroke-width="1"/>
 
-        <text x="155" y="192" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800">Ajeesh I V</text>
-        <circle cx="77" cy="210" r="3.8" fill="#4ade80" class="dot-live"/>
-        <text x="161" y="214" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600">AVAILABLE FOR HIRE</text>
-        <text x="155" y="234" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">AI Prompt &amp; Full-Stack Dev</text>
-        <rect x="80" y="248" width="150" height="22" rx="11" fill="#0f172a" stroke="#334155"/>
-        <text x="155" y="263" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10.5">ID • NAGERCOIL • 2026</text>
+        <text x="155" y="200" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800">Ajeesh I V</text>
+        <circle cx="77" cy="218" r="3.8" fill="#4ade80" class="dot-live"/>
+        <text x="161" y="222" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600">AVAILABLE FOR HIRE</text>
+        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">AI Prompt &amp; Full-Stack Dev</text>
+        <rect x="80" y="256" width="150" height="22" rx="11" fill="#0f172a" stroke="#334155"/>
+        <text x="155" y="271" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10.5">ID • NAGERCOIL • 2026</text>
 
-        <path d="M 46,56 C 53,46 66,42 84,38 L 96,34 L 46,34 Z" fill="url(#snowCapGrad)" opacity="0.92"/>
-        <path d="M 264,56 C 257,46 244,42 226,38 L 214,34 L 264,34 Z" fill="url(#snowCapGrad)" opacity="0.92"/>
-        <rect class="sheen" x="46" y="34" width="85" height="260" fill="url(#holoSheen)"/>
+        <path d="M 46,64 C 53,54 66,50 84,46 L 96,42 L 46,42 Z" fill="url(#snowCapGrad)" opacity="0.92"/>
+        <path d="M 264,64 C 257,54 244,50 226,46 L 214,42 L 264,42 Z" fill="url(#snowCapGrad)" opacity="0.92"/>
+        <rect class="sheen" x="46" y="42" width="85" height="260" fill="url(#holoSheen)"/>
       </g>
+
+      <!-- Festive Santa Hat perched right on top-right rim of the portrait ring -->
+      {draw_santa_hat(184, 72, scale=0.72)}
     </g>
 
-    <text x="325" y="50" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// DEVELOPER OVERVIEW • WINTER 2026</text>
-    <text x="325" y="76" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Profile at a glance</text>
+    <text x="325" y="60" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// DEVELOPER OVERVIEW • CHRISTMAS EDITION</text>
+    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Profile at a glance</text>
 
-    <rect x="325" y="96" width="156" height="66" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="342" y="125" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">@{esc(data['login'])}</text>
-    <text x="342" y="146" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">GitHub Handle</text>
+    <rect x="325" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="342" y="134" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">@{esc(data['login'])}</text>
+    <text x="342" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">GitHub Handle</text>
 
-    <rect x="497" y="96" width="156" height="66" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="514" y="125" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['repos']} Repos • {data['stars']}★</text>
-    <text x="514" y="146" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Public Proof</text>
+    <rect x="497" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="514" y="134" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['repos']} Repos • {data['stars']}★</text>
+    <text x="514" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Public Proof</text>
 
-    <rect x="669" y="96" width="156" height="66" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="686" y="125" fill="#f472b6" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['contribs']} Contribs</text>
-    <text x="686" y="146" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Last 12 Months</text>
+    <rect x="669" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="686" y="134" fill="#fb7185" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['contribs']} Contribs</text>
+    <text x="686" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Last 12 Months</text>
 
     {''.join(skill_bars)}
 
+    <!-- Christmas Elements -->
+    {draw_holly(848, 294, 0.92)}
+    {draw_gift_box(274, 276, 20, 16, "#dc2626", "#fbbf24")}
+
     {falling_snow_layer(w, h, seed=505, count=30)}
-    {corner_snow_layer(w, h, scale=1.02)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=11, bot_thick=11)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -883,9 +1116,10 @@ def build_project_card(
     stack: str,
     accent: str,
     icon_svg: str,
+    christmas_svg: str,
     extra_css: str,
 ) -> str:
-    w, h = 438, 196
+    w, h = 438, 210
     css = snow_shared_css(h) + extra_css
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -894,19 +1128,20 @@ def build_project_card(
   <style>{css}</style>
   <g clip-path="url(#{clip_id})">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <rect x="30" y="44" width="98" height="98" rx="12" fill="#111a2e" stroke="{accent}" stroke-opacity="0.48" stroke-width="1.2"/>
+    <rect x="30" y="54" width="98" height="98" rx="12" fill="#111a2e" stroke="{accent}" stroke-opacity="0.48" stroke-width="1.2"/>
     {icon_svg}
 
-    <circle cx="152" cy="56" r="4" fill="#4ade80"/>
-    <text x="164" y="60" fill="{accent}" font-family="'Fira Code', monospace" font-size="10.2" font-weight="600">FEATURED BUILD • CLICK TO OPEN ↗</text>
-    <text x="148" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">{esc(title)}</text>
-    <text x="148" y="108" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">{esc(subtitle)}</text>
+    <circle cx="152" cy="66" r="4" fill="#4ade80"/>
+    <text x="164" y="70" fill="{accent}" font-family="'Fira Code', monospace" font-size="10.2" font-weight="600">FEATURED BUILD • CLICK TO OPEN ↗</text>
+    <text x="148" y="96" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">{esc(title)}</text>
+    <text x="148" y="118" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">{esc(subtitle)}</text>
 
-    <rect x="148" y="124" width="252" height="24" rx="7" fill="#131c2e" stroke="#253554"/>
-    <text x="160" y="140" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10.5">{esc(stack)}</text>
+    <rect x="148" y="134" width="248" height="24" rx="7" fill="#131c2e" stroke="#253554"/>
+    <text x="160" y="150" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10.5">{esc(stack)}</text>
 
+    {christmas_svg}
     {falling_snow_layer(w, h, seed=seed, count=20)}
-    {corner_snow_layer(w, h, scale=0.78)}
+    {full_snow_frame_layer(w, h, scale=0.78, show_lights=True, top_thick=10, bot_thick=10)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -915,43 +1150,43 @@ def build_project_card(
 def build_all_project_cards() -> dict[str, str]:
     boq_icon = """
       <g stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1">
-        <rect x="42" y="56" width="74" height="74" fill="none"/>
-        <line x1="42" y1="88" x2="116" y2="88"/><line x1="79" y1="56" x2="79" y2="130"/>
-        <rect x="48" y="62" width="24" height="20" fill="#38bdf8" fill-opacity="0.16"/>
+        <rect x="42" y="66" width="74" height="74" fill="none"/>
+        <line x1="42" y1="98" x2="116" y2="98"/><line x1="79" y1="66" x2="79" y2="140"/>
+        <rect x="48" y="72" width="24" height="20" fill="#38bdf8" fill-opacity="0.16"/>
       </g>
-      <rect class="scan-y" x="40" y="58" width="78" height="3" rx="1.5" fill="#7dd3fc"/>
-      <text x="79" y="114" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="9" font-weight="700">CAD→BOQ</text>"""
+      <rect class="scan-y" x="40" y="68" width="78" height="3" rx="1.5" fill="#7dd3fc"/>
+      <text x="79" y="124" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="9" font-weight="700">CAD→BOQ</text>"""
     boq_css = """
       @keyframes scanY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(64px); } }
       .scan-y { animation: scanY 3s ease-in-out infinite; }"""
 
     rag_icon = """
-      <line x1="54" y1="74" x2="102" y2="93" stroke="#a78bfa" stroke-width="1.4" opacity="0.6"/>
-      <line x1="54" y1="112" x2="102" y2="93" stroke="#38bdf8" stroke-width="1.4" opacity="0.6"/>
-      <line x1="54" y1="74" x2="54" y2="112" stroke="#f472b6" stroke-width="1.2" opacity="0.5"/>
-      <circle cx="54" cy="74" r="7" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8"/>
-      <circle cx="54" cy="112" r="7" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
-      <circle class="node-p" cx="102" cy="93" r="10" fill="#311042" stroke="#f472b6" stroke-width="2"/>
-      <text x="102" y="96" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="8" font-weight="700">AI</text>"""
+      <line x1="54" y1="84" x2="102" y2="103" stroke="#a78bfa" stroke-width="1.4" opacity="0.6"/>
+      <line x1="54" y1="122" x2="102" y2="103" stroke="#38bdf8" stroke-width="1.4" opacity="0.6"/>
+      <line x1="54" y1="84" x2="54" y2="122" stroke="#f472b6" stroke-width="1.2" opacity="0.5"/>
+      <circle cx="54" cy="84" r="7" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8"/>
+      <circle cx="54" cy="122" r="7" fill="#172554" stroke="#38bdf8" stroke-width="1.8"/>
+      <circle class="node-p" cx="102" cy="103" r="10" fill="#311042" stroke="#fb7185" stroke-width="2"/>
+      <text x="102" y="106" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="8" font-weight="700">AI</text>"""
     rag_css = """
       @keyframes nodeP { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
       .node-p { animation: nodeP 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }"""
 
     rt_icon = """
-      <rect x="42" y="60" width="52" height="18" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.2"/>
-      <rect x="66" y="86" width="52" height="18" rx="6" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.2"/>
-      <rect class="msg-pop" x="42" y="112" width="60" height="18" rx="6" fill="#312e81" stroke="#a78bfa" stroke-width="1.2"/>
-      <circle cx="54" cy="121" r="2.2" fill="#e0f2fe"/><circle cx="62" cy="121" r="2.2" fill="#e0f2fe"/><circle cx="70" cy="121" r="2.2" fill="#e0f2fe"/>"""
+      <rect x="42" y="70" width="52" height="18" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.2"/>
+      <rect x="66" y="96" width="52" height="18" rx="6" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.2"/>
+      <rect class="msg-pop" x="42" y="122" width="60" height="18" rx="6" fill="#312e81" stroke="#a78bfa" stroke-width="1.2"/>
+      <circle cx="54" cy="131" r="2.2" fill="#e0f2fe"/><circle cx="62" cy="131" r="2.2" fill="#e0f2fe"/><circle cx="70" cy="131" r="2.2" fill="#e0f2fe"/>"""
     rt_css = """
       @keyframes msgPop { 0%, 100% { opacity: 0.55; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-2px); } }
       .msg-pop { animation: msgPop 2.1s ease-in-out infinite; }"""
 
     wf_icon = """
-      <path id="wfLine" d="M 46,118 L 70,72 L 94,104 L 112,68" stroke="#4ade80" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="46" cy="118" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
-      <circle cx="70" cy="72" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
-      <circle cx="94" cy="104" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
-      <circle cx="112" cy="68" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+      <path id="wfLine" d="M 46,128 L 70,82 L 94,114 L 112,78" stroke="#4ade80" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="46" cy="128" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+      <circle cx="70" cy="82" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+      <circle cx="94" cy="114" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
+      <circle cx="112" cy="78" r="5" fill="#064e3b" stroke="#4ade80" stroke-width="1.5"/>
       <circle r="3.5" fill="#fef08a">
         <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#wfLine"/></animateMotion>
       </circle>"""
@@ -959,25 +1194,29 @@ def build_all_project_cards() -> dict[str, str]:
     return {
         "project-boq.svg": build_project_card(
             601, "pBoqClip", "BOQ-from-CAD Engine", "Automated BOQ extraction from CAD geometry",
-            "Python • CAD Parsing • Cost AI", "#38bdf8", boq_icon, boq_css
+            "Python • CAD Parsing • Cost AI", "#38bdf8", boq_icon,
+            draw_candy_cane(396, 168, 0.85), boq_css
         ),
         "project-rag.svg": build_project_card(
             602, "pRagClip", "RAG Platform & AI Agent", "Privacy-first semantic retrieval & LLM engine",
-            "Python • Vector RAG • Next.js", "#a78bfa", rag_icon, rag_css
+            "Python • Vector RAG • Next.js", "#a78bfa", rag_icon,
+            draw_holly(394, 184, 0.9), rag_css
         ),
         "project-realtime.svg": build_project_card(
             603, "pRtClip", "Realtime Collab & Chat", "Encrypted live sync & modern messaging UI",
-            "Next.js • TypeScript • Tailwind", "#2dd4bf", rt_icon, rt_css
+            "Next.js • TypeScript • Tailwind", "#2dd4bf", rt_icon,
+            draw_gift_box(388, 174, 20, 16, "#e11d48", "#fbbf24"), rt_css
         ),
         "project-workflow.svg": build_project_card(
             604, "pWfClip", "Kotlin Workflow & ERP", "Android automation & smart task reminders",
-            "Kotlin • TypeScript • Automation", "#4ade80", wf_icon, ""
+            "Kotlin • TypeScript • Automation", "#4ade80", wf_icon,
+            draw_christmas_tree(398, 168, scale=0.45), ""
         ),
     }
 
 
 def build_activity_bar(data: dict[str, Any]) -> str:
-    w, h = 900, 275
+    w, h = 900, 290
     css = snow_shared_css(h) + """
     @keyframes eqBreath {
       0%, 100% { transform: scaleY(0.86); opacity: 0.88; }
@@ -1005,7 +1244,7 @@ def build_activity_bar(data: dict[str, Any]) -> str:
     last30 = data["last_30_days"][-30:]
     max_cnt = max([c for _, c in last30] + [1])
     bars_svg: list[str] = []
-    bar_base_y = 148
+    bar_base_y = 160
     start_x = 46
     step_x = 18.2
     for i, (_d_str, cnt) in enumerate(last30):
@@ -1029,7 +1268,7 @@ def build_activity_bar(data: dict[str, Any]) -> str:
     recent_cards: list[str] = []
     for idx, repo in enumerate(data["recent_repos"][:3]):
         rx = 608
-        ry = 64 + idx * 34
+        ry = 76 + idx * 34
         dot_col = LANG_COLORS.get(repo["lang"], "#7dd3fc")
         rname = clip_text(repo["name"], 21)
         recent_cards.append(
@@ -1043,7 +1282,7 @@ def build_activity_bar(data: dict[str, Any]) -> str:
   <defs>
     {snow_shared_defs(w, h, "actClip", 16)}
     <clipPath id="eqZoneClip">
-      <rect x="40" y="64" width="554" height="92" rx="10"/>
+      <rect x="40" y="76" width="554" height="92" rx="10"/>
     </clipPath>
     <linearGradient id="eqMidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#0284c7"/>
@@ -1051,8 +1290,8 @@ def build_activity_bar(data: dict[str, Any]) -> str:
     </linearGradient>
     <linearGradient id="eqHighGrad" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="55%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#f472b6"/>
+      <stop offset="55%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
     </linearGradient>
     <linearGradient id="scanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -1065,62 +1304,62 @@ def build_activity_bar(data: dict[str, Any]) -> str:
   <g clip-path="url(#actClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
 
-    <circle cx="52" cy="40" r="4.5" fill="#4ade80" class="live-dot"/>
-    <text x="65" y="44" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13" font-weight="700">LIVE REPOSITORY ACTIVITY BAR</text>
-    <rect x="330" y="29" width="276" height="22" rx="11" fill="#131c2e" stroke="#2dd4bf" stroke-opacity="0.5"/>
-    <text x="468" y="44" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="10.5">CONNECTED: Ajeesh-iv/Ajeesh-iv • main</text>
-    <text x="854" y="44" text-anchor="end" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10.5">Synced {esc(data['updated_utc'])}</text>
+    <circle cx="52" cy="52" r="4.5" fill="#4ade80" class="live-dot"/>
+    <text x="65" y="56" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13" font-weight="700">LIVE REPOSITORY ACTIVITY BAR</text>
+    <rect x="330" y="41" width="276" height="22" rx="11" fill="#131c2e" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="468" y="56" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="10.5">CONNECTED: Ajeesh-iv/Ajeesh-iv • main</text>
+    <text x="854" y="56" text-anchor="end" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10.5">Synced {esc(data['updated_utc'])}</text>
 
-    <!-- Left: 30-Day Animated Commit Equalizer -->
-    <rect x="40" y="64" width="554" height="106" rx="10" fill="#0d1526" stroke="#1e293b" stroke-width="1.2"/>
-    <line x1="48" y1="100" x2="586" y2="100" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
-    <line x1="48" y1="124" x2="586" y2="124" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
+    <rect x="40" y="76" width="554" height="106" rx="10" fill="#0d1526" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="48" y1="112" x2="586" y2="112" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
+    <line x1="48" y1="136" x2="586" y2="136" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
     <g clip-path="url(#eqZoneClip)">
       {''.join(bars_svg)}
-      <rect class="eq-scan" x="40" y="64" width="76" height="92" fill="url(#scanGlow)"/>
+      <rect class="eq-scan" x="40" y="76" width="76" height="92" fill="url(#scanGlow)"/>
     </g>
-    <text x="50" y="164" fill="#64748b" font-family="'Fira Code', monospace" font-size="9.5">30 DAYS AGO</text>
-    <text x="317" y="164" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="9.5">LAST 30-DAY CONTRIBUTION PULSE ({data['contribs']} YEARLY)</text>
-    <text x="584" y="164" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="9.5">TODAY</text>
+    <text x="50" y="176" fill="#64748b" font-family="'Fira Code', monospace" font-size="9.5">30 DAYS AGO</text>
+    <text x="317" y="176" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="9.5">LAST 30-DAY CONTRIBUTION PULSE ({data['contribs']} YEARLY)</text>
+    <text x="584" y="176" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="9.5">TODAY</text>
 
-    <!-- Right: Latest Pushed Repos Feed -->
-    <text x="608" y="59" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">RECENT REPO PUSHES</text>
+    <text x="608" y="71" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">RECENT REPO PUSHES</text>
     {''.join(recent_cards)}
 
-    <!-- Bottom: Connected Commit & Push Sync Rail -->
-    <rect x="40" y="186" width="820" height="58" rx="11" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="58" y="206" fill="#bae6fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">AUTO-SYNC PIPELINE (EASY COMMIT &amp; PUSH)</text>
-    <text x="842" y="206" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5">● WORKFLOW ACTIVE</text>
+    <!-- Bottom: Connected Commit & Push Sync Rail with Santa Gift Sleigh Packet -->
+    <rect x="40" y="198" width="820" height="58" rx="11" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="58" y="218" fill="#bae6fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">AUTO-SYNC PIPELINE (EASY COMMIT &amp; PUSH)</text>
+    <text x="842" y="218" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5">● WORKFLOW ACTIVE</text>
 
-    <line x1="66" y1="226" x2="742" y2="226" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-    <line x1="66" y1="226" x2="742" y2="226" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
-    <g class="pkt-run" transform="translate(66, 226)">
-      <circle cx="0" cy="0" r="6" fill="#7dd3fc" opacity="0.48"/>
-      <circle cx="0" cy="0" r="3.2" fill="#ffffff"/>
+    <line x1="66" y1="238" x2="742" y2="238" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="66" y1="238" x2="742" y2="238" stroke="#fb7185" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 6"/>
+    <!-- Animated Festive Gift-Sleigh Packet -->
+    <g class="pkt-run" transform="translate(66, 238)">
+      <path d="M -8,3 Q 0,6 9,2 L 7,-2 L -6,-2 Z" fill="#dc2626"/>
+      <rect x="-4" y="-6" width="7" height="5" rx="1" fill="#fbbf24"/>
+      <circle cx="9" cy="0" r="2" fill="#fef08a"/>
     </g>
 
-    <circle cx="66" cy="226" r="5" fill="#38bdf8"/><text x="77" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">Workspace</text>
-    <circle cx="230" cy="226" r="5" fill="#a78bfa"/><text x="241" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">git commit</text>
-    <circle cx="400" cy="226" r="5" fill="#f472b6"/><text x="411" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">git push</text>
-    <circle cx="566" cy="226" r="5" fill="#2dd4bf"/><text x="577" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">GH Actions</text>
-    <circle cx="742" cy="226" r="5" fill="#4ade80"/><text x="753" y="230" fill="#4ade80" font-family="monospace" font-size="10" font-weight="700">Live SVG</text>
+    <circle cx="66" cy="238" r="5" fill="#38bdf8"/><text x="77" y="242" fill="#e2e8f0" font-family="monospace" font-size="10">Workspace</text>
+    <circle cx="230" cy="238" r="5" fill="#a78bfa"/><text x="241" y="242" fill="#e2e8f0" font-family="monospace" font-size="10">git commit</text>
+    <circle cx="400" cy="238" r="5" fill="#fb7185"/><text x="411" y="242" fill="#e2e8f0" font-family="monospace" font-size="10">git push</text>
+    <circle cx="566" cy="238" r="5" fill="#fbbf24"/><text x="577" y="242" fill="#e2e8f0" font-family="monospace" font-size="10">GH Actions</text>
+    <circle cx="742" cy="238" r="5" fill="#4ade80"/><text x="753" y="242" fill="#4ade80" font-family="monospace" font-size="10" font-weight="700">Live SVG</text>
 
     {falling_snow_layer(w, h, seed=707, count=28)}
-    {corner_snow_layer(w, h, scale=1.0)}
+    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_stats_hud(data: dict[str, Any]) -> str:
-    w, h = 900, 275
+    w, h = 900, 290
     css = snow_shared_css(h) + """
     @keyframes donutTurn {
       from { transform: rotate(-90deg); }
       to   { transform: rotate(270deg); }
     }
     @keyframes ringGlow {
-      0%, 100% { stroke-opacity: 0.7; }
+      0%, 100% { stroke-opacity: 0.72; }
       50%      { stroke-opacity: 1; }
     }
     .donut-rot { animation: donutTurn 36s linear infinite; transform-origin: 0px 0px; }
@@ -1138,35 +1377,30 @@ def build_stats_hud(data: dict[str, Any]) -> str:
             f'stroke-dasharray="{max(2.0, seg - 1.5):.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" stroke-linecap="butt"/>'
         )
         offset += seg
-        ry = 98 + idx * 28
+        ry = 110 + idx * 28
         lang_rows.append(
             f'<circle cx="48" cy="{ry}" r="4.5" fill="{lcol}"/>'
             f'<text x="60" y="{ry+4}" fill="#e2e8f0" font-family="\'Segoe UI\', sans-serif" font-size="11.5" font-weight="600">{esc(lname)}</text>'
             f'<text x="176" y="{ry+4}" text-anchor="end" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="11">{pct:.1f}%</text>'
         )
 
-    # Crisp vector trophy icons (never relies on OS emoji rendering)
     trophy_icons = [
-        # Trophy cup
         '<path d="M -7,-7 H 7 V -2 A 7,7 0 0,1 -7,-2 Z M -10,-6 H -7 V -2 Q -10,-2 -10,-6 Z M 7,-6 H 10 Q 10,-2 7,-2 Z M 0,5 V 9 M -4,9 H 4" stroke="#fbbf24" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
-        # Star
-        '<polygon points="0,-9 2.6,-3 9,-2.5 4,1.8 5.6,8 0,4.6 -5.6,8 -4,1.8 -9,-2.5 -2.6,-3" fill="#7dd3fc"/>',
-        # Snowflake
-        '<path d="M 0,-8 L 0,8 M -7,-4 L 7,4 M -7,4 L 7,-4" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#e0f2fe"/>',
-        # Lightning bolt
-        '<path d="M 1,-9 L -6,1 H 0 L -2,9 L 6,-1 H 0 Z" fill="#4ade80"/>',
+        '<polygon points="0,-9 2.6,-3 9,-2.5 4,1.8 5.6,8 0,4.6 -5.6,8 -4,1.8 -9,-2.5 -2.6,-3" fill="#fbbf24"/>',
+        '<path d="M 0,-8 L 0,8 M -7,-4 L 7,4 M -7,4 L 7,-4" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#ffffff"/>',
+        '<polygon points="0,-9 -7,0 7,0" fill="#16a34a"/><polygon points="0,-3 -9,7 9,7" fill="#15803d"/><circle cx="0" cy="-9" r="2" fill="#fbbf24"/>',
     ]
 
     trophies = [
         (trophy_icons[0], "20+ Repos", f"{data['repos']} Public", "#fbbf24"),
-        (trophy_icons[1], "Star Magnet", f"{data['stars']} Stars", "#7dd3fc"),
-        (trophy_icons[2], "Winter Code", f"{data['contribs']} Contribs", "#a78bfa"),
-        (trophy_icons[3], "Polyglot", "6+ Stacks", "#4ade80"),
+        (trophy_icons[1], "Star Magnet", f"{data['stars']} Stars", "#fb7185"),
+        (trophy_icons[2], "Winter Code", f"{data['contribs']} Contribs", "#7dd3fc"),
+        (trophy_icons[3], "Xmas Builder", "6+ Stacks", "#4ade80"),
     ]
     trophy_svg = []
     for idx, (icon, title, sub, col) in enumerate(trophies):
         tx = 626 + (idx % 2) * 124
-        ty = 80 + (idx // 2) * 86
+        ty = 92 + (idx // 2) * 86
         dl = -0.55 * idx
         trophy_svg.append(
             f'<rect x="{tx}" y="{ty}" width="114" height="74" rx="11" fill="#131c2e" stroke="{col}" stroke-opacity="0.48" stroke-width="1.2"/>'
@@ -1184,71 +1418,140 @@ def build_stats_hud(data: dict[str, Any]) -> str:
   <g clip-path="url(#statsClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
 
-    <rect x="34" y="32" width="286" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
-    <text x="50" y="58" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12" font-weight="700">MOST USED LANGUAGES</text>
+    <rect x="34" y="44" width="286" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
+    <text x="50" y="70" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12" font-weight="700">MOST USED LANGUAGES</text>
     {''.join(lang_rows)}
-    <g transform="translate(252, 148)">
+    <g transform="translate(252, 160)">
       <circle cx="0" cy="0" r="{r}" stroke="#1e293b" stroke-width="12" fill="none"/>
       <g class="donut-rot">{''.join(donut_segs)}</g>
       <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="11" font-weight="700">STACK</text>
     </g>
 
-    <rect x="334" y="32" width="268" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
-    <text x="468" y="58" text-anchor="middle" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="12" font-weight="700">CONTRIBUTION TELEMETRY</text>
+    <rect x="334" y="44" width="268" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
+    <text x="468" y="70" text-anchor="middle" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="12" font-weight="700">CONTRIBUTION TELEMETRY</text>
 
-    <circle cx="468" cy="134" r="52" stroke="#1e293b" stroke-width="8" fill="none"/>
-    <circle class="ring-gl" cx="468" cy="134" r="52" stroke="#a78bfa" stroke-width="8" stroke-dasharray="255 327" stroke-linecap="round" transform="rotate(-90 468 134)" fill="none"/>
-    <text x="468" y="132" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="26" font-weight="800">{data['contribs']}</text>
-    <text x="468" y="150" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10.5">CONTRIBS / YR</text>
+    <!-- Evergreen Wreath Ring + Red Bow around Telemetry -->
+    <circle cx="468" cy="146" r="52" stroke="#14532d" stroke-width="10" fill="none"/>
+    <circle class="ring-gl" cx="468" cy="146" r="52" stroke="#4ade80" stroke-width="6" stroke-dasharray="240 327" stroke-linecap="round" transform="rotate(-90 468 146)" fill="none"/>
+    {draw_holly(468, 93, 0.85)}
+    <text x="468" y="144" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="26" font-weight="800">{data['contribs']}</text>
+    <text x="468" y="162" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10.5">CONTRIBS / YR</text>
 
-    <text x="388" y="214" text-anchor="middle" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['active_days']}</text>
-    <text x="388" y="229" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Active Days</text>
-    <text x="468" y="214" text-anchor="middle" fill="#f472b6" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['longest_streak']}d</text>
-    <text x="468" y="229" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Best Streak</text>
-    <text x="548" y="214" text-anchor="middle" fill="#fbbf24" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['followers']}</text>
-    <text x="548" y="229" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Followers</text>
+    <text x="388" y="226" text-anchor="middle" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['active_days']}</text>
+    <text x="388" y="241" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Active Days</text>
+    <text x="468" y="226" text-anchor="middle" fill="#fb7185" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['longest_streak']}d</text>
+    <text x="468" y="241" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Best Streak</text>
+    <text x="548" y="226" text-anchor="middle" fill="#fbbf24" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800">{data['followers']}</text>
+    <text x="548" y="241" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="10">Followers</text>
 
-    <rect x="614" y="32" width="252" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
-    <text x="740" y="58" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="12" font-weight="700">WINTER TROPHIES</text>
+    <rect x="614" y="44" width="252" height="214" rx="13" fill="#0d1526" stroke="#1e293b"/>
+    <text x="740" y="70" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="12" font-weight="700">WINTER CHRISTMAS TROPHIES</text>
     {''.join(trophy_svg)}
 
     {falling_snow_layer(w, h, seed=808, count=28)}
-    {corner_snow_layer(w, h, scale=1.0)}
+    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
-def build_snake_banner() -> str:
-    w, h = 900, 56
-    css = snow_shared_css(h) + """
-    @keyframes snakeSlide {
-      0%   { transform: translateX(-80px); }
-      100% { transform: translateX(920px); }
-    }
-    .mini-snake { animation: snakeSlide 9s linear infinite; }"""
+def load_raw_snake_svg() -> str:
+    """Fetch Platane/snk SVG from output branch (raw URL or local git object)."""
+    urls = [
+        f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/output/github-contribution-grid-snake-dark.svg",
+    ]
+    for u in urls:
+        try:
+            txt = fetch_text(u)
+            if "<rect" in txt and "@keyframes" in txt:
+                return txt
+        except Exception:
+            pass
+    try:
+        out = subprocess.check_output(
+            ["git", "show", "origin/output:github-contribution-grid-snake-dark.svg"],
+            cwd=str(ROOT_DIR),
+            text=True,
+            timeout=8,
+        )
+        if "<rect" in out:
+            return out
+    except Exception:
+        pass
+    return ""
+
+
+def build_winter_snake(data: dict[str, Any]) -> str:
+    w, h = 900, 275
+    css = snow_shared_css(h)
+    raw_snk = load_raw_snake_svg()
+
+    snk_style = ""
+    snk_body = ""
+    if raw_snk:
+        m_style = re.search(r"<style>(.*?)</style>", raw_snk, re.S)
+        m_rects = re.search(r"</style>\s*(.*)\s*</svg>", raw_snk, re.S)
+        if m_style and m_rects:
+            snk_style = m_style.group(1)
+            # Recolor contribution grid into frosty ice-blue & snow-white, and Santa-red snake
+            winter_vars = (
+                ":root{--cb:#0b1324;--cs:#7dd3fc;--ce:#0f192d;--c0:#132038;"
+                "--c1:#0c4a6e;--c2:#0284c7;--c3:#38bdf8;--c4:#e0f2fe}"
+            )
+            snk_style = re.sub(r":root\{[^}]+\}", winter_vars, snk_style, count=1)
+            snk_style += (
+                ".s.s0{fill:#ef4444 !important;stroke:#fef08a;stroke-width:1px;}"
+                ".s.s1{fill:#ffffff !important;}"
+                ".s.s2{fill:#7dd3fc !important;}"
+                ".s.s3{fill:#38bdf8 !important;}"
+            )
+            snk_body = m_rects.group(1)
+
+    if not snk_body:
+        # Fallback winter grid & animated snake if raw snake SVG unavailable
+        cells = []
+        for col in range(52):
+            for row in range(7):
+                lvl_col = "#132038" if (col + row) % 5 else "#38bdf8"
+                cells.append(f'<rect x="{col*16}" y="{row*16}" width="12" height="12" rx="2" fill="{lvl_col}"/>')
+        snk_style += (
+            "@keyframes fbSnake{0%{transform:translate(0px,0px)}50%{transform:translate(760px,48px)}100%{transform:translate(0px,0px)}}"
+            ".fb-s{animation:fbSnake 14s linear infinite;}"
+        )
+        snk_body = "".join(cells) + '<rect class="fb-s" x="0" y="0" width="16" height="14" rx="4" fill="#ef4444"/>'
+
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>{snow_shared_defs(w, h, "snkClip", 14)}</defs>
-  <style>{css}</style>
-  <g clip-path="url(#snkClip)">
+  <defs>{snow_shared_defs(w, h, "winSnkClip", 16)}</defs>
+  <style>{css}\n{snk_style}</style>
+  <g clip-path="url(#winSnkClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <g class="mini-snake" opacity="0.55">
-      <rect x="0" y="24" width="10" height="8" rx="2" fill="#2dd4bf"/>
-      <rect x="13" y="24" width="10" height="8" rx="2" fill="#38bdf8"/>
-      <rect x="26" y="24" width="10" height="8" rx="2" fill="#7dd3fc"/>
-      <rect x="39" y="24" width="12" height="8" rx="3" fill="#a78bfa"/>
+
+    <!-- Header -->
+    <circle cx="50" cy="48" r="4.5" fill="#ef4444"/>
+    <text x="64" y="52" fill="#e0f2fe" font-family="'Fira Code', monospace" font-size="12.5" font-weight="700">WINTER CHRISTMAS CONTRIBUTION SNAKE</text>
+    <text x="854" y="52" text-anchor="end" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10.5">SANTA SNAKE • ICE COMMITS ({data['contribs']}/YR)</text>
+
+    <!-- Frozen Contribution Arena -->
+    <rect x="28" y="64" width="844" height="174" rx="12" fill="#0b1222" stroke="#1e293b" stroke-width="1.2"/>
+    <g transform="translate(46, 86) scale(0.93)">
+      {snk_body}
     </g>
-    <circle cx="242" cy="28" r="4.5" fill="#4ade80"/>
-    <text x="458" y="33" text-anchor="middle" fill="#bae6fd" font-family="'Fira Code', monospace" font-size="13" font-weight="700">LIVE CONTRIBUTION SNAKE • SNOWY WINTER GRID</text>
-    {falling_snow_layer(w, h, seed=909, count=16)}
-    {corner_snow_layer(w, h, scale=0.65)}
+
+    <!-- Christmas Decorations in Lower Corners -->
+    {draw_christmas_tree(44, 212, scale=0.44)}
+    {draw_gift_box(64, 232, 18, 14, "#dc2626", "#fbbf24")}
+    {draw_candy_cane(852, 218, 0.8)}
+    {draw_gift_box(822, 232, 18, 14, "#16a34a", "#fb7185")}
+
+    {falling_snow_layer(w, h, seed=909, count=28)}
+    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
   </g>
-  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" stroke="url(#iceBorder)" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_footer_snow() -> str:
-    w, h = 900, 165
+    w, h = 900, 185
     css = snow_shared_css(h) + """
     @keyframes footerGlow {
       0%, 100% { opacity: 0.65; }
@@ -1260,22 +1563,32 @@ def build_footer_snow() -> str:
     {snow_shared_defs(w, h, "footClip", 16)}
     <linearGradient id="footAurora" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>{css}</style>
   <g clip-path="url(#footClip)">
     <rect width="{w}" height="{h}" fill="url(#arcticBg)"/>
-    <path class="f-glow" d="M 0,105 Q 230,30 460,92 T 900,55 L 900,165 L 0,165 Z" fill="url(#footAurora)"/>
-    <path d="M 0,136 Q 210,110 450,134 T 900,124 L 900,165 L 0,165 Z" fill="#132038"/>
-    <path d="M 0,148 Q 270,130 560,148 T 900,140 L 900,165 L 0,165 Z" fill="#e0f2fe" opacity="0.18"/>
+    <path class="f-glow" d="M 0,115 Q 230,40 460,102 T 900,65 L 900,185 L 0,185 Z" fill="url(#footAurora)"/>
+    <path d="M 0,148 Q 210,122 450,146 T 900,136 L 900,185 L 0,185 Z" fill="#132038"/>
 
-    <text x="450" y="58" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
-    <text x="450" y="86" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="12">CRAFTED BY AJEESH I V • CONNECTED TO Ajeesh-iv/Ajeesh-iv • WINTER 2026</text>
+    <!-- Cozy Snowy Christmas Houses + Pine Trees -->
+    {draw_christmas_tree(88, 126, scale=0.85)}
+    {draw_gift_box(122, 146, 20, 16, "#dc2626", "#fbbf24")}
+    <g transform="translate(730, 118)">
+      <rect x="0" y="16" width="38" height="28" fill="#1e293b"/>
+      <polygon points="-5,16 19,-2 43,16" fill="#e0f2fe"/>
+      <rect x="8" y="24" width="9" height="9" rx="1" fill="#fde047"/>
+      <rect x="22" y="24" width="9" height="9" rx="1" fill="#fde047"/>
+    </g>
+    {draw_christmas_tree(812, 126, scale=0.88)}
+
+    <text x="450" y="76" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
+    <text x="450" y="104" text-anchor="middle" fill="#fecdd3" font-family="'Fira Code', monospace" font-size="12">MERRY CHRISTMAS &amp; HAPPY CODING • AJEESH I V • WINTER 2026</text>
 
     {falling_snow_layer(w, h, seed=1010, count=32)}
-    {corner_snow_layer(w, h, scale=1.0)}
+    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=12)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1295,7 +1608,7 @@ def main() -> None:
         "id-card.svg": build_id_card(data, avatar_uri),
         "activity-bar.svg": build_activity_bar(data),
         "stats-hud.svg": build_stats_hud(data),
-        "snake-banner.svg": build_snake_banner(),
+        "winter-snake.svg": build_winter_snake(data),
         "footer-snow.svg": build_footer_snow(),
     }
     outputs.update(build_all_project_cards())

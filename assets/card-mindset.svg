@@ -1,8 +1,8 @@
-<svg width="438" height="240" viewBox="0 0 438 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="438" height="255" viewBox="0 0 438 255" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     
     <clipPath id="mindClip">
-      <rect x="0" y="0" width="438" height="240" rx="16"/>
+      <rect x="0" y="0" width="438" height="255" rx="16"/>
     </clipPath>
     <linearGradient id="arcticBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070b14"/>
@@ -10,19 +10,19 @@
       <stop offset="100%" stop-color="#0a1220"/>
     </linearGradient>
     <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="65%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+      <stop offset="58%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.86"/>
     </linearGradient>
     <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
@@ -38,30 +38,40 @@
   <style>
     @keyframes snowFallA {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      10%  { opacity: 0.95; }
-      50%  { transform: translate(13px, 135px); opacity: 0.9; }
-      90%  { opacity: 0.92; }
-      100% { transform: translate(-8px, 270px); opacity: 0; }
+      10%  { opacity: 0.92; }
+      50%  { transform: translate(13px, 142px); opacity: 0.85; }
+      90%  { opacity: 0.88; }
+      100% { transform: translate(-8px, 285px); opacity: 0; }
     }
     @keyframes snowFallB {
       0%   { transform: translate(0px, -18px); opacity: 0; }
-      12%  { opacity: 0.85; }
-      50%  { transform: translate(-14px, 135px); opacity: 0.78; }
-      88%  { opacity: 0.82; }
-      100% { transform: translate(9px, 270px); opacity: 0; }
+      12%  { opacity: 0.82; }
+      50%  { transform: translate(-14px, 142px); opacity: 0.76; }
+      88%  { opacity: 0.8; }
+      100% { transform: translate(9px, 285px); opacity: 0; }
     }
     @keyframes crystalSpin {
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
     @keyframes frostTwinkle {
-      0%, 100% { opacity: 0.3; transform: scale(0.75); }
-      50%      { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.32; transform: scale(0.75); }
+      50%      { opacity: 1; transform: scale(1.18); }
+    }
+    @keyframes bulbGlowA {
+      0%, 100% { opacity: 0.48; }
+      50%      { opacity: 1; }
+    }
+    @keyframes bulbGlowB {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
     }
     .sf-a { animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }
     .sf-b { animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }
     .sf-spin { animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }
     .twinkle { animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+    .bulb-a { animation: bulbGlowA 2.2s ease-in-out var(--dl, 0s) infinite; }
+    .bulb-b { animation: bulbGlowB 2.2s ease-in-out var(--dl, 0s) infinite; }
     @keyframes coreBreath {
       0%, 100% { transform: scale(1); opacity: 0.85; }
       50%      { transform: scale(1.16); opacity: 1; }
@@ -73,41 +83,64 @@
     .core-orb { animation: coreBreath 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .ring-dash { animation: ringDash 7s linear infinite; }</style>
   <g clip-path="url(#mindClip)">
-    <rect width="438" height="240" fill="url(#arcticBg)"/>
-    <text x="219" y="34" text-anchor="middle" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Healthy body, curious mind</text>
+    <rect width="438" height="255" fill="url(#arcticBg)"/>
+    <text x="219" y="46" text-anchor="middle" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Healthy body, curious mind</text>
 
-    <rect x="44" y="50" width="350" height="128" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
-    <circle cx="219" cy="114" r="64" fill="url(#mindGlow)"/>
+    <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
+    <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
 
-    <path id="sigPath1" d="M 88,92 Q 154,68 219,114 T 350,92" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
-    <path id="sigPath2" d="M 88,136 Q 154,160 219,114 T 350,136" stroke="#a78bfa" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
-    <circle cx="219" cy="114" r="38" stroke="#7dd3fc" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="1.4" class="ring-dash"/>
+    <path id="sigPath1" d="M 88,100 Q 154,76 219,122 T 350,100" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
+    <path id="sigPath2" d="M 88,144 Q 154,168 219,122 T 350,144" stroke="#fb7185" stroke-opacity="0.4" stroke-width="1.6" fill="none"/>
+    <circle cx="219" cy="122" r="38" stroke="#fbbf24" stroke-opacity="0.38" stroke-dasharray="6 6" stroke-width="1.4" class="ring-dash"/>
 
     <circle r="4" fill="#7dd3fc">
       <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#sigPath1"/></animateMotion>
     </circle>
-    <circle r="4" fill="#f472b6">
+    <circle r="4" fill="#fb7185">
       <animateMotion dur="3.7s" begin="-1.4s" repeatCount="indefinite"><mpath href="#sigPath2"/></animateMotion>
     </circle>
 
     <g>
-      <circle cx="88" cy="92" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-      <text x="88" y="96" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">AI</text>
-      <circle cx="88" cy="136" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
-      <text x="88" y="140" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">UI</text>
-      <circle cx="350" cy="92" r="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
-      <text x="350" y="96" text-anchor="middle" fill="#99f6e4" font-family="monospace" font-size="9.5">API</text>
-      <circle cx="350" cy="136" r="14" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
-      <text x="350" y="140" text-anchor="middle" fill="#fbcfe8" font-family="monospace" font-size="9.5">OPS</text>
+      <circle cx="88" cy="100" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">AI</text>
+      <circle cx="88" cy="144" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="88" y="148" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">UI</text>
+      <circle cx="350" cy="100" r="14" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="9.5">API</text>
+      <circle cx="350" cy="144" r="14" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="350" y="148" text-anchor="middle" fill="#fecdd3" font-family="monospace" font-size="9.5">OPS</text>
     </g>
 
     <g class="core-orb">
-      <circle cx="219" cy="114" r="22" fill="#172554" stroke="#a78bfa" stroke-width="2"/>
-      <text x="219" y="118" text-anchor="middle" fill="#f0f9ff" font-family="monospace" font-size="11" font-weight="700">SYS</text>
+      <circle cx="219" cy="122" r="22" fill="#172554" stroke="#fbbf24" stroke-width="2"/>
+      <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="700">SYS</text>
     </g>
 
-    <text x="219" y="198" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Continuous exploration, scalable system designs,</text>
-    <text x="219" y="214" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Continuous exploration, scalable system designs,</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
+
+    <!-- Christmas Theme Elements -->
+    <g transform="translate(42,232) scale(0.90)"><path d="M 0,0 Q -12,-8 -16,2 Q -8,8 0,0 Z" fill="#16a34a"/><path d="M 0,0 Q 12,-8 16,2 Q 8,8 0,0 Z" fill="#15803d"/><circle cx="-3" cy="1" r="3" fill="#ef4444"/><circle cx="3" cy="1" r="3" fill="#dc2626"/><circle cx="0" cy="-3" r="3" fill="#f43f5e"/></g>
+    
+  <g transform="translate(396, 208) scale(0.48)">
+    <rect x="-6" y="34" width="12" height="14" rx="2" fill="#78350f"/>
+    <polygon points="0,-42 -22,-10 22,-10" fill="#15803d"/>
+    <polygon points="0,-24 -28,12 28,12" fill="#166534"/>
+    <polygon points="0,-6 -34,36 34,36" fill="#14532d"/>
+    <!-- Snow on branches -->
+    <path d="M -14,-16 Q 0,-12 14,-16 L 10,-22 Q 0,-18 -10,-22 Z" fill="#e0f2fe" opacity="0.88"/>
+    <path d="M -21,4 Q 0,9 21,4 L 16,-2 Q 0,3 -16,-2 Z" fill="#e0f2fe" opacity="0.88"/>
+    <!-- Star Topper -->
+    <polygon class="twinkle" points="0,-54 3,-46 11,-46 5,-41 7,-33 0,-38 -7,-33 -5,-41 -11,-46 -3,-46" fill="#fbbf24"/>
+    <!-- Ornaments -->
+    <circle class="bulb-a" cx="-8" cy="-16" r="3" fill="#fb7185"/>
+    <circle class="bulb-b" cx="9" cy="-12" r="3" fill="#7dd3fc"/>
+    <circle class="bulb-a" cx="-13" cy="6" r="3.2" fill="#fbbf24"/>
+    <circle class="bulb-b" cx="6" cy="9" r="3.2" fill="#f472b6"/>
+    <circle class="bulb-a" cx="-18" cy="26" r="3.4" fill="#38bdf8"/>
+    <circle class="bulb-b" cx="15" cy="24" r="3.4" fill="#fb7185"/>
+    <circle class="bulb-a" cx="0" cy="20" r="3.2" fill="#fbbf24"/>
+  </g>
 
     <g class="falling-snow" pointer-events="none">
   <g class="sf-a" style="--d:6.59s;--dl:-4.88s;" opacity="0.72"><g transform="translate(30,0)"><g class="sf-spin"><path d="M0,-3.1 L0,3.1 M-2.7,-1.6 L2.7,1.6 M-2.7,1.6 L2.7,-1.6" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
@@ -134,12 +167,19 @@
   <g class="sf-b" style="--d:6.43s;--dl:-2.90s;" opacity="0.76"><circle cx="90" cy="0" r="4.6" fill="url(#flakeGlow)"/><circle cx="90" cy="0" r="1.6" fill="#ffffff" opacity="0.88"/></g>
   </g>
     
-  <g class="corner-snow" pointer-events="none">
-    <g transform="translate(0,0) scale(0.84)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(438,0) scale(-0.84,0.84)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(0,240) scale(0.84)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
-    <g transform="translate(438,240) scale(-0.84,0.84)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+  <g class="full-snow-frame" pointer-events="none">
+    <!-- Full Top Snow Blanket + Icicles -->
+    <path d="M 0,0.0 L 0.0,27.9 Q 0.0,27.9 27.4,24.9 Q 54.8,21.9 82.1,18.6 Q 109.5,15.3 136.9,13.4 Q 164.2,11.5 191.6,12.3 Q 219.0,13.0 246.4,15.1 Q 273.8,17.1 301.1,16.9 Q 328.5,16.6 355.9,16.6 Q 383.2,16.6 410.6,21.0 L 438.0,25.3 L 438,0.0 Z" fill="#7dd3fc" opacity="0.28"/>
+    <path d="M 0,0.0 L 0.0,23.4 Q 0.0,23.4 27.4,20.4 Q 54.8,17.4 82.1,14.1 Q 109.5,10.8 136.9,8.9 Q 164.2,7.0 191.6,7.8 Q 219.0,8.5 246.4,10.6 Q 273.8,12.6 301.1,12.4 Q 328.5,12.1 355.9,12.1 Q 383.2,12.1 410.6,16.5 L 438.0,20.8 L 438,0.0 Z" fill="url(#snowCapGrad)"/>
+    <path d="M 51.8,15.4 Q 54.8,27.9 57.8,15.4 Z" fill="#bae6fd" opacity="0.72"/><path d="M 161.2,5.0 Q 164.2,14.0 167.2,5.0 Z" fill="#bae6fd" opacity="0.72"/><path d="M 270.8,10.6 Q 273.8,26.6 276.8,10.6 Z" fill="#bae6fd" opacity="0.72"/><path d="M 380.2,10.1 Q 383.2,22.6 386.2,10.1 Z" fill="#bae6fd" opacity="0.72"/>
+    <path d="M 42.0,15.5 L 81.3,19.0 L 120.7,19.9 L 160.0,17.4 L 199.3,17.5 L 238.7,19.9 L 278.0,19.0 L 317.3,15.6 L 356.7,19.1 L 396.0,19.9" stroke="#334155" stroke-width="1.1" fill="none" opacity="0.8"/><line x1="42.0" y1="15.5" x2="42.0" y2="19.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="21.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.00s" cx="42.0" cy="21.5" r="2.7" fill="#fb7185"/><line x1="81.3" y1="19.0" x2="81.3" y2="23.0" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.35s" cx="81.3" cy="25.0" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.35s" cx="81.3" cy="25.0" r="2.7" fill="#fbbf24"/><line x1="120.7" y1="19.9" x2="120.7" y2="23.9" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.70s" cx="120.7" cy="25.9" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.70s" cx="120.7" cy="25.9" r="2.7" fill="#4ade80"/><line x1="160.0" y1="17.4" x2="160.0" y2="21.4" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-1.05s" cx="160.0" cy="23.4" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-1.05s" cx="160.0" cy="23.4" r="2.7" fill="#38bdf8"/><line x1="199.3" y1="17.5" x2="199.3" y2="21.5" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.40s" cx="199.3" cy="23.5" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.40s" cx="199.3" cy="23.5" r="2.7" fill="#fb7185"/><line x1="238.7" y1="19.9" x2="238.7" y2="23.9" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.00s" cx="238.7" cy="25.9" r="5.2" fill="#fbbf24" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.00s" cx="238.7" cy="25.9" r="2.7" fill="#fbbf24"/><line x1="278.0" y1="19.0" x2="278.0" y2="23.0" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-0.35s" cx="278.0" cy="25.0" r="5.2" fill="#4ade80" opacity="0.26"/><circle class="bulb-a" style="--dl:-0.35s" cx="278.0" cy="25.0" r="2.7" fill="#4ade80"/><line x1="317.3" y1="15.6" x2="317.3" y2="19.6" stroke="#475569" stroke-width="1"/><circle class="bulb-b" style="--dl:-0.70s" cx="317.3" cy="21.6" r="5.2" fill="#38bdf8" opacity="0.26"/><circle class="bulb-b" style="--dl:-0.70s" cx="317.3" cy="21.6" r="2.7" fill="#38bdf8"/><line x1="356.7" y1="19.1" x2="356.7" y2="23.1" stroke="#475569" stroke-width="1"/><circle class="bulb-a" style="--dl:-1.05s" cx="356.7" cy="25.1" r="5.2" fill="#fb7185" opacity="0.26"/><circle class="bulb-a" style="--dl:-1.05s" cx="356.7" cy="25.1" r="2.7" fill="#fb7185"/>
+
+    <!-- Full Bottom Snowbank -->
+    <path d="M 0,255.0 L 0.0,224.1 Q 0.0,224.1 27.4,229.8 Q 54.8,235.6 82.1,239.4 Q 109.5,243.2 136.9,242.8 Q 164.2,242.3 191.6,240.5 Q 219.0,238.6 246.4,238.2 Q 273.8,237.8 301.1,239.5 Q 328.5,241.2 355.9,240.3 Q 383.2,239.3 410.6,233.5 L 438.0,227.6 L 438,255.0 Z" fill="#38bdf8" opacity="0.24"/>
+    <path d="M 0,255.0 L 0.0,228.6 Q 0.0,228.6 27.4,234.3 Q 54.8,240.1 82.1,243.9 Q 109.5,247.7 136.9,247.3 Q 164.2,246.8 191.6,245.0 Q 219.0,243.1 246.4,242.7 Q 273.8,242.3 301.1,244.0 Q 328.5,245.7 355.9,244.8 Q 383.2,243.8 410.6,238.0 L 438.0,232.1 L 438,255.0 Z" fill="url(#snowBankGrad)"/>
+    <path class="twinkle" style="--dl:-0.5s" d="M 28,247 L 28,241 M 25,244 L 31,244" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+    <path class="twinkle" style="--dl:-1.4s" d="M 410,247 L 410,241 M 407,244 L 413,244" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
   </g>
   </g>
-  <rect x="0.75" y="0.75" width="436.5" height="238.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="436.5" height="253.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>
