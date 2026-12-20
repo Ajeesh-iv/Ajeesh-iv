@@ -132,7 +132,7 @@
     <rect x="170" y="182" width="560" height="34" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="1"/>
     <text x="258" y="203" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="12">22 Public Repos</text>
     <circle cx="348" cy="199" r="2.2" fill="#475569"/>
-    <text x="440" y="203" text-anchor="middle" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="12">79 Contributions</text>
+    <text x="440" y="203" text-anchor="middle" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="12">80 Contributions</text>
     <circle cx="532" cy="199" r="2.2" fill="#475569"/>
     <text x="628" y="203" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="12">Nagercoil • Open to Build</text>
 
