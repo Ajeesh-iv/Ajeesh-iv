@@ -7,7 +7,7 @@
 
 <!-- Animated Typing Subtitle -->
 <a href="https://github.com/Ajeesh-iv">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=7DD3FC&center=true&vCenter=true&width=640&lines=AI+Prompt+Engineer+%7C+Full-Stack+%26+Frontend+Architect;Crafting+interactive+interfaces%2C+AI+agents+%26+automation;Snow+Edition+2026+%E2%80%A2+Always+learning%2C+always+building" alt="Typing Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=7DD3FC&center=true&vCenter=true&width=660&lines=Merry+Christmas+%26+Happy+Building+%E2%80%A2+Winter+2026;AI+Prompt+Engineer+%7C+Full-Stack+%26+Frontend+Architect;Crafting+interactive+interfaces%2C+AI+agents+%26+automation" alt="Typing Subtitle" />
 </a>
 
 <!-- Interactive Quick Navigation & Live Profile Badges -->

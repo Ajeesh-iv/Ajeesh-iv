@@ -530,6 +530,60 @@ def draw_santa_hat(cx: int, cy: int, scale: float = 1.0) -> str:
     )
 
 
+def draw_christmas_bells(x: int, y: int, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({x},{y}) scale({scale:.2f})">'
+        f'<path d="M -10,6 C -10,-6 -2,-10 -2,-10 C -2,-10 5,-5 3,7 L -12,9 Z" fill="#fbbf24" transform="rotate(-14)"/>'
+        f'<path d="M -3,7 C -5,-5 2,-10 2,-10 C 2,-10 10,-6 10,6 L 12,9 Z" fill="#f59e0b" transform="rotate(14)"/>'
+        f'<circle cx="-5" cy="9" r="2.2" fill="#fde047"/>'
+        f'<circle cx="5" cy="9" r="2.2" fill="#fde047"/>'
+        f'<path d="M -6,-10 Q 0,-15 6,-10 Q 0,-6 -6,-10 Z" fill="#ef4444"/>'
+        f'<circle cx="0" cy="-10" r="2.8" fill="#dc2626"/>'
+        f'</g>'
+    )
+
+
+def draw_nativity_scene(cx: int, cy: int) -> str:
+    """Reverent Jesus Nativity scene: Star of Bethlehem, golden light rays, cross crest, snow-capped stable & Baby Jesus in manger."""
+    return f"""
+  <g transform="translate({cx}, {cy})">
+    <!-- Radiant Star of Bethlehem -->
+    <g transform="translate(0, -88)">
+      <circle class="twinkle" cx="0" cy="0" r="22" fill="#fde047" opacity="0.16"/>
+      <polygon points="0,-24 4.5,-6 22,-3 6,2 14,18 0,7 -14,18 -6,2 -22,-3 -4.5,-6" fill="#fde047" opacity="0.32"/>
+      <path class="twinkle" d="M 0,-18 L 3,-3 L 15,0 L 3,3 L 0,20 L -3,3 L -15,0 L -3,-3 Z" fill="#fef08a"/>
+      <circle cx="0" cy="0" r="3.2" fill="#ffffff"/>
+    </g>
+    <!-- Soft Golden Beam Shining Down on Manger -->
+    <polygon points="0,-70 -38,32 38,32" fill="#fde047" opacity="0.08"/>
+
+    <!-- Wooden Stable Frame + Snow-Dusted Roof -->
+    <rect x="-42" y="-12" width="6" height="50" rx="1.5" fill="#78350f"/>
+    <rect x="36" y="-12" width="6" height="50" rx="1.5" fill="#78350f"/>
+    <polygon points="-48,-10 0,-42 48,-10" fill="#451a03" stroke="#92400e" stroke-width="1.4"/>
+    <!-- Snow on Stable Roof -->
+    <path d="M -50,-10 L 0,-44 L 50,-10 L 42,-8 L 0,-36 L -42,-8 Z" fill="url(#snowCapGrad)"/>
+    <!-- Golden Cross Crest -->
+    <rect x="-2" y="-58" width="4" height="16" rx="1.2" fill="#fde047"/>
+    <rect x="-7" y="-53" width="14" height="3.8" rx="1.2" fill="#fde047"/>
+
+    <!-- Wooden Manger Crib with Golden Hay & Baby Jesus -->
+    <g transform="translate(0, 20)">
+      <!-- X-frame legs -->
+      <line x1="-18" y1="0" x2="14" y2="20" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+      <line x1="18" y1="0" x2="-14" y2="20" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+      <!-- Hay & Crib Basin -->
+      <ellipse cx="0" cy="-1" rx="22" ry="7" fill="#f59e0b"/>
+      <path d="M -22,0 L 22,0 L 15,12 L -15,12 Z" fill="#78350f" stroke="#b45309" stroke-width="1"/>
+      <!-- Baby Jesus Swaddled + Halo -->
+      <circle cx="-8" cy="-8" r="8.5" fill="none" stroke="#fde047" stroke-width="1.6" opacity="0.85"/>
+      <ellipse cx="4" cy="-5" rx="11" ry="5.5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/>
+      <circle cx="-8" cy="-8" r="5" fill="#fed7aa"/>
+      <circle cx="-8" cy="-8" r="2.8" fill="#fef3c7" opacity="0.35"/>
+    </g>
+  </g>"""
+
+
 def build_hero_banner(data: dict[str, Any]) -> str:
     w, h = 900, 265
     css = snow_shared_css(h) + """
@@ -609,14 +663,15 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     <path d="M 0,224 Q 190,198 410,222 T 900,210 L 900,265 L 0,265 Z" fill="#111c33" opacity="0.85"/>
     <path d="M 0,238 Q 270,218 540,240 T 900,230 L 900,265 L 0,265 Z" fill="#162440" opacity="0.92"/>
 
-    <!-- Left: Animated Christmas Grandpa (Santa Claus) + Gifts -->
-    {draw_santa_claus(106, 178)}
-    {draw_gift_box(144, 218, 22, 18, "#e11d48", "#fbbf24")}
+    <!-- Left Corner: Jesus Nativity Theme (Star of Bethlehem + Manger + Cross) -->
+    {draw_nativity_scene(108, 186)}
 
-    <!-- Right: Decorated Snowy Christmas Tree + Gifts -->
-    {draw_christmas_tree(802, 184, scale=1.22)}
-    {draw_gift_box(750, 218, 20, 16, "#0284c7", "#fde047")}
-    {draw_gift_box(828, 221, 19, 15, "#16a34a", "#fb7185")}
+    <!-- Right Corner: Christmas Grandpa (Santa Claus) + Gifts -->
+    <g transform="translate(796, 178) scale(-1, 1)">
+      {draw_santa_claus(0, 0)}
+    </g>
+    {draw_gift_box(736, 216, 21, 17, "#0284c7", "#fde047")}
+    {draw_gift_box(828, 219, 20, 16, "#16a34a", "#fb7185")}
 
     <!-- Center: Festive Holiday Pill -->
     <g class="anim-float">
@@ -648,14 +703,14 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     <text x="610" y="207" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">Nagercoil • Open to Build</text>
 
     {falling_snow_layer(w, h, seed=101, count=36)}
-    {full_snow_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=12, bot_thick=12)}
+    {full_snow_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=14, bot_thick=14)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="18" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
 
 
 def build_snow_divider(seed: int = 77) -> str:
-    w, h = 900, 38
+    w, h = 900, 44
     css = snow_shared_css(h) + """
     @keyframes beamSlide {
       0%   { transform: translateX(-260px); }
@@ -666,9 +721,9 @@ def build_snow_divider(seed: int = 77) -> str:
   <defs>
     {snow_shared_defs(w, h, "divClip", 12)}
     <linearGradient id="divLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.25"/>
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.3"/>
     </linearGradient>
     <linearGradient id="divBeam" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -679,11 +734,15 @@ def build_snow_divider(seed: int = 77) -> str:
   <style>{css}</style>
   <g clip-path="url(#divClip)">
     <rect width="{w}" height="{h}" fill="#080d18" rx="12"/>
-    <rect x="60" y="18" width="780" height="2" rx="1" fill="url(#divLine)"/>
-    <rect class="beam" x="0" y="17" width="180" height="4" rx="2" fill="url(#divBeam)"/>
-    {draw_holly(450, 19, scale=0.85)}
-    {falling_snow_layer(w, h, seed=seed, count=12)}
-    {full_snow_frame_layer(w, h, scale=0.45, show_lights=False, top_thick=6, bot_thick=6)}
+    <rect x="60" y="21" width="780" height="2" rx="1" fill="url(#divLine)"/>
+    <rect class="beam" x="0" y="20" width="180" height="4" rx="2" fill="url(#divBeam)"/>
+    <circle cx="190" cy="22" r="3.5" fill="#fb7185" class="bulb-a"/>
+    <circle cx="320" cy="22" r="3.5" fill="#fbbf24" class="bulb-b"/>
+    {draw_holly(450, 22, scale=0.95)}
+    <circle cx="580" cy="22" r="3.5" fill="#4ade80" class="bulb-a"/>
+    <circle cx="710" cy="22" r="3.5" fill="#38bdf8" class="bulb-b"/>
+    {falling_snow_layer(w, h, seed=seed, count=14)}
+    {full_snow_frame_layer(w, h, scale=0.52, show_lights=False, top_thick=8, bot_thick=8)}
   </g>
 </svg>"""
 
@@ -757,11 +816,12 @@ def build_card_interfaces() -> str:
     <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">and fluid 60fps micro-interactions. ↗ Visit portfolio</text>
 
     <!-- Christmas Theme Elements -->
-    {draw_gift_box(382, 215, 20, 16, "#e11d48", "#fbbf24")}
-    {draw_candy_cane(32, 208, 0.8)}
+    {draw_gift_box(382, 213, 21, 17, "#e11d48", "#fbbf24")}
+    {draw_candy_cane(32, 206, 0.85)}
+    {draw_christmas_bells(368, 42, 0.72)}
 
     {falling_snow_layer(w, h, seed=202, count=22)}
-    {full_snow_frame_layer(w, h, scale=0.84, show_lights=True, top_thick=10, bot_thick=10)}
+    {full_snow_frame_layer(w, h, scale=0.88, show_lights=True, top_thick=12, bot_thick=12)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -829,11 +889,12 @@ def build_card_mindset() -> str:
     <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
 
     <!-- Christmas Theme Elements -->
-    {draw_holly(42, 232, 0.9)}
-    {draw_christmas_tree(396, 208, scale=0.48)}
+    {draw_holly(42, 228, 0.95)}
+    {draw_christmas_tree(396, 206, scale=0.52)}
+    {draw_christmas_bells(74, 42, 0.72)}
 
     {falling_snow_layer(w, h, seed=303, count=22)}
-    {full_snow_frame_layer(w, h, scale=0.84, show_lights=True, top_thick=10, bot_thick=10)}
+    {full_snow_frame_layer(w, h, scale=0.88, show_lights=True, top_thick=12, bot_thick=12)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -957,11 +1018,13 @@ def build_tech_orbit() -> str:
     {''.join(pills_svg)}
 
     <!-- Christmas Elements -->
-    {draw_holly(842, 260, 0.9)}
-    {draw_gift_box(42, 238, 22, 18, "#dc2626", "#fde047")}
+    {draw_christmas_tree(848, 226, scale=0.65)}
+    {draw_holly(320, 258, 0.95)}
+    {draw_gift_box(42, 236, 22, 18, "#dc2626", "#fbbf24")}
+    {draw_christmas_bells(74, 52, 0.82)}
 
     {falling_snow_layer(w, h, seed=404, count=28)}
-    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=13)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1098,11 +1161,13 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
     {''.join(skill_bars)}
 
     <!-- Christmas Elements -->
-    {draw_holly(848, 294, 0.92)}
-    {draw_gift_box(274, 276, 20, 16, "#dc2626", "#fbbf24")}
+    {draw_christmas_tree(858, 256, scale=0.62)}
+    {draw_holly(828, 294, 0.92)}
+    {draw_gift_box(274, 274, 20, 16, "#dc2626", "#fbbf24")}
+    {draw_christmas_bells(848, 56, 0.82)}
 
     {falling_snow_layer(w, h, seed=505, count=30)}
-    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=11, bot_thick=11)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=13)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1141,7 +1206,7 @@ def build_project_card(
 
     {christmas_svg}
     {falling_snow_layer(w, h, seed=seed, count=20)}
-    {full_snow_frame_layer(w, h, scale=0.78, show_lights=True, top_thick=10, bot_thick=10)}
+    {full_snow_frame_layer(w, h, scale=0.82, show_lights=True, top_thick=12, bot_thick=12)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1195,22 +1260,22 @@ def build_all_project_cards() -> dict[str, str]:
         "project-boq.svg": build_project_card(
             601, "pBoqClip", "BOQ-from-CAD Engine", "Automated BOQ extraction from CAD geometry",
             "Python • CAD Parsing • Cost AI", "#38bdf8", boq_icon,
-            draw_candy_cane(396, 168, 0.85), boq_css
+            draw_candy_cane(396, 166, 0.9) + draw_christmas_bells(36, 178, 0.72), boq_css
         ),
         "project-rag.svg": build_project_card(
             602, "pRagClip", "RAG Platform & AI Agent", "Privacy-first semantic retrieval & LLM engine",
             "Python • Vector RAG • Next.js", "#a78bfa", rag_icon,
-            draw_holly(394, 184, 0.9), rag_css
+            draw_holly(394, 182, 0.95) + draw_gift_box(26, 172, 18, 14, "#0284c7", "#fbbf24"), rag_css
         ),
         "project-realtime.svg": build_project_card(
             603, "pRtClip", "Realtime Collab & Chat", "Encrypted live sync & modern messaging UI",
             "Next.js • TypeScript • Tailwind", "#2dd4bf", rt_icon,
-            draw_gift_box(388, 174, 20, 16, "#e11d48", "#fbbf24"), rt_css
+            draw_gift_box(388, 172, 20, 16, "#e11d48", "#fbbf24") + draw_candy_cane(34, 166, 0.8), rt_css
         ),
         "project-workflow.svg": build_project_card(
             604, "pWfClip", "Kotlin Workflow & ERP", "Android automation & smart task reminders",
             "Kotlin • TypeScript • Automation", "#4ade80", wf_icon,
-            draw_christmas_tree(398, 168, scale=0.45), ""
+            draw_christmas_tree(398, 166, scale=0.48) + draw_holly(38, 182, 0.9), ""
         ),
     }
 
@@ -1344,8 +1409,10 @@ def build_activity_bar(data: dict[str, Any]) -> str:
     <circle cx="566" cy="238" r="5" fill="#fbbf24"/><text x="577" y="242" fill="#e2e8f0" font-family="monospace" font-size="10">GH Actions</text>
     <circle cx="742" cy="238" r="5" fill="#4ade80"/><text x="753" y="242" fill="#4ade80" font-family="monospace" font-size="10" font-weight="700">Live SVG</text>
 
+    {draw_christmas_bells(868, 178, 0.78)}
+    {draw_gift_box(16, 250, 18, 14, "#dc2626", "#fbbf24")}
     {falling_snow_layer(w, h, seed=707, count=28)}
-    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=13)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1448,8 +1515,10 @@ def build_stats_hud(data: dict[str, Any]) -> str:
     <text x="740" y="70" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="12" font-weight="700">WINTER CHRISTMAS TROPHIES</text>
     {''.join(trophy_svg)}
 
+    {draw_candy_cane(872, 232, 0.85)}
+    {draw_gift_box(14, 248, 18, 14, "#16a34a", "#fbbf24")}
     {falling_snow_layer(w, h, seed=808, count=28)}
-    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=13)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1538,13 +1607,14 @@ def build_winter_snake(data: dict[str, Any]) -> str:
     </g>
 
     <!-- Christmas Decorations in Lower Corners -->
-    {draw_christmas_tree(44, 212, scale=0.44)}
-    {draw_gift_box(64, 232, 18, 14, "#dc2626", "#fbbf24")}
-    {draw_candy_cane(852, 218, 0.8)}
-    {draw_gift_box(822, 232, 18, 14, "#16a34a", "#fb7185")}
+    {draw_christmas_tree(44, 212, scale=0.46)}
+    {draw_gift_box(64, 230, 18, 14, "#dc2626", "#fbbf24")}
+    {draw_christmas_bells(446, 48, 0.72)}
+    {draw_candy_cane(852, 216, 0.82)}
+    {draw_gift_box(822, 230, 18, 14, "#16a34a", "#fb7185")}
 
     {falling_snow_layer(w, h, seed=909, count=28)}
-    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=11)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=13)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1574,21 +1644,22 @@ def build_footer_snow() -> str:
     <path d="M 0,148 Q 210,122 450,146 T 900,136 L 900,185 L 0,185 Z" fill="#132038"/>
 
     <!-- Cozy Snowy Christmas Houses + Pine Trees -->
-    {draw_christmas_tree(88, 126, scale=0.85)}
-    {draw_gift_box(122, 146, 20, 16, "#dc2626", "#fbbf24")}
-    <g transform="translate(730, 118)">
+    {draw_christmas_tree(88, 124, scale=0.88)}
+    {draw_gift_box(122, 144, 20, 16, "#dc2626", "#fbbf24")}
+    {draw_christmas_bells(450, 48, 0.78)}
+    <g transform="translate(730, 116)">
       <rect x="0" y="16" width="38" height="28" fill="#1e293b"/>
       <polygon points="-5,16 19,-2 43,16" fill="#e0f2fe"/>
       <rect x="8" y="24" width="9" height="9" rx="1" fill="#fde047"/>
       <rect x="22" y="24" width="9" height="9" rx="1" fill="#fde047"/>
     </g>
-    {draw_christmas_tree(812, 126, scale=0.88)}
+    {draw_christmas_tree(812, 124, scale=0.9)}
 
-    <text x="450" y="76" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
-    <text x="450" y="104" text-anchor="middle" fill="#fecdd3" font-family="'Fira Code', monospace" font-size="12">MERRY CHRISTMAS &amp; HAPPY CODING • AJEESH I V • WINTER 2026</text>
+    <text x="450" y="84" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="19" font-weight="700">"Always learning, always building."</text>
+    <text x="450" y="110" text-anchor="middle" fill="#fecdd3" font-family="'Fira Code', monospace" font-size="12">MERRY CHRISTMAS &amp; HAPPY CODING • AJEESH I V • WINTER 2026</text>
 
     {falling_snow_layer(w, h, seed=1010, count=32)}
-    {full_snow_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=11, bot_thick=12)}
+    {full_snow_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=13, bot_thick=14)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>"""
