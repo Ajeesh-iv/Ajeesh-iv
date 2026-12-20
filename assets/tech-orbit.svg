@@ -1,64 +1,164 @@
-<svg width="800" height="260" viewBox="0 0 800 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="275" viewBox="0 0 900 275" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="neonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#bd93f9" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    
+    <clipPath id="orbitClip">
+      <rect x="0" y="0" width="900" height="275" rx="16"/>
+    </clipPath>
+    <linearGradient id="arcticBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </linearGradient>
+    <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+    </linearGradient>
+    <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8be9fd"/>
-      <stop offset="50%" stop-color="#bd93f9"/>
-      <stop offset="100%" stop-color="#ff79c6"/>
+    <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090f1d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
   </defs>
-
   <style>
-    .bg { fill: #0b0f19; rx: 16px; }
-    .orbit-1 { transform-origin: 220px 130px; animation: spin 14s linear infinite; }
-    .orbit-2 { transform-origin: 220px 130px; animation: spin-rev 20s linear infinite; }
-    .pulse-core { transform-origin: 220px 130px; animation: pulse 2.5s ease-in-out infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #bd93f9); }
-      50% { transform: scale(1.1); filter: drop-shadow(0 0 24px #ff79c6); }
+    @keyframes snowFallA {
+      0%   { transform: translate(0px, -18px); opacity: 0; }
+      10%  { opacity: 0.95; }
+      50%  { transform: translate(13px, 152px); opacity: 0.9; }
+      90%  { opacity: 0.92; }
+      100% { transform: translate(-8px, 305px); opacity: 0; }
     }
-    .badge { fill: #161b22; stroke: #30363d; rx: 8px; }
-    .text-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; fill: #58a6ff; font-size: 14px; }
-    .text-pill { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600; fill: #f0f6fc; }
-  </style>
+    @keyframes snowFallB {
+      0%   { transform: translate(0px, -18px); opacity: 0; }
+      12%  { opacity: 0.85; }
+      50%  { transform: translate(-14px, 152px); opacity: 0.78; }
+      88%  { opacity: 0.82; }
+      100% { transform: translate(9px, 305px); opacity: 0; }
+    }
+    @keyframes crystalSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes frostTwinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.75); }
+      50%      { opacity: 1; transform: scale(1.2); }
+    }
+    .sf-a { animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }
+    .sf-b { animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }
+    .sf-spin { animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }
+    .twinkle { animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes spinCw  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.09); }
+    }
+    @keyframes pillPulse {
+      0%, 100% { stroke-opacity: 0.38; }
+      50%      { stroke-opacity: 0.96; }
+    }
+    .orbit-cw  { animation: spinCw 18s linear infinite; transform-origin: 0px 0px; }
+    .core-p    { animation: corePulse 2.8s ease-in-out infinite; transform-origin: 0px 0px; }
+    .pill-anim { animation: pillPulse 3.6s ease-in-out var(--dl, 0s) infinite; }</style>
 
-  <!-- Container Box -->
-  <rect width="800" height="260" class="bg" stroke="#1f293d" stroke-width="1.5"/>
+  <g clip-path="url(#orbitClip)">
+    <rect width="900" height="275" fill="url(#arcticBg)"/>
 
-  <!-- Left: Glowing Planetary Orbit -->
-  <circle cx="220" cy="130" r="100" fill="url(#neonGlow)"/>
-  <ellipse cx="220" cy="130" rx="90" ry="32" stroke="url(#orbitStroke)" stroke-width="1.8" fill="none" class="orbit-1" transform="rotate(-25 220 130)"/>
-  <ellipse cx="220" cy="130" rx="90" ry="32" stroke="url(#orbitStroke)" stroke-width="1.8" fill="none" class="orbit-2" transform="rotate(35 220 130)"/>
-  <circle cx="220" cy="130" r="28" fill="#1e1e2e" stroke="#bd93f9" stroke-width="2" class="pulse-core"/>
-  <text x="220" y="136" text-anchor="middle" fill="#ff79c6" font-family="monospace" font-size="16" font-weight="bold">&lt;/&gt;</text>
+    <g transform="translate(192, 138)">
+      <circle cx="0" cy="0" r="112" fill="url(#orbitGlow)"/>
 
-  <!-- Right: Tech Stack Pills -->
-  <text x="470" y="45" class="text-title">⚡ CORE STACK</text>
-  <rect x="470" y="55" width="85" height="26" class="badge"/>
-  <text x="512" y="72" text-anchor="middle" class="text-pill">React.js</text>
-  <rect x="565" y="55" width="85" height="26" class="badge"/>
-  <text x="607" y="72" text-anchor="middle" class="text-pill">Next.js</text>
-  <rect x="660" y="55" width="105" height="26" class="badge"/>
-  <text x="712" y="72" text-anchor="middle" class="text-pill">TypeScript</text>
+      <g class="orbit-cw">
+        <circle cx="0" cy="0" r="95" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 7"/>
+      </g>
 
-  <text x="470" y="115" class="text-title">⚙️ BACKEND &amp; DATA</text>
-  <rect x="470" y="125" width="85" height="26" class="badge"/>
-  <text x="512" y="142" text-anchor="middle" class="text-pill">Node.js</text>
-  <rect x="565" y="125" width="85" height="26" class="badge"/>
-  <text x="607" y="142" text-anchor="middle" class="text-pill">Python</text>
-  <rect x="660" y="125" width="105" height="26" class="badge"/>
-  <text x="712" y="142" text-anchor="middle" class="text-pill">PostgreSQL</text>
+      <g transform="rotate(-24)">
+        <path id="orbTrack1" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="2" fill="none" opacity="0.9"/>
+        <circle r="5" fill="#7dd3fc">
+          <animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
+        </circle>
+        <circle r="4" fill="#f472b6">
+          <animateMotion dur="5.5s" begin="-2.75s" repeatCount="indefinite"><mpath href="#orbTrack1"/></animateMotion>
+        </circle>
+      </g>
 
-  <text x="470" y="185" class="text-title">🚀 CLOUD &amp; TOOLS</text>
-  <rect x="470" y="195" width="85" height="26" class="badge"/>
-  <text x="512" y="212" text-anchor="middle" class="text-pill">Git / GitHub</text>
-  <rect x="565" y="195" width="85" height="26" class="badge"/>
-  <text x="607" y="212" text-anchor="middle" class="text-pill">Docker</text>
-  <rect x="660" y="195" width="105" height="26" class="badge"/>
-  <text x="712" y="212" text-anchor="middle" class="text-pill">TailwindCSS</text>
+      <g transform="rotate(32)">
+        <path id="orbTrack2" d="M -102,0 A 102,34 0 1,0 102,0 A 102,34 0 1,0 -102,0 Z" stroke="url(#ringGradA)" stroke-width="1.8" fill="none" opacity="0.8"/>
+        <circle r="4.5" fill="#4ade80">
+          <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#orbTrack2"/></animateMotion>
+        </circle>
+      </g>
+
+      <g transform="rotate(86)">
+        <ellipse cx="0" cy="0" rx="85" ry="25" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
+      </g>
+
+      <g class="core-p">
+        <circle cx="0" cy="0" r="30" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="24" fill="#172554" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1"/>
+        <text x="0" y="6" text-anchor="middle" fill="#e0f2fe" font-family="'Fira Code', monospace" font-size="16" font-weight="700">&lt;/&gt;</text>
+      </g>
+    </g>
+
+    <line x1="362" y1="36" x2="362" y2="239" stroke="#1e293b" stroke-width="1.5"/>
+
+    <g transform="translate(390, 35)"><path d="M 6,0 L 1,8 L 5,8 L 4,14 L 10,6 L 6,6 Z" fill="#7dd3fc"/></g><text x="408" y="46" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">CORE FRONTEND &amp; UI</text><rect class="pill-anim" style="--dl:-0.00s" x="390" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="403" cy="70" r="3.2" fill="#38bdf8"/><text x="413" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">React.js</text><rect class="pill-anim" style="--dl:-0.35s" x="488" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#7dd3fc" stroke-width="1.2"/><circle cx="501" cy="70" r="3.2" fill="#7dd3fc"/><text x="511" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Next.js</text><rect class="pill-anim" style="--dl:-0.70s" x="586" y="56" width="96" height="28" rx="8" fill="#131c2e" stroke="#60a5fa" stroke-width="1.2"/><circle cx="599" cy="70" r="3.2" fill="#60a5fa"/><text x="609" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">TypeScript</text><rect class="pill-anim" style="--dl:-1.05s" x="692" y="56" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="705" cy="70" r="3.2" fill="#a78bfa"/><text x="715" y="74" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Three.js</text><g transform="translate(390, 111)"><rect x="1" y="2" width="10" height="10" rx="2" stroke="#c4b5fd" stroke-width="1.4" fill="none"/><circle cx="6" cy="7" r="2" fill="#c4b5fd"/></g><text x="408" y="122" fill="#c4b5fd" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">AI, MOBILE &amp; LANGUAGES</text><rect class="pill-anim" style="--dl:-1.40s" x="390" y="132" width="88" height="28" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.2"/><circle cx="403" cy="146" r="3.2" fill="#a78bfa"/><text x="413" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Kotlin</text><rect class="pill-anim" style="--dl:-1.75s" x="488" y="132" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="501" cy="146" r="3.2" fill="#4ade80"/><text x="511" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Python</text><rect class="pill-anim" style="--dl:-2.10s" x="586" y="132" width="96" height="28" rx="8" fill="#131c2e" stroke="#f472b6" stroke-width="1.2"/><circle cx="599" cy="146" r="3.2" fill="#f472b6"/><text x="609" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">AI Prompts</text><rect class="pill-anim" style="--dl:-2.45s" x="692" y="132" width="96" height="28" rx="8" fill="#131c2e" stroke="#fb7185" stroke-width="1.2"/><circle cx="705" cy="146" r="3.2" fill="#fb7185"/><text x="715" y="150" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">HTML / CSS</text><g transform="translate(390, 187)"><path d="M 3,11 H 10 A 2.5,2.5 0 0,0 10,6 A 3.5,3.5 0 0,0 3.3,5.5 A 2.5,2.5 0 0,0 3,11 Z" fill="#5eead4"/></g><text x="408" y="198" fill="#5eead4" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">BACKEND, CLOUD &amp; WORKFLOW</text><rect class="pill-anim" style="--dl:-2.80s" x="390" y="208" width="88" height="28" rx="8" fill="#131c2e" stroke="#4ade80" stroke-width="1.2"/><circle cx="403" cy="222" r="3.2" fill="#4ade80"/><text x="413" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Node.js</text><rect class="pill-anim" style="--dl:-3.15s" x="488" y="208" width="96" height="28" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.2"/><circle cx="501" cy="222" r="3.2" fill="#38bdf8"/><text x="511" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">PostgreSQL</text><rect class="pill-anim" style="--dl:-3.50s" x="594" y="208" width="117" height="28" rx="8" fill="#131c2e" stroke="#fbbf24" stroke-width="1.2"/><circle cx="607" cy="222" r="3.2" fill="#fbbf24"/><text x="617" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Git / Actions</text><rect class="pill-anim" style="--dl:-3.85s" x="721" y="208" width="88" height="28" rx="8" fill="#131c2e" stroke="#2dd4bf" stroke-width="1.2"/><circle cx="734" cy="222" r="3.2" fill="#2dd4bf"/><text x="744" y="226" fill="#f1f5f9" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="600">Docker</text>
+
+    <g class="falling-snow" pointer-events="none">
+  <g class="sf-a" style="--d:10.60s;--dl:-9.44s;" opacity="0.72"><g transform="translate(103,0)"><g class="sf-spin"><path d="M0,-3.7 L0,3.7 M-3.2,-1.9 L3.2,1.9 M-3.2,1.9 L3.2,-1.9" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:8.66s;--dl:-2.88s;"><circle cx="712" cy="0" r="1.6" fill="#f0f9ff" opacity="0.46"/></g>
+  <g class="sf-a" style="--d:9.07s;--dl:-4.35s;"><circle cx="685" cy="0" r="1.7" fill="#f0f9ff" opacity="0.48"/></g>
+  <g class="sf-b" style="--d:10.96s;--dl:-7.26s;" opacity="0.76"><circle cx="613" cy="0" r="4.4" fill="url(#flakeGlow)"/><circle cx="613" cy="0" r="1.5" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:9.44s;--dl:-2.85s;"><circle cx="532" cy="0" r="1.9" fill="#f0f9ff" opacity="0.62"/></g>
+  <g class="sf-b" style="--d:7.17s;--dl:-5.85s;" opacity="0.72"><g transform="translate(297,0)"><g class="sf-spin"><path d="M0,-3.8 L0,3.8 M-3.2,-1.9 L3.2,1.9 M-3.2,1.9 L3.2,-1.9" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:5.63s;--dl:-1.53s;" opacity="0.76"><circle cx="227" cy="0" r="4.7" fill="url(#flakeGlow)"/><circle cx="227" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:9.62s;--dl:-5.79s;"><circle cx="465" cy="0" r="1.7" fill="#f0f9ff" opacity="0.73"/></g>
+  <g class="sf-a" style="--d:8.14s;--dl:-1.75s;"><circle cx="126" cy="0" r="1.9" fill="#f0f9ff" opacity="0.43"/></g>
+  <g class="sf-b" style="--d:7.06s;--dl:-4.68s;" opacity="0.76"><circle cx="549" cy="0" r="4.5" fill="url(#flakeGlow)"/><circle cx="549" cy="0" r="1.6" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:7.63s;--dl:-6.16s;" opacity="0.72"><g transform="translate(215,0)"><g class="sf-spin"><path d="M0,-3.7 L0,3.7 M-3.1,-1.8 L3.1,1.8 M-3.1,1.8 L3.1,-1.8" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:6.70s;--dl:-3.39s;"><circle cx="461" cy="0" r="1.4" fill="#f0f9ff" opacity="0.44"/></g>
+  <g class="sf-a" style="--d:5.63s;--dl:-5.54s;" opacity="0.76"><circle cx="376" cy="0" r="4.8" fill="url(#flakeGlow)"/><circle cx="376" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:5.86s;--dl:-3.01s;"><circle cx="459" cy="0" r="2.2" fill="#f0f9ff" opacity="0.71"/></g>
+  <g class="sf-a" style="--d:10.69s;--dl:-7.22s;"><circle cx="57" cy="0" r="1.8" fill="#f0f9ff" opacity="0.62"/></g>
+  <g class="sf-b" style="--d:8.98s;--dl:-1.80s;" opacity="0.72"><g transform="translate(303,0)"><g class="sf-spin"><path d="M0,-3.0 L0,3.0 M-2.6,-1.5 L2.6,1.5 M-2.6,1.5 L2.6,-1.5" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:6.28s;--dl:-0.54s;"><circle cx="716" cy="0" r="1.8" fill="#f0f9ff" opacity="0.77"/></g>
+  <g class="sf-b" style="--d:5.76s;--dl:-0.70s;"><circle cx="453" cy="0" r="2.0" fill="#f0f9ff" opacity="0.47"/></g>
+  <g class="sf-a" style="--d:7.58s;--dl:-5.26s;" opacity="0.76"><circle cx="181" cy="0" r="4.5" fill="url(#flakeGlow)"/><circle cx="181" cy="0" r="1.6" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:9.10s;--dl:-3.77s;"><circle cx="496" cy="0" r="1.3" fill="#f0f9ff" opacity="0.45"/></g>
+  <g class="sf-a" style="--d:7.57s;--dl:-5.75s;" opacity="0.72"><g transform="translate(733,0)"><g class="sf-spin"><path d="M0,-4.1 L0,4.1 M-3.5,-2.1 L3.5,2.1 M-3.5,2.1 L3.5,-2.1" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:7.70s;--dl:-0.84s;" opacity="0.76"><circle cx="613" cy="0" r="4.8" fill="url(#flakeGlow)"/><circle cx="613" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:8.48s;--dl:-5.81s;"><circle cx="780" cy="0" r="1.9" fill="#f0f9ff" opacity="0.59"/></g>
+  <g class="sf-b" style="--d:6.40s;--dl:-4.30s;"><circle cx="412" cy="0" r="1.6" fill="#f0f9ff" opacity="0.74"/></g>
+  <g class="sf-a" style="--d:7.31s;--dl:-3.26s;" opacity="0.76"><circle cx="301" cy="0" r="4.6" fill="url(#flakeGlow)"/><circle cx="301" cy="0" r="1.6" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:5.46s;--dl:-4.55s;" opacity="0.72"><g transform="translate(125,0)"><g class="sf-spin"><path d="M0,-4.3 L0,4.3 M-3.7,-2.1 L3.7,2.1 M-3.7,2.1 L3.7,-2.1" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:8.17s;--dl:-1.23s;"><circle cx="823" cy="0" r="2.1" fill="#f0f9ff" opacity="0.67"/></g>
+  <g class="sf-b" style="--d:6.29s;--dl:-5.92s;" opacity="0.76"><circle cx="28" cy="0" r="4.9" fill="url(#flakeGlow)"/><circle cx="28" cy="0" r="1.8" fill="#ffffff" opacity="0.88"/></g>
+  </g>
+    
+  <g class="corner-snow" pointer-events="none">
+    <g transform="translate(0,0) scale(1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(900,0) scale(-1.00,1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,275) scale(1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(900,275) scale(-1.00,1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+  </g>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="273.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
 </svg>

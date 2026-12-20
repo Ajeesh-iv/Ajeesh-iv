@@ -1,114 +1,239 @@
 <div align="center">
 
-<!-- Hero Animated Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=14,23,28&height=220&section=header&text=Hi%20there,%20I'm%20Ajeesh%20👋&fontSize=42&fontAlignY=38&animation=fadeIn&fontColor=ffffff&desc=Building%20modern%20applications,%20scalable%20systems%20and%20interactive%20code&descAlignY=62&descSize=16" width="100%"/>
-
-<!-- Typing Subtitle -->
-<a href="https://github.com/Ajeesh-iv">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=500&lines=Full-Stack+%26+Frontend+Architect;Turning+ideas+into+fluid+digital+experiences;Constantly+building%2C+refining+%26+learning" alt="Typing SVG" />
+<!-- Animated Winter Hero Banner -->
+<a href="https://ajeeshiv.vercel.app/">
+  <img src="./assets/hero-banner.svg" width="100%" alt="Hi there, I'm Ajeesh — Animated Winter Profile" />
 </a>
 
-<!-- Profile Views Badge -->
+<!-- Animated Typing Subtitle -->
+<a href="https://github.com/Ajeesh-iv">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=7DD3FC&center=true&vCenter=true&width=640&lines=AI+Prompt+Engineer+%7C+Full-Stack+%26+Frontend+Architect;Crafting+interactive+interfaces%2C+AI+agents+%26+automation;Snow+Edition+2026+%E2%80%A2+Always+learning%2C+always+building" alt="Typing Subtitle" />
+</a>
+
+<!-- Interactive Quick Navigation & Live Profile Badges -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Ajeesh-iv&label=PROFILE+VIEWS&color=8957e5&style=flat-square" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=Ajeesh-iv&label=PROFILE+VIEWS&color=0284c7&style=for-the-badge" alt="Profile Views" />
+  &nbsp;
+  <a href="https://ajeeshiv.vercel.app/">
+    <img src="https://img.shields.io/badge/PORTFOLIO-LIVE-38BDF8?style=for-the-badge&logo=vercel&logoColor=000000&labelColor=0F172A" alt="Portfolio" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Ajeesh-iv?tab=repositories">
+    <img src="https://img.shields.io/badge/REPOS-22%2B_ACTIVE-A78BFA?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="Repositories" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml">
+    <img src="https://img.shields.io/badge/ACTIVITY_SYNC-AUTO-4ADE80?style=for-the-badge&logo=githubactions&logoColor=000000&labelColor=0F172A" alt="Auto Sync" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="#profile-at-a-glance"><code>🪪 ID Card</code></a> •
+  <a href="#tools-i-build-with"><code>⚡ Tech Orbit</code></a> •
+  <a href="#featured-builds"><code>🚀 Featured Builds</code></a> •
+  <a href="#live-repository-activity-bar"><code>📊 Activity Bar</code></a> •
+  <a href="#contributions-and-trophies"><code>🏆 Stats &amp; Snake</code></a> •
+  <a href="#connect-and-collaborate"><code>🤝 Connect</code></a>
 </p>
 
 </div>
 
----
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
+</div>
 
-<!-- Interactive Philosophy Cards -->
+<!-- Animated Dual Philosophy Cards (Clickable + Snow in Every Corner) -->
 <table border="0" width="100%">
   <tr>
-    <td width="50%" align="center" style="background-color: #0b0f19; border-radius: 12px; padding: 16px;">
-      <h3 style="color: #79c0ff;">Interfaces people remember</h3>
-      <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="90%" style="border-radius: 10px;" />
-      <p style="color: #8b949e; font-size: 13px;">Crafting clean, responsive, pixel-perfect web applications and fluid micro-interactions.</p>
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://ajeeshiv.vercel.app/">
+        <img src="./assets/card-interfaces.svg" width="100%" alt="Interfaces people remember" />
+      </a>
     </td>
-    <td width="50%" align="center" style="background-color: #0b0f19; border-radius: 12px; padding: 16px;">
-      <h3 style="color: #bc8cff;">Healthy body, curious mind</h3>
-      <img src="https://media.giphy.com/media/L1R1tvI9svkIWwpVYr/giphy.gif" width="90%" style="border-radius: 10px;" />
-      <p style="color: #8b949e; font-size: 13px;">Continuous exploration, scalable system designs, problem solving, and disciplined everyday learning.</p>
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://github.com/Ajeesh-iv?tab=repositories">
+        <img src="./assets/card-mindset.svg" width="100%" alt="Healthy body, curious mind" />
+      </a>
     </td>
   </tr>
 </table>
 
-<br/>
-
-### ✦ Tools I build with
 <div align="center">
-  <img src="./assets/tech-orbit.svg" width="100%" alt="Tech Orbit" />
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
 </div>
 
-<br/>
+### Profile at a glance
 
-### ✦ Profile at a glance
 <div align="center">
-  <img src="./assets/id-card.svg" width="100%" alt="Developer Badge" />
+  <a href="https://github.com/Ajeesh-iv">
+    <img src="./assets/id-card.svg" width="100%" alt="Ajeesh I V Developer ID Card" />
+  </a>
 </div>
 
-<br/>
+<details>
+  <summary>🪪 <strong>Interactive Developer Dossier</strong> — click to expand profile details &amp; focus areas</summary>
+  <br />
+  <table>
+    <tr>
+      <td><strong>Name</strong></td>
+      <td>Ajeesh I V (<code>@Ajeesh-iv</code>)</td>
+      <td><strong>Location</strong></td>
+      <td>Nagercoil, India</td>
+    </tr>
+    <tr>
+      <td><strong>Role</strong></td>
+      <td>AI Prompt Engineer &amp; Full-Stack Web Developer</td>
+      <td><strong>Status</strong></td>
+      <td>🟢 Available for Full-Time / Freelance / AI Builds</td>
+    </tr>
+    <tr>
+      <td><strong>Focus</strong></td>
+      <td colspan="3">Interactive UI motion, Next.js &amp; TypeScript apps, RAG / LLM agents, Kotlin Android automation, CAD-to-BOQ pipelines.</td>
+    </tr>
+  </table>
+</details>
 
-### ✦ Featured Builds
-
-| Project | Description | Stack | Links |
-| :--- | :--- | :--- | :---: |
-| 🚀 **Full-Stack SaaS Platform** | Cloud dashboard with real-time analytics, user authentication, and responsive controls. | Next.js, TypeScript, Tailwind | [Demo](https://github.com/Ajeesh-iv) • [Code](https://github.com/Ajeesh-iv) |
-| ⚡ **Interactive Web Experience** | Award-worthy scroll interactions, smooth canvas visualizers, and state-driven animations. | React, Three.js, GSAP | [Demo](https://github.com/Ajeesh-iv) • [Code](https://github.com/Ajeesh-iv) |
-| 🛠️ **API & Automation Engine** | High-concurrency backend service with database pipelines and automated workflows. | Node.js, Express, PostgreSQL | [Demo](https://github.com/Ajeesh-iv) • [Code](https://github.com/Ajeesh-iv) |
-
-<br/>
-
-### ✦ Contributions & Activity
 <div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
+</div>
 
-<!-- Dynamic Trophies -->
-<img src="https://github-profile-trophy.vercel.app/?username=Ajeesh-iv&theme=tokyonight&no-frame=true&no-bg=true&margin-w=4&column=6" width="95%" alt="GitHub Trophies" />
+### Tools I build with
 
-<br/><br/>
+<div align="center">
+  <a href="https://github.com/Ajeesh-iv?tab=repositories">
+    <img src="./assets/tech-orbit.svg" width="100%" alt="Animated Tech Orbit" />
+  </a>
+</div>
 
-<!-- Stats & Streak Cards -->
-<table border="0">
+<details>
+  <summary>🛠️ <strong>Interactive Tech Arsenal</strong> — click to view full stack icons</summary>
+  <br />
+  <div align="center">
+    <a href="https://skillicons.dev">
+      <img src="https://skillicons.dev/icons?i=ts,js,kotlin,py,react,nextjs,tailwind,threejs,nodejs,postgres,docker,git,github,vercel,figma,vscode&perline=8" alt="Full Tech Stack" />
+    </a>
+  </div>
+</details>
+
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
+</div>
+
+### Featured builds
+
+<table border="0" width="100%">
   <tr>
-    <td>
-      <a href="https://github.com/Ajeesh-iv">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ajeesh-iv&layout=donut&theme=tokyonight&hide_border=true&bg_color=0b0f19&title_color=79c0ff&text_color=c9d1d9" width="370" />
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://github.com/Ajeesh-iv/BOQ-from-cad">
+        <img src="./assets/project-boq.svg" width="100%" alt="BOQ-from-CAD Engine" />
       </a>
     </td>
-    <td>
-      <a href="https://github.com/Ajeesh-iv">
-        <img src="https://streak-stats.demolab.com/?user=Ajeesh-iv&theme=tokyonight&hide_border=true&background=0b0f19&ring=a371f7&fire=ff79c6&currStreakLabel=79c0ff" width="370" />
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://github.com/Ajeesh-iv/rag-platform">
+        <img src="./assets/project-rag.svg" width="100%" alt="RAG Platform & AI Assistant" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://github.com/Ajeesh-iv/realtime-collaboration-engine">
+        <img src="./assets/project-realtime.svg" width="100%" alt="Realtime Collaboration & Chat" />
+      </a>
+    </td>
+    <td width="50%" align="center" style="border: none; padding: 4px;">
+      <a href="https://github.com/Ajeesh-iv/Workflow-">
+        <img src="./assets/project-workflow.svg" width="100%" alt="Kotlin Workflow & ERP Agent" />
       </a>
     </td>
   </tr>
 </table>
 
-<!-- Live Animated Activity Graph -->
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Ajeesh-iv&theme=tokyo-night&bg_color=0b0f19&color=79c0ff&line=a371f7&point=ff79c6&area=true&hide_border=true" width="100%" />
+<details>
+  <summary>📂 <strong>Explore Live Apps &amp; More Repositories</strong> — click to open demos &amp; source links</summary>
+  <br />
 
+| Project | Highlights | Stack | Links |
+| :--- | :--- | :--- | :---: |
+| 🌐 **Personal Portfolio** | Interactive developer portfolio &amp; showcases | Next.js, Motion UI | [Live Demo](https://ajeeshiv.vercel.app/) • [Repo](https://github.com/Ajeesh-iv/portfolio) |
+| 💬 **Chat App** | Responsive real-time Next.js chat scaffold | Next.js, TypeScript, Tailwind | [Live Demo](https://chat-app-wquh.vercel.app) • [Repo](https://github.com/Ajeesh-iv/chat-app) |
+| 🔐 **Wp Encrypted App** | Privacy-focused messaging &amp; encryption | TypeScript, Web | [Live Demo](https://wp-ruddy.vercel.app) • [Repo](https://github.com/Ajeesh-iv/Wp) |
+| 📱 **One-to-One Chat** | Mobile-first real-time messaging build | Kotlin, Web | [Live Demo](https://chattingapplication-alpha.vercel.app) • [Repo](https://github.com/Ajeesh-iv/One-to-one-chat) |
+| 🧠 **Privacy-First AI Assistant** | Local-first AI assistant &amp; RAG workflows | Python, AI Agents | [Repo](https://github.com/Ajeesh-iv/privacy-first-ai-assistant) |
+| 📊 **A2A Computers Dashboard** | Full-stack computer sales &amp; service dashboard | JavaScript, Web | [Repo](https://github.com/Ajeesh-iv/A2A-Computers) |
+| ⌨️ **Typing Game** | Speed &amp; accuracy practice interactive web app | HTML, JS, CSS | [Repo](https://github.com/Ajeesh-iv/typing-game-) |
+
+</details>
+
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
 </div>
 
-<br/>
+### Live repository activity bar
 
----
+<div align="center">
+  <a href="https://github.com/Ajeesh-iv?tab=repositories">
+    <img src="./assets/activity-bar.svg" width="100%" alt="Live Repository Activity Bar" />
+  </a>
+</div>
+
+<details>
+  <summary>⚡ <strong>Repository Sync &amp; Easy Commit / Push Controls</strong> — click to view workflow &amp; quick-push commands</summary>
+  <br />
+
+- **Connected Repository:** [`Ajeesh-iv/Ajeesh-iv`](https://github.com/Ajeesh-iv/Ajeesh-iv) (`main` branch)
+- **Automatic Refresh:** [`.github/workflows/update-profile.yml`](https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml) regenerates `activity-bar.svg`, `stats-hud.svg`, and `id-card.svg` on every `push` to `main` and every 6 hours automatically.
+- **Quick Local Commit &amp; Push:** Run `.\push.cmd "your commit message"` from the repository workspace to sync, commit, and push in one step.
+- **Manual Cloud Trigger:** [Run Profile Sync Workflow Now ↗](https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml) • [View Recent Commits ↗](https://github.com/Ajeesh-iv/Ajeesh-iv/commits/main)
+
+</details>
+
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
+</div>
+
+### Contributions and trophies
+
+<div align="center">
+  <a href="https://github.com/Ajeesh-iv">
+    <img src="./assets/stats-hud.svg" width="100%" alt="GitHub Stats, Languages & Winter Trophies" />
+  </a>
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./assets/snake-banner.svg" width="100%" alt="Snowy Contribution Snake Banner" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/ajeesh-iv/ajeesh-iv/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="Snow Divider" />
+</div>
+
+### Connect and collaborate
 
 <div align="center">
 
-### Let's build something together ✨
-*Open for full-time frontend/full-stack roles, freelance collaborations, and open-source.*
+*Open for full-time frontend/full-stack roles, AI engineering collaborations, and freelance builds.*
 
-<br/>
+<br />
 
-<a href="https://github.com/Ajeesh-iv"><img src="https://img.shields.io/badge/GitHub-Ajeesh--iv-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-<a href="https://linkedin.com/in/YOUR_LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-<a href="mailto:your.email@example.com"><img src="https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+<a href="https://github.com/Ajeesh-iv"><img src="https://img.shields.io/badge/GitHub-Ajeesh--iv-38BDF8?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="GitHub" /></a>
+&nbsp;
+<a href="https://ajeeshiv.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ajeeshiv.vercel.app-A78BFA?style=for-the-badge&logo=vercel&logoColor=FFFFFF&labelColor=0F172A" alt="Portfolio" /></a>
+&nbsp;
+<a href="https://www.linkedin.com/in/ajeesh-iv"><img src="https://img.shields.io/badge/LinkedIn-Connect-0EA5E9?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=0F172A" alt="LinkedIn" /></a>
+&nbsp;
+<a href="mailto:i.v.ajeesh2006@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-F472B6?style=for-the-badge&logo=gmail&logoColor=FFFFFF&labelColor=0F172A" alt="Email" /></a>
 
-<br/><br/>
+<br /><br />
 
-> *"Always learning, always building."*
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=28,23,14&height=90&section=footer" width="100%"/>
+<a href="https://github.com/Ajeesh-iv">
+  <img src="./assets/footer-snow.svg" width="100%" alt="Snowy Winter Footer" />
+</a>
 
 </div>

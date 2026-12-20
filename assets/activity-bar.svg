@@ -1,0 +1,182 @@
+<svg width="900" height="275" viewBox="0 0 900 275" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <clipPath id="actClip">
+      <rect x="0" y="0" width="900" height="275" rx="16"/>
+    </clipPath>
+    <linearGradient id="arcticBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#0a1220"/>
+    </linearGradient>
+    <linearGradient id="iceBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="snowBankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.84"/>
+    </linearGradient>
+    <radialGradient id="flakeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="eqZoneClip">
+      <rect x="40" y="64" width="554" height="92" rx="10"/>
+    </clipPath>
+    <linearGradient id="eqMidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="eqHighGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="scanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes snowFallA {
+      0%   { transform: translate(0px, -18px); opacity: 0; }
+      10%  { opacity: 0.95; }
+      50%  { transform: translate(13px, 152px); opacity: 0.9; }
+      90%  { opacity: 0.92; }
+      100% { transform: translate(-8px, 305px); opacity: 0; }
+    }
+    @keyframes snowFallB {
+      0%   { transform: translate(0px, -18px); opacity: 0; }
+      12%  { opacity: 0.85; }
+      50%  { transform: translate(-14px, 152px); opacity: 0.78; }
+      88%  { opacity: 0.82; }
+      100% { transform: translate(9px, 305px); opacity: 0; }
+    }
+    @keyframes crystalSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes frostTwinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.75); }
+      50%      { opacity: 1; transform: scale(1.2); }
+    }
+    .sf-a { animation: snowFallA var(--d, 8s) linear var(--dl, 0s) infinite; }
+    .sf-b { animation: snowFallB var(--d, 10s) linear var(--dl, 0s) infinite; }
+    .sf-spin { animation: crystalSpin 7s linear infinite; transform-origin: 0px 0px; }
+    .twinkle { animation: frostTwinkle 2.8s ease-in-out var(--dl, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes eqBreath {
+      0%, 100% { transform: scaleY(0.86); opacity: 0.88; }
+      50%      { transform: scaleY(1.06); opacity: 1; }
+    }
+    @keyframes scannerSweep {
+      0%   { transform: translateX(-80px); }
+      100% { transform: translateX(620px); }
+    }
+    @keyframes packetRun {
+      0%   { transform: translateX(0px); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateX(675px); opacity: 0; }
+    }
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(1.35); }
+    }
+    .eq-active { animation: eqBreath 2.6s ease-in-out var(--dl, 0s) infinite; }
+    .eq-scan   { animation: scannerSweep 4.5s linear infinite; }
+    .pkt-run   { animation: packetRun 3.8s linear infinite; }
+    .live-dot  { animation: pulseGreen 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }</style>
+
+  <g clip-path="url(#actClip)">
+    <rect width="900" height="275" fill="url(#arcticBg)"/>
+
+    <circle cx="52" cy="40" r="4.5" fill="#4ade80" class="live-dot"/>
+    <text x="65" y="44" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="13" font-weight="700">LIVE REPOSITORY ACTIVITY BAR</text>
+    <rect x="330" y="29" width="276" height="22" rx="11" fill="#131c2e" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="468" y="44" text-anchor="middle" fill="#5eead4" font-family="'Fira Code', monospace" font-size="10.5">CONNECTED: Ajeesh-iv/Ajeesh-iv • main</text>
+    <text x="854" y="44" text-anchor="end" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10.5">Synced Dec 20, 02:17 UTC</text>
+
+    <!-- Left: 30-Day Animated Commit Equalizer -->
+    <rect x="40" y="64" width="554" height="106" rx="10" fill="#0d1526" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="48" y1="100" x2="586" y2="100" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
+    <line x1="48" y1="124" x2="586" y2="124" stroke="#1e293b" stroke-dasharray="3 4" stroke-width="0.8"/>
+    <g clip-path="url(#eqZoneClip)">
+      <rect x="46.0" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="64.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="82.4" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="100.6" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="118.8" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="137.0" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="155.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="173.4" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="191.6" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="209.8" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="228.0" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="246.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="264.4" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><g transform="translate(282.6, 148)"><rect class="eq-active" style="--dl:-2.34s" x="0" y="-48" width="11" height="48" rx="3.5" fill="url(#eqMidGrad)"/></g><text x="288.1" y="95" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">2</text><rect x="300.8" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="319.0" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="337.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="355.4" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><g transform="translate(373.6, 148)"><rect class="eq-active" style="--dl:-3.24s" x="0" y="-74" width="11" height="74" rx="3.5" fill="url(#eqHighGrad)"/></g><text x="379.1" y="69" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">4</text><rect x="391.8" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><g transform="translate(410.0, 148)"><rect class="eq-active" style="--dl:-3.60s" x="0" y="-74" width="11" height="74" rx="3.5" fill="url(#eqHighGrad)"/></g><text x="415.5" y="69" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">4</text><rect x="428.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="446.4" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="464.6" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><g transform="translate(482.8, 148)"><rect class="eq-active" style="--dl:-4.32s" x="0" y="-74" width="11" height="74" rx="3.5" fill="url(#eqHighGrad)"/></g><text x="488.3" y="69" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">4</text><g transform="translate(501.0, 148)"><rect class="eq-active" style="--dl:-4.50s" x="0" y="-48" width="11" height="48" rx="3.5" fill="url(#eqMidGrad)"/></g><text x="506.5" y="95" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">2</text><rect x="519.2" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><g transform="translate(537.4, 148)"><rect class="eq-active" style="--dl:-4.86s" x="0" y="-35" width="11" height="35" rx="3.5" fill="url(#eqMidGrad)"/></g><text x="542.9" y="108" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">1</text><rect x="555.6" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/><rect x="573.8" y="137" width="11" height="11" rx="3.5" fill="#17233b" stroke="#253554" stroke-width="0.8"/>
+      <rect class="eq-scan" x="40" y="64" width="76" height="92" fill="url(#scanGlow)"/>
+    </g>
+    <text x="50" y="164" fill="#64748b" font-family="'Fira Code', monospace" font-size="9.5">30 DAYS AGO</text>
+    <text x="317" y="164" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="9.5">LAST 30-DAY CONTRIBUTION PULSE (79 YEARLY)</text>
+    <text x="584" y="164" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="9.5">TODAY</text>
+
+    <!-- Right: Latest Pushed Repos Feed -->
+    <text x="608" y="59" fill="#c4b5fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">RECENT REPO PUSHES</text>
+    <rect x="608" y="64" width="252" height="28" rx="7" fill="#111a2e" stroke="#233250"/><circle cx="621" cy="78" r="3.5" fill="#7dd3fc"/><text x="631" y="82" fill="#f1f5f9" font-family="'Fira Code', monospace" font-size="10.2" font-weight="600">Ajeesh-iv</text><text x="850" y="82" text-anchor="end" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10">Today</text><rect x="608" y="98" width="252" height="28" rx="7" fill="#111a2e" stroke="#233250"/><circle cx="621" cy="112" r="3.5" fill="#38bdf8"/><text x="631" y="116" fill="#f1f5f9" font-family="'Fira Code', monospace" font-size="10.2" font-weight="600">typing-game-</text><text x="850" y="116" text-anchor="end" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10">Dec 15</text><rect x="608" y="132" width="252" height="28" rx="7" fill="#111a2e" stroke="#233250"/><circle cx="621" cy="146" r="3.5" fill="#4ade80"/><text x="631" y="150" fill="#f1f5f9" font-family="'Fira Code', monospace" font-size="10.2" font-weight="600">amal-reminder-agent</text><text x="850" y="150" text-anchor="end" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="10">Dec 11</text>
+
+    <!-- Bottom: Connected Commit & Push Sync Rail -->
+    <rect x="40" y="186" width="820" height="58" rx="11" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="58" y="206" fill="#bae6fd" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700">AUTO-SYNC PIPELINE (EASY COMMIT &amp; PUSH)</text>
+    <text x="842" y="206" text-anchor="end" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5">● WORKFLOW ACTIVE</text>
+
+    <line x1="66" y1="226" x2="742" y2="226" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="66" y1="226" x2="742" y2="226" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+    <g class="pkt-run" transform="translate(66, 226)">
+      <circle cx="0" cy="0" r="6" fill="#7dd3fc" opacity="0.48"/>
+      <circle cx="0" cy="0" r="3.2" fill="#ffffff"/>
+    </g>
+
+    <circle cx="66" cy="226" r="5" fill="#38bdf8"/><text x="77" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">Workspace</text>
+    <circle cx="230" cy="226" r="5" fill="#a78bfa"/><text x="241" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">git commit</text>
+    <circle cx="400" cy="226" r="5" fill="#f472b6"/><text x="411" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">git push</text>
+    <circle cx="566" cy="226" r="5" fill="#2dd4bf"/><text x="577" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">GH Actions</text>
+    <circle cx="742" cy="226" r="5" fill="#4ade80"/><text x="753" y="230" fill="#4ade80" font-family="monospace" font-size="10" font-weight="700">Live SVG</text>
+
+    <g class="falling-snow" pointer-events="none">
+  <g class="sf-a" style="--d:8.71s;--dl:-8.10s;" opacity="0.72"><g transform="translate(32,0)"><g class="sf-spin"><path d="M0,-3.7 L0,3.7 M-3.2,-1.9 L3.2,1.9 M-3.2,1.9 L3.2,-1.9" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:7.89s;--dl:-0.02s;"><circle cx="560" cy="0" r="2.1" fill="#f0f9ff" opacity="0.61"/></g>
+  <g class="sf-a" style="--d:9.03s;--dl:-2.76s;"><circle cx="871" cy="0" r="1.7" fill="#f0f9ff" opacity="0.43"/></g>
+  <g class="sf-b" style="--d:6.82s;--dl:-2.94s;" opacity="0.76"><circle cx="84" cy="0" r="5.2" fill="url(#flakeGlow)"/><circle cx="84" cy="0" r="2.0" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:9.17s;--dl:-8.72s;"><circle cx="626" cy="0" r="1.6" fill="#f0f9ff" opacity="0.67"/></g>
+  <g class="sf-b" style="--d:7.78s;--dl:-4.30s;" opacity="0.72"><g transform="translate(483,0)"><g class="sf-spin"><path d="M0,-3.6 L0,3.6 M-3.1,-1.8 L3.1,1.8 M-3.1,1.8 L3.1,-1.8" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:6.82s;--dl:-3.03s;" opacity="0.76"><circle cx="641" cy="0" r="4.7" fill="url(#flakeGlow)"/><circle cx="641" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:7.84s;--dl:-3.62s;"><circle cx="861" cy="0" r="2.0" fill="#f0f9ff" opacity="0.64"/></g>
+  <g class="sf-a" style="--d:6.24s;--dl:-2.83s;"><circle cx="526" cy="0" r="1.9" fill="#f0f9ff" opacity="0.53"/></g>
+  <g class="sf-b" style="--d:5.23s;--dl:-2.75s;" opacity="0.76"><circle cx="310" cy="0" r="4.8" fill="url(#flakeGlow)"/><circle cx="310" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:7.54s;--dl:-3.13s;" opacity="0.72"><g transform="translate(846,0)"><g class="sf-spin"><path d="M0,-3.2 L0,3.2 M-2.7,-1.6 L2.7,1.6 M-2.7,1.6 L2.7,-1.6" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:10.55s;--dl:-5.66s;"><circle cx="338" cy="0" r="2.1" fill="#f0f9ff" opacity="0.61"/></g>
+  <g class="sf-a" style="--d:10.20s;--dl:-10.16s;" opacity="0.76"><circle cx="218" cy="0" r="4.7" fill="url(#flakeGlow)"/><circle cx="218" cy="0" r="1.7" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:9.87s;--dl:-1.02s;"><circle cx="665" cy="0" r="2.1" fill="#f0f9ff" opacity="0.69"/></g>
+  <g class="sf-a" style="--d:5.45s;--dl:-2.57s;"><circle cx="21" cy="0" r="1.5" fill="#f0f9ff" opacity="0.43"/></g>
+  <g class="sf-b" style="--d:9.09s;--dl:-7.48s;" opacity="0.72"><g transform="translate(247,0)"><g class="sf-spin"><path d="M0,-4.0 L0,4.0 M-3.5,-2.0 L3.5,2.0 M-3.5,2.0 L3.5,-2.0" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:5.75s;--dl:-1.82s;"><circle cx="623" cy="0" r="1.4" fill="#f0f9ff" opacity="0.48"/></g>
+  <g class="sf-b" style="--d:7.28s;--dl:-4.37s;"><circle cx="371" cy="0" r="1.7" fill="#f0f9ff" opacity="0.49"/></g>
+  <g class="sf-a" style="--d:6.90s;--dl:-3.55s;" opacity="0.76"><circle cx="52" cy="0" r="5.3" fill="url(#flakeGlow)"/><circle cx="52" cy="0" r="2.0" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:5.68s;--dl:-0.41s;"><circle cx="640" cy="0" r="2.2" fill="#f0f9ff" opacity="0.43"/></g>
+  <g class="sf-a" style="--d:10.85s;--dl:-0.17s;" opacity="0.72"><g transform="translate(103,0)"><g class="sf-spin"><path d="M0,-3.6 L0,3.6 M-3.1,-1.8 L3.1,1.8 M-3.1,1.8 L3.1,-1.8" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-b" style="--d:6.07s;--dl:-2.35s;" opacity="0.76"><circle cx="163" cy="0" r="5.0" fill="url(#flakeGlow)"/><circle cx="163" cy="0" r="1.9" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-a" style="--d:10.43s;--dl:-3.04s;"><circle cx="811" cy="0" r="1.9" fill="#f0f9ff" opacity="0.45"/></g>
+  <g class="sf-b" style="--d:9.76s;--dl:-5.60s;"><circle cx="765" cy="0" r="1.5" fill="#f0f9ff" opacity="0.66"/></g>
+  <g class="sf-a" style="--d:7.13s;--dl:-3.08s;" opacity="0.76"><circle cx="121" cy="0" r="4.5" fill="url(#flakeGlow)"/><circle cx="121" cy="0" r="1.6" fill="#ffffff" opacity="0.88"/></g>
+  <g class="sf-b" style="--d:6.96s;--dl:-0.26s;" opacity="0.72"><g transform="translate(529,0)"><g class="sf-spin"><path d="M0,-3.6 L0,3.6 M-3.1,-1.8 L3.1,1.8 M-3.1,1.8 L3.1,-1.8" stroke="#e0f2fe" stroke-width="1.15" stroke-linecap="round"/></g></g></g>
+  <g class="sf-a" style="--d:8.33s;--dl:-6.04s;"><circle cx="319" cy="0" r="2.0" fill="#f0f9ff" opacity="0.55"/></g>
+  <g class="sf-b" style="--d:7.61s;--dl:-1.32s;" opacity="0.76"><circle cx="415" cy="0" r="4.2" fill="url(#flakeGlow)"/><circle cx="415" cy="0" r="1.4" fill="#ffffff" opacity="0.88"/></g>
+  </g>
+    
+  <g class="corner-snow" pointer-events="none">
+    <g transform="translate(0,0) scale(1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(900,0) scale(-1.00,1.00)"><path d="M 0,40 C 7,28 15,20 26,16 C 38,12 52,16 66,9 C 77,4 85,0 94,0 L 0,0 Z" fill="#7dd3fc" opacity="0.3"/><path d="M 0,34 C 6,23 14,16 24,13 C 36,9 49,13 62,7 C 71,3 79,0 87,0 L 0,0 Z" fill="url(#snowCapGrad)"/><path d="M 12,17 C 13,26 16,26 17,15 Z" fill="#e0f2fe" opacity="0.92"/><path d="M 35,11 C 36,22 39,22 40,11 Z" fill="#bae6fd" opacity="0.88"/><path d="M 55,8 C 56,16 58,16 59,7 Z" fill="#e0f2fe" opacity="0.82"/><circle cx="22" cy="7" r="1.5" fill="#ffffff"/><path class="twinkle" style="--dl:-0.4s" d="M 46,5 L 46,11 M 43,8 L 49,8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(0,275) scale(1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g transform="translate(900,275) scale(-1.00,1.00)"><path d="M 0,-36 C 9,-24 21,-17 36,-14 C 52,-11 66,-14 82,-6 C 91,-2 98,0 106,0 L 0,0 Z" fill="#38bdf8" opacity="0.28"/><path d="M 0,-29 C 8,-19 20,-13 33,-10 C 48,-7 62,-10 77,-3 C 84,-1 91,0 97,0 L 0,0 Z" fill="url(#snowBankGrad)"/><path d="M 5,-20 C 16,-14 28,-11 41,-9" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.88"/><circle cx="104" cy="-3" r="1.8" fill="#e0f2fe" opacity="0.88"/><circle cx="111" cy="-2" r="1.2" fill="#ffffff" opacity="0.78"/><path class="twinkle" style="--dl:-1.6s" d="M 18,-6 L 18,-12 M 15,-9 L 21,-9" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/></g>
+  </g>
+  </g>
+  <rect x="0.75" y="0.75" width="898.5" height="273.5" rx="16" stroke="url(#iceBorder)" stroke-width="1.5"/>
+</svg>
