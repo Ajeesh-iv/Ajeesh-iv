@@ -6,6 +6,10 @@ param(
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 
+Write-Host "Pulling latest updates from origin/main..." -ForegroundColor Cyan
+git pull --rebase --autostash origin main
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 if ($RefreshCards) {
     Write-Host "Refreshing live GitHub stats & animated SVGs..." -ForegroundColor Cyan
     python ".github/scripts/generate_cards.py"
@@ -20,7 +24,7 @@ if ([string]::IsNullOrWhiteSpace($Message)) {
 git add -A
 $status = git status --porcelain
 if ([string]::IsNullOrWhiteSpace($status)) {
-    Write-Host "Working tree clean. Pushing any local commits to origin/main..." -ForegroundColor Yellow
+    Write-Host "Pushing local commits to origin/main..." -ForegroundColor Green
     git push origin main
     exit $LASTEXITCODE
 }
@@ -29,8 +33,8 @@ Write-Host "Committing changes..." -ForegroundColor Cyan
 git commit -m $Message
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "Syncing with origin/main..." -ForegroundColor Cyan
-git pull --rebase origin main
+Write-Host "Syncing before push..." -ForegroundColor Cyan
+git pull --rebase -X theirs origin main
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "Pushing to GitHub (Ajeesh-iv/Ajeesh-iv)..." -ForegroundColor Green
