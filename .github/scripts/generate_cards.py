@@ -531,6 +531,156 @@ def draw_badge_2027(cx: int, cy: int, scale: float = 1.0) -> str:
     )
 
 
+def build_countdown_2027() -> str:
+    """Live animated countdown to 2027 New Year 12:00 AM IST (UTC+5:30) with pure-CSS ticking seconds & minutes."""
+    w, h = 900, 175
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    now_ist = dt.datetime.now(ist)
+    target_ist = dt.datetime(2027, 1, 1, 0, 0, 0, tzinfo=ist)
+    rem_sec = int((target_ist - now_ist).total_seconds())
+    celebrated = rem_sec <= 0
+
+    if celebrated:
+        days, hours, mins, secs = 0, 0, 0, 0
+    else:
+        days = rem_sec // 86400
+        hours = (rem_sec % 86400) // 3600
+        mins = (rem_sec % 3600) // 60
+        secs = rem_sec % 60
+
+    css = ny_shared_css(h) + """
+    @keyframes tickTen {
+      0%        { opacity: 1; }
+      10%, 100% { opacity: 0; }
+    }
+    @keyframes tickSix {
+      0%           { opacity: 1; }
+      16.67%, 100% { opacity: 0; }
+    }
+    @keyframes miniSecRing {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -38; }
+    }
+    @keyframes colonBlink {
+      0%, 49%  { opacity: 1; }
+      50%, 100%{ opacity: 0.28; }
+    }
+    .sec-one  { animation: tickTen 10s step-end var(--dl, 0s) infinite; opacity: 0; }
+    .sec-ten  { animation: tickSix 60s step-end var(--dl, 0s) infinite; opacity: 0; }
+    .min-one  { animation: tickTen 600s step-end var(--dl, 0s) infinite; opacity: 0; }
+    .min-ten  { animation: tickSix 3600s step-end var(--dl, 0s) infinite; opacity: 0; }
+    .sec-ring { animation: miniSecRing 60s linear var(--dl, 0s) infinite; }
+    .colon    { animation: colonBlink 1s step-end infinite; }"""
+
+    def digit_stack(cx: int, cy: int, count: int, cls: str, delay_fn, col: str) -> str:
+        items = []
+        for d in range(count):
+            dl = delay_fn(d)
+            items.append(
+                f'<text class="{cls}" style="--dl:{dl:.2f}s" x="{cx}" y="{cy}" '
+                f'text-anchor="middle" fill="{col}" font-family="\'Fira Code\', monospace" '
+                f'font-size="38" font-weight="800">{d}</text>'
+            )
+        return "".join(items)
+
+    if celebrated:
+        boxes_svg = (
+            '<rect x="110" y="64" width="680" height="72" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-width="1.5"/>'
+            '<text x="450" y="106" text-anchor="middle" fill="#fef08a" font-family="\'Segoe UI\', sans-serif" font-size="26" font-weight="800">00 : 00 : 00 : 00 — HAPPY NEW YEAR 2027!</text>'
+            '<text x="450" y="126" text-anchor="middle" fill="#4ade80" font-family="\'Fira Code\', monospace" font-size="11">NEW YEAR 2027 12:00 AM IST CELEBRATION IS LIVE</text>'
+        )
+        subtitle = "TARGET REACHED • JAN 01, 2027 • 12:00 AM IST"
+    else:
+        s_one = secs % 10
+        s_ten = secs // 10
+        m_one = mins % 10
+        m_ten = mins // 10
+
+        def sec_one_delay(d: int) -> float:
+            t_show = (s_one - d) % 10
+            return -float((10 - t_show) % 10)
+
+        def sec_ten_delay(d: int) -> float:
+            already = 9 - s_one
+            steps_after = (s_ten - d) % 6
+            t_start = steps_after * 10 - already
+            return -float((-t_start) % 60)
+
+        def min_one_delay(d: int) -> float:
+            already = 59 - secs
+            steps_after = (m_one - d) % 10
+            t_start = steps_after * 60 - already
+            return -float((-t_start) % 600)
+
+        def min_ten_delay(d: int) -> float:
+            already = (9 - m_one) * 60 + (59 - secs)
+            steps_after = (m_ten - d) % 6
+            t_start = steps_after * 600 - already
+            return -float((-t_start) % 3600)
+
+        # Card positions for DAYS : HOURS : MINUTES : SECONDS
+        cards = [
+            (114, "DAYS", f"{days:02d}", "#38bdf8", None),
+            (296, "HOURS", f"{hours:02d}", "#a78bfa", None),
+            (478, "MINUTES", None, "#fbbf24", "mins"),
+            (660, "SECONDS", None, "#4ade80", "secs"),
+        ]
+        parts = []
+        for idx, (bx, label, static_val, accent, mode) in enumerate(cards):
+            parts.append(
+                f'<rect x="{bx}" y="62" width="126" height="82" rx="13" fill="#0d1526" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.4"/>'
+                f'<line x1="{bx+12}" y1="100" x2="{bx+114}" y2="100" stroke="#1e293b" stroke-width="1"/>'
+                f'<text x="{bx+63}" y="135" text-anchor="middle" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="10.5" font-weight="700">{label}</text>'
+            )
+            if static_val is not None:
+                parts.append(
+                    f'<text x="{bx+49}" y="114" text-anchor="middle" fill="{accent}" font-family="\'Fira Code\', monospace" font-size="38" font-weight="800">{static_val[0]}</text>'
+                    f'<text x="{bx+77}" y="114" text-anchor="middle" fill="{accent}" font-family="\'Fira Code\', monospace" font-size="38" font-weight="800">{static_val[1]}</text>'
+                )
+            elif mode == "mins":
+                parts.append(digit_stack(bx + 49, 114, 6, "min-ten", min_ten_delay, accent))
+                parts.append(digit_stack(bx + 77, 114, 10, "min-one", min_one_delay, accent))
+            else:
+                parts.append(digit_stack(bx + 49, 114, 6, "sec-ten", sec_ten_delay, accent))
+                parts.append(digit_stack(bx + 77, 114, 10, "sec-one", sec_one_delay, accent))
+                # Sweeping live seconds progress bar along bottom of SECONDS card
+                ring_dl = -float(59 - secs)
+                parts.append(
+                    f'<circle cx="{bx+111}" cy="76" r="6" fill="none" stroke="#1e293b" stroke-width="2.5"/>'
+                    f'<circle class="sec-ring" style="--dl:{ring_dl:.2f}s" cx="{bx+111}" cy="76" r="6" fill="none" stroke="#4ade80" stroke-width="2.5" '
+                    f'stroke-dasharray="38" stroke-linecap="round" transform="rotate(-90 {bx+111} 76)"/>'
+                )
+            if idx < 3:
+                cx_col = bx + 154
+                parts.append(
+                    f'<g class="colon">'
+                    f'<circle cx="{cx_col}" cy="92" r="3.2" fill="#fbbf24"/>'
+                    f'<circle cx="{cx_col}" cy="112" r="3.2" fill="#fbbf24"/>'
+                    f'</g>'
+                )
+        boxes_svg = "".join(parts)
+        subtitle = f"TARGET: JAN 01, 2027 • 12:00 AM IST • SYNCED {now_ist.strftime('%b %d, %H:%M IST')}"
+
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>{ny_shared_defs(w, h, "cdClip", 16)}</defs>
+  <style>{css}</style>
+  <g clip-path="url(#cdClip)">
+    <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
+    {draw_firework(54, 98, "#fbbf24", "#38bdf8", 0.85, -0.5, 3.6)}
+    {draw_firework(846, 98, "#f472b6", "#fbbf24", 0.85, -1.7, 3.8)}
+
+    <circle cx="274" cy="40" r="4" fill="#4ade80"/>
+    <text x="456" y="44" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="12.5" font-weight="700">2027 NEW YEAR COUNTDOWN • LIVE 12:00 AM IST</text>
+    {boxes_svg}
+    <text x="450" y="159" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10">{esc(subtitle)}</text>
+
+    {celebration_particles_layer(w, h, seed=20270, count=24)}
+    {newyear_frame_layer(w, h, scale=0.95, show_lights=True, top_thick=9, bot_thick=9)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#nyGoldBorder)" stroke-width="1.5"/>
+</svg>"""
+
+
 def build_hero_banner(data: dict[str, Any]) -> str:
     w, h = 900, 270
     css = ny_shared_css(h) + """
@@ -614,11 +764,11 @@ def build_hero_banner(data: dict[str, Any]) -> str:
       {draw_badge_2027(796, 206, scale=1.08)}
     </g>
 
-    <!-- Center: Happy New Year 2027 Pill -->
+    <!-- Center: Recruiter-Ready Hero Badge -->
     <g class="anim-float">
-      <rect x="282" y="44" width="336" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
-      <circle cx="302" cy="58" r="4" fill="#4ade80"/>
-      <text x="456" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.2" font-weight="700">HAPPY NEW YEAR 2027 • LIVE PROFILE</text>
+      <rect x="240" y="44" width="420" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
+      <circle cx="260" cy="58" r="4" fill="#4ade80"/>
+      <text x="456" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11" font-weight="700">OPEN TO HIRE • FULL-STACK &amp; AI ENGINEER • 2027</text>
     </g>
 
     <!-- Main Greeting + Rotating New Year Starburst -->
@@ -632,16 +782,16 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="444" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.8" font-weight="500">Building AI agents, interactive apps &amp; 2027 web experiences</text>
-    <rect x="664" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">Shipping production Next.js UIs, AI agents &amp; workflow automation</text>
+    <rect x="668" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
-    <rect x="192" y="190" width="516" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
-    <text x="270" y="211" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.5">{data['repos']} Public Repos</text>
-    <circle cx="346" cy="207" r="2" fill="#fbbf24"/>
-    <text x="428" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">{data['contribs']} Contributions</text>
-    <circle cx="510" cy="207" r="2" fill="#4ade80"/>
-    <text x="604" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">Nagercoil • Ready for 2027</text>
+    <rect x="176" y="190" width="548" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
+    <text x="256" y="211" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.5">{data['repos']} Public Repos</text>
+    <circle cx="334" cy="207" r="2" fill="#fbbf24"/>
+    <text x="420" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">{data['contribs']} Contributions</text>
+    <circle cx="508" cy="207" r="2" fill="#4ade80"/>
+    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">4 Live Apps • Immediate Join</text>
 
     {celebration_particles_layer(w, h, seed=20271, count=36)}
     {newyear_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=11, bot_thick=11)}
@@ -724,7 +874,7 @@ def build_card_interfaces() -> str:
   <g clip-path="url(#ifaceClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(54, 48, "#fbbf24", "#38bdf8", 0.72, -0.5, 3.6)}
-    <text x="219" y="46" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Interfaces people remember</text>
+    <text x="219" y="46" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Production Frontend &amp; Motion UI</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="62" cy="74" r="4" fill="#fbbf24"/>
@@ -756,8 +906,8 @@ def build_card_interfaces() -> str:
       </g>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Crafting responsive, pixel-accurate web applications</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">and fluid 60fps micro-interactions. ↗ Visit portfolio</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Pixel-accurate Next.js &amp; React interfaces,</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">60fps micro-interactions &amp; responsive UX. ↗ Live Portfolio</text>
 
     {draw_champagne_toast(394, 214, 0.72)}
     {draw_party_balloons(38, 212, 0.78)}
@@ -796,7 +946,7 @@ def build_card_mindset() -> str:
   <g clip-path="url(#mindClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(386, 48, "#f472b6", "#fbbf24", 0.72, -1.2, 3.8)}
-    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700">Healthy body, curious mind</text>
+    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">AI Systems &amp; Scalable Automation</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
@@ -828,8 +978,8 @@ def build_card_mindset() -> str:
       <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="800">2027</text>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.5">Continuous exploration, scalable system designs,</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">disciplined learning &amp; clean problem solving. ↗ View Repos</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Prompt-engineered AI agents, CAD/ERP pipelines,</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">real-time sync &amp; Kotlin Android tools. ↗ View Repos</text>
 
     {draw_badge_2027(48, 224, 0.72)}
     {draw_firework(396, 214, "#fbbf24", "#4ade80", 0.7, -0.8, 3.5)}
@@ -1072,9 +1222,9 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
         <text x="155" y="200" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800">Ajeesh I V</text>
         <circle cx="77" cy="218" r="3.8" fill="#4ade80" class="dot-live"/>
         <text x="161" y="222" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600">AVAILABLE FOR HIRE</text>
-        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">AI Prompt &amp; Full-Stack Dev</text>
-        <rect x="80" y="256" width="150" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
-        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.5">ID • NAGERCOIL • 2027</text>
+        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Full-Stack &amp; AI Engineer</text>
+        <rect x="74" y="256" width="162" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
+        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10">REMOTE / ON-SITE • IST</text>
 
         <path d="M 46,60 C 56,50 72,46 96,42 L 46,42 Z" fill="#fbbf24" opacity="0.28"/>
         <path d="M 264,60 C 254,50 238,46 214,42 L 264,42 Z" fill="#fbbf24" opacity="0.28"/>
@@ -1084,8 +1234,8 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
       {draw_party_hat(184, 70, scale=0.72)}
     </g>
 
-    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// DEVELOPER OVERVIEW • NEW YEAR 2027 EDITION</text>
-    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Profile at a glance</text>
+    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// CANDIDATE SNAPSHOT • HIRE-READY 2027</text>
+    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Engineering Impact at a Glance</text>
 
     <rect x="325" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
     <text x="342" y="134" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">@{esc(data['login'])}</text>
@@ -1198,22 +1348,22 @@ def build_all_project_cards() -> dict[str, str]:
 
     return {
         "project-boq.svg": build_project_card(
-            202761, "pBoqClip", "BOQ-from-CAD Engine", "Automated BOQ extraction from CAD geometry",
-            "Python • CAD Parsing • Cost AI", "#38bdf8", boq_icon,
+            202761, "pBoqClip", "BOQ-from-CAD Engine", "Direct Bill of Quantities parsing from CAD models",
+            "Python • CAD Geometry • Cost AI", "#38bdf8", boq_icon,
             draw_firework(402, 174, "#fbbf24", "#38bdf8", 0.72, -0.4, 3.6) + draw_badge_2027(42, 180, 0.7), boq_css
         ),
         "project-rag.svg": build_project_card(
-            202762, "pRagClip", "RAG Platform & AI Agent", "Privacy-first semantic retrieval & LLM engine",
-            "Python • Vector RAG • Next.js", "#fbbf24", rag_icon,
+            202762, "pRagClip", "Can AI Cook • Smart AI App", "AI-powered culinary assistant built in TypeScript",
+            "TypeScript • AI Prompts • Modern UI", "#fbbf24", rag_icon,
             draw_party_balloons(398, 172, 0.74) + draw_firework(36, 178, "#f472b6", "#fbbf24", 0.65, -1.3, 3.8), rag_css
         ),
         "project-realtime.svg": build_project_card(
-            202763, "pRtClip", "Realtime Collab & Chat", "Encrypted live sync & modern messaging UI",
+            202763, "pRtClip", "Chat App & Wp (Live Demos)", "Real-time & encrypted messaging live on Vercel",
             "Next.js • TypeScript • Tailwind", "#2dd4bf", rt_icon,
             draw_champagne_toast(396, 174, 0.7) + draw_badge_2027(42, 180, 0.7), rt_css
         ),
         "project-workflow.svg": build_project_card(
-            202764, "pWfClip", "Kotlin Workflow & ERP", "Android automation & smart task reminders",
+            202764, "pWfClip", "Amal ERP & Kotlin Workflow", "Automated task reminder agent & Android workflows",
             "Kotlin • TypeScript • Automation", "#4ade80", wf_icon,
             draw_firework(400, 174, "#4ade80", "#fef08a", 0.72, -2.0, 3.5) + draw_party_balloons(38, 174, 0.7), ""
         ),
@@ -1605,6 +1755,7 @@ def main() -> None:
 
     outputs: dict[str, str] = {
         "hero-banner.svg": build_hero_banner(data),
+        "countdown-2027.svg": build_countdown_2027(),
         "snow-divider.svg": build_snow_divider(seed=77),
         "card-interfaces.svg": build_card_interfaces(),
         "card-mindset.svg": build_card_mindset(),

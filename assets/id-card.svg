@@ -139,9 +139,9 @@
         <text x="155" y="200" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800">Ajeesh I V</text>
         <circle cx="77" cy="218" r="3.8" fill="#4ade80" class="dot-live"/>
         <text x="161" y="222" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600">AVAILABLE FOR HIRE</text>
-        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">AI Prompt &amp; Full-Stack Dev</text>
-        <rect x="80" y="256" width="150" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
-        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.5">ID • NAGERCOIL • 2027</text>
+        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Full-Stack &amp; AI Engineer</text>
+        <rect x="74" y="256" width="162" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
+        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10">REMOTE / ON-SITE • IST</text>
 
         <path d="M 46,60 C 56,50 72,46 96,42 L 46,42 Z" fill="#fbbf24" opacity="0.28"/>
         <path d="M 264,60 C 254,50 238,46 214,42 L 264,42 Z" fill="#fbbf24" opacity="0.28"/>
@@ -151,8 +151,8 @@
       <g transform="translate(184,70) scale(0.72) rotate(14)"><polygon points="0,-24 -18,6 18,6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/><line x1="-11" y1="-4" x2="11" y2="-4" stroke="#fbbf24" stroke-width="2.4"/><line x1="-6" y1="-13" x2="6" y2="-13" stroke="#38bdf8" stroke-width="2"/><circle cx="0" cy="-26" r="5" fill="#fbbf24"/><circle cx="-8" cy="2" r="2.2" fill="#f472b6"/><circle cx="8" cy="2" r="2.2" fill="#38bdf8"/></g>
     </g>
 
-    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// DEVELOPER OVERVIEW • NEW YEAR 2027 EDITION</text>
-    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Profile at a glance</text>
+    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// CANDIDATE SNAPSHOT • HIRE-READY 2027</text>
+    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Engineering Impact at a Glance</text>
 
     <rect x="325" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
     <text x="342" y="134" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">@Ajeesh-iv</text>
