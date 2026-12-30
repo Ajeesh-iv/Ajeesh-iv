@@ -1,29 +1,29 @@
 <div align="center">
 
-<!-- Animated Winter Hero Banner -->
+<!-- Animated New Year 2027 Hero Banner -->
 <a href="https://ajeeshiv.vercel.app/">
-  <img src="./assets/hero-banner.svg" width="100%" alt="Hi there, I'm Ajeesh — Animated Winter Profile" />
+  <img src="./assets/hero-banner.svg" width="100%" alt="Hi there, I'm Ajeesh — Animated New Year 2027 Profile" />
 </a>
 
 <!-- Animated Typing Subtitle -->
 <a href="https://github.com/Ajeesh-iv">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=7DD3FC&center=true&vCenter=true&width=660&lines=Merry+Christmas+%26+Happy+Building+%E2%80%A2+Winter+2026;AI+Prompt+Engineer+%7C+Full-Stack+%26+Frontend+Architect;Crafting+interactive+interfaces%2C+AI+agents+%26+automation" alt="Typing Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=FBBF24&center=true&vCenter=true&width=680&lines=Happy+New+Year+2027+%E2%80%A2+Keep+Building+%26+Shipping;AI+Prompt+Engineer+%7C+Full-Stack+%26+Frontend+Architect;Crafting+interactive+interfaces%2C+AI+agents+%26+automation" alt="Typing Subtitle" />
 </a>
 
 <!-- Interactive Quick Navigation & Live Profile Badges -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Ajeesh-iv&label=PROFILE+VIEWS&color=0284c7&style=for-the-badge" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=Ajeesh-iv&label=PROFILE+VIEWS&color=d97706&style=for-the-badge" alt="Profile Views" />
   &nbsp;
   <a href="https://ajeeshiv.vercel.app/">
-    <img src="https://img.shields.io/badge/PORTFOLIO-LIVE-38BDF8?style=for-the-badge&logo=vercel&logoColor=000000&labelColor=0F172A" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/PORTFOLIO-LIVE-FBBF24?style=for-the-badge&logo=vercel&logoColor=000000&labelColor=0F172A" alt="Portfolio" />
   </a>
   &nbsp;
   <a href="https://github.com/Ajeesh-iv?tab=repositories">
-    <img src="https://img.shields.io/badge/REPOS-22%2B_ACTIVE-A78BFA?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="Repositories" />
+    <img src="https://img.shields.io/badge/REPOS-24%2B_ACTIVE-38BDF8?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="Repositories" />
   </a>
   &nbsp;
   <a href="https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml">
-    <img src="https://img.shields.io/badge/ACTIVITY_SYNC-AUTO-4ADE80?style=for-the-badge&logo=githubactions&logoColor=000000&labelColor=0F172A" alt="Auto Sync" />
+    <img src="https://img.shields.io/badge/2027_EDITION-AUTO_SYNC-4ADE80?style=for-the-badge&logo=githubactions&logoColor=000000&labelColor=0F172A" alt="Auto Sync" />
   </a>
 </p>
 
@@ -195,7 +195,7 @@
 
 <div align="center">
   <a href="https://github.com/Ajeesh-iv">
-    <img src="./assets/stats-hud.svg" width="100%" alt="GitHub Stats, Languages & Winter Trophies" />
+    <img src="./assets/stats-hud.svg" width="100%" alt="GitHub Stats, Languages & New Year 2027 Trophies" />
   </a>
 </div>
 
@@ -203,7 +203,7 @@
 
 <div align="center">
   <a href="https://github.com/Ajeesh-iv">
-    <img src="./assets/winter-snake.svg" width="100%" alt="Winter Christmas Contribution Snake" />
+    <img src="./assets/winter-snake.svg" width="100%" alt="New Year 2027 Contribution Snake" />
   </a>
 </div>
 
@@ -230,7 +230,7 @@
 <br /><br />
 
 <a href="https://github.com/Ajeesh-iv">
-  <img src="./assets/footer-snow.svg" width="100%" alt="Snowy Winter Footer" />
+  <img src="./assets/footer-snow.svg" width="100%" alt="New Year 2027 Fireworks Footer" />
 </a>
 
 </div>
