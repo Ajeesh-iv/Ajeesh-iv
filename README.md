@@ -2,12 +2,12 @@
 
 <!-- 1. Executive 2027 New Year Hero Banner -->
 <a href="https://ajeeshiv.vercel.app/">
-  <img src="./assets/hero-banner.svg" width="100%" alt="Hi there, I'm Ajeesh — Open to Hire Full-Stack & AI Engineer" />
+  <img src="./assets/hero-banner.svg" width="100%" alt="Hi there, I'm Ajeesh — AI Prompt Engineer & Web Developer" />
 </a>
 
 <!-- Role Focus Typing Banner -->
 <a href="https://github.com/Ajeesh-iv">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=FBBF24&center=true&vCenter=true&width=720&lines=Full-Stack+%26+Frontend+Architect+%E2%80%A2+AI+Systems+Builder;Shipping+Next.js%2C+TypeScript%2C+Python+%26+Kotlin+Automation;Happy+New+Year+2027+%E2%80%A2+Available+Immediately+for+Hire" alt="Role Typing Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=3000&pause=900&color=FBBF24&center=true&vCenter=true&width=720&lines=AI+Prompt+Engineer+%E2%80%A2+LLM+Integration+%26+Web+Developer;React%2C+TypeScript%2C+Kotlin%2C+MongoDB+%26+GenAI+Workflows;7%2B+Live+Deployments+%E2%80%A2+Available+Immediately+for+Hire" alt="Role Typing Subtitle" />
 </a>
 
 <!-- Immediate Recruiter Action & Contact Bar -->
@@ -16,16 +16,16 @@
     <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-VISIT-FBBF24?style=for-the-badge&logo=vercel&logoColor=000000&labelColor=0F172A" alt="Portfolio" />
   </a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/ajeesh-iv">
+  <a href="https://www.linkedin.com/in/ajeesh-i-v">
     <img src="https://img.shields.io/badge/LINKEDIN-HIRE_%2F_CONNECT-0EA5E9?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=0F172A" alt="LinkedIn" />
   </a>
   &nbsp;
-  <a href="mailto:i.v.ajeesh2006@gmail.com">
+  <a href="mailto:dev.ajeesh.iv@gmail.com">
     <img src="https://img.shields.io/badge/EMAIL-INTERVIEW_ME-4ADE80?style=for-the-badge&logo=gmail&logoColor=000000&labelColor=0F172A" alt="Email" />
   </a>
   &nbsp;
   <a href="https://github.com/Ajeesh-iv?tab=repositories">
-    <img src="https://img.shields.io/badge/REPOS-24%2B_SHIPPED-38BDF8?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="Repositories" />
+    <img src="https://img.shields.io/badge/REPOS-25%2B_SHIPPED-38BDF8?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0F172A" alt="Repositories" />
   </a>
   &nbsp;
   <img src="https://komarev.com/ghpvc/?username=Ajeesh-iv&label=PROFILE+VIEWS&color=d97706&style=for-the-badge" alt="Profile Views" />
@@ -37,6 +37,7 @@
   <a href="#candidate-overview"><code>🪪 Candidate ID</code></a> •
   <a href="#featured-shipped-builds"><code>🚀 Shipped Builds</code></a> •
   <a href="#technical-stack"><code>⚡ Tech Stack</code></a> •
+  <a href="#certifications-and-education"><code>🎓 Credentials</code></a> •
   <a href="#engineering-activity-and-impact"><code>📊 Live Activity</code></a> •
   <a href="#hire-and-collaborate"><code>🤝 Hire / Contact</code></a>
 </p>
@@ -69,46 +70,46 @@
 
 <br />
 
-<!-- Direct Hiring Readiness Summary (Answers Every Recruiter Question Upfront) -->
+<!-- Direct Hiring Readiness Summary -->
 <table width="100%">
   <tr>
     <th align="left">Target Roles</th>
+    <th align="left">Education &amp; Location</th>
     <th align="left">Availability</th>
-    <th align="left">Work Mode &amp; Timezone</th>
     <th align="left">Core Production Stack</th>
   </tr>
   <tr>
-    <td><strong>Frontend, Full-Stack &amp; AI Engineer</strong></td>
-    <td>🟢 <strong>Immediate</strong> (Full-Time / Contract)</td>
-    <td>Remote Global / On-site India (IST, UTC+5:30)</td>
-    <td><code>TypeScript</code> <code>React / Next.js</code> <code>Python</code> <code>Kotlin</code> <code>Node.js</code></td>
+    <td><strong>AI Prompt Engineer • Frontend / Web Developer</strong></td>
+    <td>S.T. Hindu College, Nagercoil (IST, UTC+5:30)</td>
+    <td>🟢 <strong>Immediate</strong> (Remote / Hybrid / Full-Time)</td>
+    <td><code>Prompt Eng. &amp; LLMs</code> <code>React</code> <code>TypeScript</code> <code>Kotlin</code> <code>MongoDB</code></td>
   </tr>
 </table>
 
 <details>
-  <summary>🪪 <strong>Candidate Hiring Dossier</strong> — click to review engineering strengths &amp; collaboration style</summary>
+  <summary>🪪 <strong>Candidate Hiring Dossier</strong> — click to review engineering strengths &amp; collaboration fit</summary>
   <br />
   <ul>
-    <li><strong>Frontend &amp; Motion Engineering:</strong> Pixel-accurate responsive interfaces with React, Next.js, Tailwind CSS, GSAP, Three.js, and 60fps interactive visualizations.</li>
-    <li><strong>AI Systems &amp; Prompt Engineering:</strong> Practical LLM/RAG workflows, domain automation tools (CAD-to-BOQ parsing, ERP task reminder agents, culinary AI assistants).</li>
-    <li><strong>Full-Stack &amp; Mobile Delivery:</strong> End-to-end delivery from TypeScript web apps deployed on Vercel to Kotlin Android automation workflows and PostgreSQL/Node.js APIs.</li>
-    <li><strong>Direct Contact:</strong> <a href="mailto:i.v.ajeesh2006@gmail.com">i.v.ajeesh2006@gmail.com</a> • <a href="https://www.linkedin.com/in/ajeesh-iv">LinkedIn</a> • <a href="https://ajeeshiv.vercel.app/">Portfolio</a></li>
+    <li><strong>AI Prompt Engineering &amp; LLM Integration:</strong> Designing Chain-of-Thought (CoT), few-shot framing, ReAct agent loops, structured JSON outputs, and Gemini / OpenAI / Claude API pipelines.</li>
+    <li><strong>Frontend &amp; Interactive Web Architecture:</strong> High-FPS UIs using React, TypeScript, Vite, Tailwind CSS, HTML5/CSS3 GPU transitions, Web Audio API, and interactive canvas/SVG visuals.</li>
+    <li><strong>Full-Stack &amp; Mobile Delivery:</strong> Voice-extracted AI reminder apps (<code>alarm-amal</code> with Fastify + Gemini + Capacitor), real-time WebSocket chat (<code>AETHER</code>), Kotlin Android builds, and MongoDB schemas.</li>
+    <li><strong>Direct Contact:</strong> <a href="mailto:dev.ajeesh.iv@gmail.com">dev.ajeesh.iv@gmail.com</a> • <a href="https://www.linkedin.com/in/ajeesh-i-v">LinkedIn</a> • <a href="https://ajeeshiv.vercel.app/">Portfolio</a></li>
   </ul>
 </details>
 
 <br />
 
-<!-- Aligned Engineering Focus Cards -->
+<!-- Aligned Core Focus Cards -->
 <table border="0" width="100%">
   <tr>
     <td width="50%" align="center" style="border: none; padding: 4px;">
       <a href="https://ajeeshiv.vercel.app/">
-        <img src="./assets/card-interfaces.svg" width="100%" alt="Production Frontend & Motion UI" />
+        <img src="./assets/card-interfaces.svg" width="100%" alt="AI Prompt & LLM Architecture" />
       </a>
     </td>
     <td width="50%" align="center" style="border: none; padding: 4px;">
       <a href="https://github.com/Ajeesh-iv?tab=repositories">
-        <img src="./assets/card-mindset.svg" width="100%" alt="AI Systems & Scalable Automation" />
+        <img src="./assets/card-mindset.svg" width="100%" alt="Interactive Web & Mobile Apps" />
       </a>
     </td>
   </tr>
@@ -123,25 +124,25 @@
 <table border="0" width="100%">
   <tr>
     <td width="50%" align="center" style="border: none; padding: 4px;">
-      <a href="https://github.com/Ajeesh-iv/can-ai-cook">
-        <img src="./assets/project-rag.svg" width="100%" alt="Can AI Cook — Smart AI App" />
+      <a href="https://canaicook.vercel.app/">
+        <img src="./assets/project-rag.svg" width="100%" alt="Fridge to Fork — AI Recipe Generator" />
       </a>
     </td>
     <td width="50%" align="center" style="border: none; padding: 4px;">
-      <a href="https://chat-app-wquh.vercel.app">
-        <img src="./assets/project-realtime.svg" width="100%" alt="Chat App & Wp — Live on Vercel" />
+      <a href="https://aether-messager-app.vercel.app/">
+        <img src="./assets/project-realtime.svg" width="100%" alt="AETHER — Encrypted Messenger" />
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" style="border: none; padding: 4px;">
-      <a href="https://github.com/Ajeesh-iv/BOQ-from-cad">
-        <img src="./assets/project-boq.svg" width="100%" alt="BOQ-from-CAD Engineering Engine" />
+      <a href="https://a2acomputers.netlify.app/">
+        <img src="./assets/project-boq.svg" width="100%" alt="A2A Computers — Enterprise Operations & POS" />
       </a>
     </td>
     <td width="50%" align="center" style="border: none; padding: 4px;">
-      <a href="https://github.com/Ajeesh-iv/amal-reminder-agent">
-        <img src="./assets/project-workflow.svg" width="100%" alt="Amal ERP & Kotlin Automation" />
+      <a href="https://github.com/Ajeesh-iv/alarm-amal">
+        <img src="./assets/project-workflow.svg" width="100%" alt="AMAL — Voice-First AI Reminder App" />
       </a>
     </td>
   </tr>
@@ -149,17 +150,18 @@
 
 <br />
 
-<!-- Live Production Applications & Verified Repos -->
-| Live Product / Repo | Engineering Outcome | Stack | Access |
+<!-- Verified Live Deployments & Active Repositories -->
+| Live Product / Repo | What It Delivers | Stack | Access |
 | :--- | :--- | :--- | :---: |
-| 🌐 **Developer Portfolio** | Interactive showcase of shipped frontend &amp; AI projects | Next.js, Motion UI | [Live App ↗](https://ajeeshiv.vercel.app/) • [Code](https://github.com/Ajeesh-iv/portfolio) |
-| 💬 **Real-Time Chat App** | Responsive TypeScript messaging platform deployed on Vercel | Next.js, TypeScript, Tailwind | [Live App ↗](https://chat-app-wquh.vercel.app) • [Code](https://github.com/Ajeesh-iv/chat-app) |
-| 🔐 **Wp Encrypted Messaging** | Privacy-oriented encrypted communication web build | TypeScript, Web Crypto | [Live App ↗](https://wp-ruddy.vercel.app) • [Code](https://github.com/Ajeesh-iv/Wp) |
-| 📱 **One-to-One Chat** | Mobile-ready real-time messaging experience | Kotlin, Web | [Live App ↗](https://chattingapplication-alpha.vercel.app) • [Code](https://github.com/Ajeesh-iv/One-to-one-chat) |
-| 🍳 **Can AI Cook** | AI-driven culinary assistant built in TypeScript | TypeScript, AI Prompts | [Repository ↗](https://github.com/Ajeesh-iv/can-ai-cook) |
-| 📐 **BOQ-from-CAD** | Extracts Bill of Quantities directly from CAD model files | Python, CAD Parsing | [Repository ↗](https://github.com/Ajeesh-iv/BOQ-from-cad) |
-| 🤖 **Amal Reminder &amp; Workflow** | ERP task reminder agent &amp; Android workflow automation | Kotlin, TypeScript | [ERP Agent ↗](https://github.com/Ajeesh-iv/amal-reminder-agent) • [Workflow](https://github.com/Ajeesh-iv/Workflow-) |
-| 📊 **A2A Computers Dashboard** | End-to-end sales and service operations dashboard | JavaScript, Web | [Repository ↗](https://github.com/Ajeesh-iv/A2A-Computers) |
+| 🌐 **Developer Portfolio** | Interactive AI Prompt &amp; Web Architect showcase with credentials | HTML5, CSS3, ES6+ JS | [Live App ↗](https://ajeeshiv.vercel.app/) • [Code](https://github.com/Ajeesh-iv/portfolio) |
+| 🍳 **Fridge to Fork (Can AI Cook)** | Converts random fridge ingredients into instant AI recipes &amp; nutrition steps | React, Vite, TypeScript, GenAI | [Live App ↗](https://canaicook.vercel.app/) • [Code](https://github.com/Ajeesh-iv/can-ai-cook) |
+| 🔐 **AETHER Messenger** | Privacy-first 1-to-1 encrypted messenger with voice notes, media &amp; reactions | React, WebSockets, Web Audio | [Live App ↗](https://aether-messager-app.vercel.app/) • [Code](https://github.com/Ajeesh-iv/aether-application) |
+| 💼 **A2A Computers Console** | Computer retail operations dashboard with AI repair center, Kanban, POS &amp; SheetJS DB | Vanilla JS, Chart.js, SheetJS | [Live App ↗](https://a2acomputers.netlify.app/) • [Code](https://github.com/Ajeesh-iv/A2A-Computers) |
+| ⏰ **AMAL (VOX TASK)** | Voice-first reminder app: speak a comment, Gemini extracts tasks &amp; triggers 3 alerts | React, TypeScript, Fastify, Gemini | [Repository ↗](https://github.com/Ajeesh-iv/alarm-amal) |
+| ⌨️ **TypeBlast Arcade** | Speed typing challenge with live WPM, accuracy metrics &amp; dynamic difficulty | React, TypeScript, Tailwind CSS | [Live App ↗](https://typing-game-one-dun.vercel.app/) • [Code](https://github.com/Ajeesh-iv/typing-game) |
+| 🌍 **CoupleVerse** | Private real-time 3D virtual world platform with shared avatars &amp; synced spaces | TypeScript, Client/Server, 3D | [Repository ↗](https://github.com/Ajeesh-iv/couple-verse) |
+| 🎨 **CardCraft AI &amp; Mag AI** | AI invitation/card design studio &amp; multi-page AI digital magazine engine | React, GenAI, Tailwind CSS | [CardCraft ↗](https://card-creation-ai.lovable.app/) • [Mag AI ↗](https://mag-ai-magazine-maker.lovable.app) |
+| 📱 **Kotlin Android Apps** | Native Kotlin Android messaging &amp; automation workflows (`One-to-one-chat`, `Workflow-`) | Kotlin, Android, Gradle | [One-to-One ↗](https://github.com/Ajeesh-iv/One-to-one-chat) • [Workflow ↗](https://github.com/Ajeesh-iv/Workflow-) |
 | ⚡ **Personal Dev Hub** | Automated daily engineering journal, AI prompt vault, live tech pulse &amp; portfolio tracker | Python, GitHub Actions, PowerShell | [Repository ↗](https://github.com/Ajeesh-iv/personal-dev-hub) |
 
 <div align="center">
@@ -179,10 +181,25 @@
   <br />
   <div align="center">
     <a href="https://skillicons.dev">
-      <img src="https://skillicons.dev/icons?i=ts,js,kotlin,py,react,nextjs,tailwind,threejs,nodejs,postgres,docker,git,github,vercel,figma,vscode&perline=8" alt="Full Tech Stack" />
+      <img src="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css,kotlin,py,nodejs,mongodb,git,github,vercel,netlify,vscode&perline=8" alt="Full Tech Stack" />
     </a>
   </div>
 </details>
+
+<div align="center">
+  <img src="./assets/snow-divider.svg" width="100%" alt="New Year Divider" />
+</div>
+
+### Certifications and Education
+
+| Credential / Institution | Focus &amp; Verified Domain | Issuer / ID |
+| :--- | :--- | :--- |
+| 🤖 **Introduction to Claude Cowork** | Claude model prompting, system calibration, artifact workflows &amp; tool calling | Anthropic Claude Academy (`ANTH-COWORK-882`) |
+| ☁️ **Prompt Design in Vertex AI** | Multimodal prompt design, hyperparameter tuning &amp; grounded Gemini outputs | Google Cloud (`GCP-VAI-2026`) |
+| 🍃 **CRUD Operations in MongoDB** | Document schema design, compound indexing, aggregation &amp; NoSQL security | MongoDB University (`MDB-CRUD-941`) |
+| ⚡ **LLM Integration &amp; Prompt Eng.** | Chain-of-Thought, ReAct agentic tool loops, vector search &amp; hallucination control | AI Application Spec (`LLM-INT-770`, `PE-GAI-501`) |
+| 🌐 **Modern Responsive Web &amp; STEM** | Semantic HTML5, CSS Grid/Flexbox, GPU animations, algorithms &amp; data structures | `WEB-DEV-330` • STEM (`STEM-DAF-102`) |
+| 🎓 **Higher Education in Computing** | Computational logic, data structures, algorithmic modeling &amp; problem solving | S.T. Hindu College, Nagercoil (`EDU-01`) |
 
 <div align="center">
   <img src="./assets/snow-divider.svg" width="100%" alt="New Year Divider" />
@@ -232,13 +249,13 @@
 
 <div align="center">
 
-**Ready to contribute immediately** to Frontend, Full-Stack, and AI Engineering teams — full-time, contract, or freelance builds.
+**Ready to contribute immediately** to AI Prompt Engineering, LLM Integration, and Interactive Web Development teams — full-time, contract, or freelance.
 
 <br />
 
-<a href="mailto:i.v.ajeesh2006@gmail.com"><img src="https://img.shields.io/badge/Email-i.v.ajeesh2006%40gmail.com-4ADE80?style=for-the-badge&logo=gmail&logoColor=000000&labelColor=0F172A" alt="Email" /></a>
+<a href="mailto:dev.ajeesh.iv@gmail.com"><img src="https://img.shields.io/badge/Email-dev.ajeesh.iv%40gmail.com-4ADE80?style=for-the-badge&logo=gmail&logoColor=000000&labelColor=0F172A" alt="Email" /></a>
 &nbsp;
-<a href="https://www.linkedin.com/in/ajeesh-iv"><img src="https://img.shields.io/badge/LinkedIn-Connect_Now-0EA5E9?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=0F172A" alt="LinkedIn" /></a>
+<a href="https://www.linkedin.com/in/ajeesh-i-v"><img src="https://img.shields.io/badge/LinkedIn-Connect_Now-0EA5E9?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=0F172A" alt="LinkedIn" /></a>
 &nbsp;
 <a href="https://ajeeshiv.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-ajeeshiv.vercel.app-FBBF24?style=for-the-badge&logo=vercel&logoColor=000000&labelColor=0F172A" alt="Portfolio" /></a>
 &nbsp;

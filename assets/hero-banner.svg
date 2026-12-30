@@ -175,9 +175,9 @@
 
     <!-- Center: Recruiter-Ready Hero Badge -->
     <g class="anim-float">
-      <rect x="240" y="44" width="420" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
-      <circle cx="260" cy="58" r="4" fill="#4ade80"/>
-      <text x="456" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11" font-weight="700">OPEN TO HIRE • FULL-STACK &amp; AI ENGINEER • 2027</text>
+      <rect x="206" y="44" width="488" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
+      <circle cx="226" cy="58" r="4" fill="#4ade80"/>
+      <text x="462" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.8" font-weight="700">OPEN TO HIRE • AI PROMPT ENGINEER &amp; WEB DEVELOPER</text>
     </g>
 
     <!-- Main Greeting + Rotating New Year Starburst -->
@@ -191,16 +191,16 @@
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">Shipping production Next.js UIs, AI agents &amp; workflow automation</text>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">AI Prompt Engineering, LLM Integration &amp; Interactive Web Apps</text>
     <rect x="668" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
     <rect x="176" y="190" width="548" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
     <text x="256" y="211" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.5">25 Public Repos</text>
     <circle cx="334" cy="207" r="2" fill="#fbbf24"/>
-    <text x="420" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">115 Contributions</text>
+    <text x="420" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">116 Contributions</text>
     <circle cx="508" cy="207" r="2" fill="#4ade80"/>
-    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">4 Live Apps • Immediate Join</text>
+    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">7+ Live Apps • Nagercoil, IN</text>
 
     <g class="ny-particles" pointer-events="none">
   <g class="cf-a" style="--d:9.99s;--dl:-9.17s;" opacity="0.78"><g transform="translate(182,0)"><g class="cf-spin"><rect x="-2.6" y="-1.2" width="5.3" height="2.3" rx="1" fill="#fbbf24"/></g></g></g>

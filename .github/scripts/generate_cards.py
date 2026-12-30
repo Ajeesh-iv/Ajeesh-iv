@@ -24,23 +24,23 @@ AVATAR_PATH = ASSETS_DIR / "avatar.jpg"
 FALLBACK_DATA: dict[str, Any] = {
     "name": "Ajeesh I V",
     "login": "Ajeesh-iv",
-    "repos": 22,
-    "stars": 23,
+    "repos": 25,
+    "stars": 26,
     "forks": 0,
     "followers": 3,
-    "contribs": 82,
-    "active_days": 18,
-    "longest_streak": 3,
-    "current_streak": 1,
+    "contribs": 116,
+    "active_days": 25,
+    "longest_streak": 4,
+    "current_streak": 4,
     "last_30_days": [
         ("2026-12-01", 0), ("2026-12-02", 0), ("2026-12-03", 0), ("2026-12-04", 2),
         ("2026-12-05", 0), ("2026-12-06", 0), ("2026-12-07", 0), ("2026-12-08", 0),
         ("2026-12-09", 4), ("2026-12-10", 0), ("2026-12-11", 4), ("2026-12-12", 0),
         ("2026-12-13", 0), ("2026-12-14", 0), ("2026-12-15", 4), ("2026-12-16", 2),
         ("2026-12-17", 0), ("2026-12-18", 1), ("2026-12-19", 1), ("2026-12-20", 4),
-        ("2026-12-21", 0), ("2026-12-22", 0), ("2026-12-23", 0), ("2026-12-24", 0),
-        ("2026-12-25", 0), ("2026-12-26", 0), ("2026-12-27", 0), ("2026-12-28", 0),
-        ("2026-12-29", 0), ("2026-12-30", 1),
+        ("2026-12-21", 1), ("2026-12-22", 1), ("2026-12-23", 1), ("2026-12-24", 4),
+        ("2026-12-25", 5), ("2026-12-26", 4), ("2026-12-27", 4), ("2026-12-28", 5),
+        ("2026-12-29", 3), ("2026-12-30", 16),
     ],
     "top_langs": [
         ("Kotlin", 48.8, "#a78bfa"),
@@ -51,9 +51,9 @@ FALLBACK_DATA: dict[str, Any] = {
         ("Python", 1.1, "#4ade80"),
     ],
     "recent_repos": [
-        {"name": "Ajeesh-iv", "lang": "SVG / Actions", "pushed": "Today", "desc": "New Year 2027 Profile"},
-        {"name": "typing-game-", "lang": "TypeScript", "pushed": "Dec 15", "desc": "Interactive typing speed app"},
-        {"name": "amal-reminder-agent", "lang": "Python", "pushed": "Dec 11", "desc": "Smart ERP task agent"},
+        {"name": "personal-dev-hub", "lang": "TypeScript", "pushed": "Dec 30", "desc": "Personal Developer Hub"},
+        {"name": "Ajeesh-iv", "lang": "PowerShell", "pushed": "Dec 30", "desc": "New Year 2027 Profile"},
+        {"name": "can-ai-cook", "lang": "TypeScript", "pushed": "Dec 28", "desc": "Fridge to Fork AI App"},
     ],
     "updated_utc": "Dec 30 UTC",
 }
@@ -766,9 +766,9 @@ def build_hero_banner(data: dict[str, Any]) -> str:
 
     <!-- Center: Recruiter-Ready Hero Badge -->
     <g class="anim-float">
-      <rect x="240" y="44" width="420" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
-      <circle cx="260" cy="58" r="4" fill="#4ade80"/>
-      <text x="456" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11" font-weight="700">OPEN TO HIRE • FULL-STACK &amp; AI ENGINEER • 2027</text>
+      <rect x="206" y="44" width="488" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
+      <circle cx="226" cy="58" r="4" fill="#4ade80"/>
+      <text x="462" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.8" font-weight="700">OPEN TO HIRE • AI PROMPT ENGINEER &amp; WEB DEVELOPER</text>
     </g>
 
     <!-- Main Greeting + Rotating New Year Starburst -->
@@ -782,7 +782,7 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">Shipping production Next.js UIs, AI agents &amp; workflow automation</text>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">AI Prompt Engineering, LLM Integration &amp; Interactive Web Apps</text>
     <rect x="668" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
@@ -791,7 +791,7 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     <circle cx="334" cy="207" r="2" fill="#fbbf24"/>
     <text x="420" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">{data['contribs']} Contributions</text>
     <circle cx="508" cy="207" r="2" fill="#4ade80"/>
-    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">4 Live Apps • Immediate Join</text>
+    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">7+ Live Apps • Nagercoil, IN</text>
 
     {celebration_particles_layer(w, h, seed=20271, count=36)}
     {newyear_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=11, bot_thick=11)}
@@ -874,7 +874,7 @@ def build_card_interfaces() -> str:
   <g clip-path="url(#ifaceClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(54, 48, "#fbbf24", "#38bdf8", 0.72, -0.5, 3.6)}
-    <text x="219" y="46" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Production Frontend &amp; Motion UI</text>
+    <text x="219" y="46" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">AI Prompt &amp; LLM Architecture</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="62" cy="74" r="4" fill="#fbbf24"/>
@@ -882,7 +882,7 @@ def build_card_interfaces() -> str:
     <circle cx="88" cy="74" r="4" fill="#4ade80"/>
     <rect x="110" y="69" width="160" height="10" rx="5" fill="#1e293b"/>
     <rect x="322" y="68" width="58" height="12" rx="6" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.55"/>
-    <text x="351" y="77" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8">2027 UI</text>
+    <text x="351" y="77" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8">LLM CORE</text>
 
     <rect x="58" y="90" width="150" height="82" rx="8" fill="#090f1d" stroke="#1e293b"/>
     <rect x="70" y="102" width="70" height="6" rx="3" fill="#fbbf24" opacity="0.88"/>
@@ -906,8 +906,8 @@ def build_card_interfaces() -> str:
       </g>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Pixel-accurate Next.js &amp; React interfaces,</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">60fps micro-interactions &amp; responsive UX. ↗ Live Portfolio</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Chain-of-Thought, ReAct loops, Gemini &amp; Claude APIs</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">with structured JSON GenAI pipelines. ↗ Live Portfolio</text>
 
     {draw_champagne_toast(394, 214, 0.72)}
     {draw_party_balloons(38, 212, 0.78)}
@@ -946,7 +946,7 @@ def build_card_mindset() -> str:
   <g clip-path="url(#mindClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(386, 48, "#f472b6", "#fbbf24", 0.72, -1.2, 3.8)}
-    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">AI Systems &amp; Scalable Automation</text>
+    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Interactive Web &amp; Mobile Apps</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
@@ -978,8 +978,8 @@ def build_card_mindset() -> str:
       <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="800">2027</text>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Prompt-engineered AI agents, CAD/ERP pipelines,</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">real-time sync &amp; Kotlin Android tools. ↗ View Repos</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">React, TypeScript, Vite, GPU CSS transitions,</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">WebSockets, MongoDB &amp; Kotlin Android. ↗ View Repos</text>
 
     {draw_badge_2027(48, 224, 0.72)}
     {draw_firework(396, 214, "#fbbf24", "#4ade80", 0.7, -0.8, 3.5)}
@@ -1012,14 +1012,14 @@ def build_tech_orbit() -> str:
     icon_cloud = '<path d="M 3,11 H 10 A 2.5,2.5 0 0,0 10,6 A 3.5,3.5 0 0,0 3.3,5.5 A 2.5,2.5 0 0,0 3,11 Z" fill="#4ade80"/>'
 
     groups = [
-        (icon_bolt, "CORE FRONTEND & UI", 58, "#fef08a", [
-            ("React.js", "#38bdf8"), ("Next.js", "#fbbf24"), ("TypeScript", "#60a5fa"), ("Three.js", "#a78bfa"),
+        (icon_bolt, "AI PROMPT & LLM SYSTEMS", 58, "#fef08a", [
+            ("Prompt Eng.", "#fbbf24"), ("Gemini / Claude", "#38bdf8"), ("ReAct / CoT", "#f472b6"), ("Agent Loops", "#a78bfa"),
         ]),
-        (icon_chip, "AI, MOBILE & LANGUAGES", 132, "#7dd3fc", [
-            ("Kotlin", "#a78bfa"), ("Python", "#4ade80"), ("AI Prompts", "#f472b6"), ("HTML / CSS", "#fbbf24"),
+        (icon_chip, "FRONTEND & INTERACTIVE UI", 132, "#7dd3fc", [
+            ("React", "#38bdf8"), ("TypeScript", "#60a5fa"), ("Tailwind CSS", "#2dd4bf"), ("HTML5 / CSS3", "#fbbf24"),
         ]),
-        (icon_cloud, "BACKEND, CLOUD & WORKFLOW", 206, "#5eead4", [
-            ("Node.js", "#4ade80"), ("PostgreSQL", "#38bdf8"), ("Git / Actions", "#fbbf24"), ("Docker", "#2dd4bf"),
+        (icon_cloud, "BACKEND, MOBILE & DATA", 206, "#5eead4", [
+            ("Kotlin", "#a78bfa"), ("Node / Fastify", "#4ade80"), ("MongoDB", "#4ade80"), ("Vite / Git", "#fb7185"),
         ]),
     ]
 
@@ -1027,12 +1027,12 @@ def build_tech_orbit() -> str:
     idx = 0
     for icon, title, y, tcolor, items in groups:
         pills_svg.append(
-            f'<g transform="translate(390, {y-11})">{icon}</g>'
-            f'<text x="408" y="{y}" fill="{tcolor}" font-family="\'Segoe UI\', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">{esc(title)}</text>'
+            f'<g transform="translate(384, {y-11})">{icon}</g>'
+            f'<text x="402" y="{y}" fill="{tcolor}" font-family="\'Segoe UI\', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">{esc(title)}</text>'
         )
-        x = 390
+        x = 384
         for label, accent in items:
-            pw = max(88, len(label) * 7 + 26)
+            pw = max(86, int(len(label) * 7.5 + 26))
             dl = -0.35 * idx
             pills_svg.append(
                 f'<rect class="pill-anim" style="--dl:{dl:.2f}s" x="{x}" y="{y+10}" width="{pw}" height="28" rx="8" '
@@ -1159,9 +1159,9 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
     )
 
     skills = [
-        ("Frontend, React & Interactive UI", 92, 460, "#fbbf24", "#fef08a", 214),
-        ("AI Prompts, RAG & Automation", 87, 435, "#38bdf8", "#a78bfa", 252),
-        ("Kotlin, Node.js & Cloud Systems", 84, 420, "#4ade80", "#38bdf8", 290),
+        ("AI Prompt Engineering & LLM Integration", 94, 470, "#fbbf24", "#fef08a", 214),
+        ("React, TypeScript & Interactive Web UI", 91, 455, "#38bdf8", "#a78bfa", 252),
+        ("Kotlin Android, Fastify & MongoDB", 86, 430, "#4ade80", "#38bdf8", 290),
     ]
     skill_bars = []
     for label, pct, fill_w, c1, c2, sy in skills:
@@ -1222,9 +1222,9 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
         <text x="155" y="200" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800">Ajeesh I V</text>
         <circle cx="77" cy="218" r="3.8" fill="#4ade80" class="dot-live"/>
         <text x="161" y="222" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600">AVAILABLE FOR HIRE</text>
-        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Full-Stack &amp; AI Engineer</text>
-        <rect x="74" y="256" width="162" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
-        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10">REMOTE / ON-SITE • IST</text>
+        <text x="155" y="242" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">AI Prompt &amp; Web Architect</text>
+        <rect x="64" y="256" width="182" height="22" rx="11" fill="#0f172a" stroke="#fbbf24" stroke-opacity="0.55"/>
+        <text x="155" y="271" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="9.5">S.T. HINDU COLLEGE • IST</text>
 
         <path d="M 46,60 C 56,50 72,46 96,42 L 46,42 Z" fill="#fbbf24" opacity="0.28"/>
         <path d="M 264,60 C 254,50 238,46 214,42 L 264,42 Z" fill="#fbbf24" opacity="0.28"/>
@@ -1234,7 +1234,7 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
       {draw_party_hat(184, 70, scale=0.72)}
     </g>
 
-    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// CANDIDATE SNAPSHOT • HIRE-READY 2027</text>
+    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// CANDIDATE SNAPSHOT • AI &amp; WEB ARCHITECT</text>
     <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Engineering Impact at a Glance</text>
 
     <rect x="325" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
@@ -1304,13 +1304,15 @@ def build_project_card(
 
 def build_all_project_cards() -> dict[str, str]:
     boq_icon = """
-      <g stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1">
-        <rect x="42" y="66" width="74" height="74" fill="none"/>
-        <line x1="42" y1="98" x2="116" y2="98"/><line x1="79" y1="66" x2="79" y2="140"/>
-        <rect x="48" y="72" width="24" height="20" fill="#38bdf8" fill-opacity="0.16"/>
+      <g stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2">
+        <rect x="42" y="66" width="74" height="74" fill="none" rx="4"/>
+        <line x1="42" y1="86" x2="116" y2="86"/>
+        <rect x="48" y="92" width="28" height="40" rx="3" fill="#38bdf8" fill-opacity="0.16"/>
+        <rect x="82" y="92" width="28" height="18" rx="3" fill="#fbbf24" fill-opacity="0.22"/>
+        <rect x="82" y="114" width="28" height="18" rx="3" fill="#4ade80" fill-opacity="0.22"/>
       </g>
       <rect class="scan-y" x="40" y="68" width="78" height="3" rx="1.5" fill="#fbbf24"/>
-      <text x="79" y="124" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="9" font-weight="700">CAD→BOQ</text>"""
+      <text x="79" y="80" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8.5" font-weight="700">POS • OPS</text>"""
     boq_css = """
       @keyframes scanY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(64px); } }
       .scan-y { animation: scanY 3s ease-in-out infinite; }"""
@@ -1348,23 +1350,23 @@ def build_all_project_cards() -> dict[str, str]:
 
     return {
         "project-boq.svg": build_project_card(
-            202761, "pBoqClip", "BOQ-from-CAD Engine", "Direct Bill of Quantities parsing from CAD models",
-            "Python • CAD Geometry • Cost AI", "#38bdf8", boq_icon,
+            202761, "pBoqClip", "A2A Computers • Enterprise POS", "AI repair diagnostics, Kanban, POS & SheetJS DB",
+            "Vanilla JS • Chart.js • SheetJS", "#38bdf8", boq_icon,
             draw_firework(402, 174, "#fbbf24", "#38bdf8", 0.72, -0.4, 3.6) + draw_badge_2027(42, 180, 0.7), boq_css
         ),
         "project-rag.svg": build_project_card(
-            202762, "pRagClip", "Can AI Cook • Smart AI App", "AI-powered culinary assistant built in TypeScript",
-            "TypeScript • AI Prompts • Modern UI", "#fbbf24", rag_icon,
+            202762, "pRagClip", "Fridge to Fork • AI Recipes", "Turns fridge ingredients into instant AI recipes",
+            "React • Vite • TypeScript • GenAI", "#fbbf24", rag_icon,
             draw_party_balloons(398, 172, 0.74) + draw_firework(36, 178, "#f472b6", "#fbbf24", 0.65, -1.3, 3.8), rag_css
         ),
         "project-realtime.svg": build_project_card(
-            202763, "pRtClip", "Chat App & Wp (Live Demos)", "Real-time & encrypted messaging live on Vercel",
-            "Next.js • TypeScript • Tailwind", "#2dd4bf", rt_icon,
+            202763, "pRtClip", "AETHER • Encrypted Messenger", "Privacy-first 1-to-1 chat, voice notes & reactions",
+            "React • WebSockets • Web Audio", "#2dd4bf", rt_icon,
             draw_champagne_toast(396, 174, 0.7) + draw_badge_2027(42, 180, 0.7), rt_css
         ),
         "project-workflow.svg": build_project_card(
-            202764, "pWfClip", "Amal ERP & Kotlin Workflow", "Automated task reminder agent & Android workflows",
-            "Kotlin • TypeScript • Automation", "#4ade80", wf_icon,
+            202764, "pWfClip", "AMAL • Voice AI Reminder", "Voice comment -> Gemini schedules 3 due alarms",
+            "React • TypeScript • Fastify • Gemini", "#4ade80", wf_icon,
             draw_firework(400, 174, "#4ade80", "#fef08a", 0.72, -2.0, 3.5) + draw_party_balloons(38, 174, 0.7), ""
         ),
     }
