@@ -160,6 +160,7 @@
 | 📐 **BOQ-from-CAD** | Extracts Bill of Quantities directly from CAD model files | Python, CAD Parsing | [Repository ↗](https://github.com/Ajeesh-iv/BOQ-from-cad) |
 | 🤖 **Amal Reminder &amp; Workflow** | ERP task reminder agent &amp; Android workflow automation | Kotlin, TypeScript | [ERP Agent ↗](https://github.com/Ajeesh-iv/amal-reminder-agent) • [Workflow](https://github.com/Ajeesh-iv/Workflow-) |
 | 📊 **A2A Computers Dashboard** | End-to-end sales and service operations dashboard | JavaScript, Web | [Repository ↗](https://github.com/Ajeesh-iv/A2A-Computers) |
+| ⚡ **Personal Dev Hub** | Automated daily engineering journal, AI prompt vault, live tech pulse &amp; portfolio tracker | Python, GitHub Actions, PowerShell | [Repository ↗](https://github.com/Ajeesh-iv/personal-dev-hub) |
 
 <div align="center">
   <img src="./assets/snow-divider.svg" width="100%" alt="New Year Divider" />
@@ -216,6 +217,7 @@
   <br />
 
 - **Connected Repository:** [`Ajeesh-iv/Ajeesh-iv`](https://github.com/Ajeesh-iv/Ajeesh-iv) (`main` branch)
+- **Personal Dev Hub Workspace:** [`Ajeesh-iv/personal-dev-hub`](https://github.com/Ajeesh-iv/personal-dev-hub) — daily engineering journal, AI prompt vault, live tech radar &amp; automated 10+/day sync
 - **Automated Updates:** [`.github/workflows/update-profile.yml`](https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml) keeps `countdown-2027.svg`, `activity-bar.svg`, `stats-hud.svg`, `id-card.svg`, and `winter-snake.svg` synced hourly and on every push.
 - **Quick Local Commit &amp; Push:** Run `.\push.cmd "your commit message"` to commit, rebase cleanly, and push in one command.
 - **Manual Workflow Dispatch:** [Run Sync Workflow ↗](https://github.com/Ajeesh-iv/Ajeesh-iv/actions/workflows/update-profile.yml) • [Commit Log ↗](https://github.com/Ajeesh-iv/Ajeesh-iv/commits/main)
