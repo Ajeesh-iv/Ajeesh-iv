@@ -28,7 +28,7 @@ FALLBACK_DATA: dict[str, Any] = {
     "stars": 26,
     "forks": 0,
     "followers": 3,
-    "contribs": 116,
+    "contribs": 119,
     "active_days": 25,
     "longest_streak": 4,
     "current_streak": 4,
@@ -40,31 +40,32 @@ FALLBACK_DATA: dict[str, Any] = {
         ("2026-12-17", 0), ("2026-12-18", 1), ("2026-12-19", 1), ("2026-12-20", 4),
         ("2026-12-21", 1), ("2026-12-22", 1), ("2026-12-23", 1), ("2026-12-24", 4),
         ("2026-12-25", 5), ("2026-12-26", 4), ("2026-12-27", 4), ("2026-12-28", 5),
-        ("2026-12-29", 3), ("2026-12-30", 16),
+        ("2026-12-29", 3), ("2026-12-30", 19),
     ],
     "top_langs": [
-        ("Kotlin", 48.8, "#a78bfa"),
-        ("TypeScript", 22.0, "#38bdf8"),
-        ("HTML", 13.3, "#fb7185"),
-        ("JavaScript", 10.6, "#fbbf24"),
-        ("CSS", 4.2, "#2dd4bf"),
-        ("Python", 1.1, "#4ade80"),
+        ("TypeScript", 47.2, "#38bdf8"),
+        ("Kotlin", 27.9, "#a78bfa"),
+        ("JavaScript", 10.0, "#fbbf24"),
+        ("HTML", 7.7, "#fb7185"),
+        ("CSS", 2.9, "#2dd4bf"),
+        ("Python", 2.5, "#4ade80"),
     ],
     "recent_repos": [
-        {"name": "personal-dev-hub", "lang": "TypeScript", "pushed": "Dec 30", "desc": "Personal Developer Hub"},
-        {"name": "Ajeesh-iv", "lang": "PowerShell", "pushed": "Dec 30", "desc": "New Year 2027 Profile"},
+        {"name": "personal-dev-hub", "lang": "Python", "pushed": "Dec 31", "desc": "Personal AI & Dev Command Hub"},
+        {"name": "Ajeesh-iv", "lang": "PowerShell", "pushed": "Dec 31", "desc": "New Year 2027 Profile"},
         {"name": "can-ai-cook", "lang": "TypeScript", "pushed": "Dec 28", "desc": "Fridge to Fork AI App"},
     ],
-    "updated_utc": "Dec 30 UTC",
+    "updated_utc": "Dec 31 UTC",
 }
 
 LANG_COLORS = {
-    "Kotlin": "#a78bfa",
     "TypeScript": "#38bdf8",
-    "HTML": "#fb7185",
+    "Kotlin": "#a78bfa",
     "JavaScript": "#fbbf24",
+    "HTML": "#fb7185",
     "CSS": "#2dd4bf",
     "Python": "#4ade80",
+    "PowerShell": "#60a5fa",
 }
 
 
@@ -672,7 +673,7 @@ def build_countdown_2027() -> str:
     <circle cx="274" cy="40" r="4" fill="#4ade80"/>
     <text x="456" y="44" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="12.5" font-weight="700">2027 NEW YEAR COUNTDOWN • LIVE 12:00 AM IST</text>
     {boxes_svg}
-    <text x="450" y="159" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10">{esc(subtitle)}</text>
+    <text x="450" y="155" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="10">{esc(subtitle)}</text>
 
     {celebration_particles_layer(w, h, seed=20270, count=24)}
     {newyear_frame_layer(w, h, scale=0.95, show_lights=True, top_thick=9, bot_thick=9)}
@@ -766,9 +767,9 @@ def build_hero_banner(data: dict[str, Any]) -> str:
 
     <!-- Center: Recruiter-Ready Hero Badge -->
     <g class="anim-float">
-      <rect x="206" y="44" width="488" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
-      <circle cx="226" cy="58" r="4" fill="#4ade80"/>
-      <text x="462" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.8" font-weight="700">OPEN TO HIRE • AI PROMPT ENGINEER &amp; WEB DEVELOPER</text>
+      <rect x="200" y="44" width="500" height="28" rx="14" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.72" stroke-width="1.2"/>
+      <circle cx="220" cy="58" r="4" fill="#4ade80"/>
+      <text x="458" y="62" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10.8" font-weight="700">NEURAL PROMPT &amp; WEB ARCHITECT • AVAILABLE FOR HIRE</text>
     </g>
 
     <!-- Main Greeting + Rotating New Year Starburst -->
@@ -782,16 +783,18 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.6" font-weight="500">AI Prompt Engineering, LLM Integration &amp; Interactive Web Apps</text>
-    <rect x="668" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.4" font-weight="500">AI Prompt Engineer • Next-Gen Web &amp; Kotlin Android Apps</text>
+    <rect x="656" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
-    <rect x="176" y="190" width="548" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
-    <text x="256" y="211" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.5">{data['repos']} Public Repos</text>
-    <circle cx="334" cy="207" r="2" fill="#fbbf24"/>
-    <text x="420" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.5">{data['contribs']} Contributions</text>
-    <circle cx="508" cy="207" r="2" fill="#4ade80"/>
-    <text x="610" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.5">7+ Live Apps • Nagercoil, IN</text>
+    <rect x="166" y="190" width="568" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
+    <text x="242" y="211" text-anchor="middle" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.2">{data['repos']} Public Repos</text>
+    <circle cx="316" cy="207" r="2" fill="#fbbf24"/>
+    <text x="394" y="211" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.2">{data['contribs']} Contributions</text>
+    <circle cx="472" cy="207" r="2" fill="#4ade80"/>
+    <text x="536" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.2">7 Live Apps</text>
+    <circle cx="600" cy="207" r="2" fill="#f472b6"/>
+    <text x="664" y="211" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="11.2">Nagercoil, IN</text>
 
     {celebration_particles_layer(w, h, seed=20271, count=36)}
     {newyear_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=11, bot_thick=11)}
@@ -906,8 +909,8 @@ def build_card_interfaces() -> str:
       </g>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">Chain-of-Thought, ReAct loops, Gemini &amp; Claude APIs</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">with structured JSON GenAI pipelines. ↗ Live Portfolio</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">System Prompts, CoT, ReAct &amp; Structured JSON</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Gemini, Claude &amp; OpenAI Orchestration ↗</text>
 
     {draw_champagne_toast(394, 214, 0.72)}
     {draw_party_balloons(38, 212, 0.78)}
@@ -946,7 +949,7 @@ def build_card_mindset() -> str:
   <g clip-path="url(#mindClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(386, 48, "#f472b6", "#fbbf24", 0.72, -1.2, 3.8)}
-    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Interactive Web &amp; Mobile Apps</text>
+    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Interactive Web UI &amp; Kotlin Mobile</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
@@ -964,13 +967,13 @@ def build_card_mindset() -> str:
 
     <g>
       <circle cx="88" cy="100" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">AI</text>
+      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">WEB</text>
       <circle cx="88" cy="144" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
-      <text x="88" y="148" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="9.5">UI</text>
+      <text x="88" y="148" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="8.5" font-weight="700">UX</text>
       <circle cx="350" cy="100" r="14" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
-      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="9.5">API</text>
+      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="8.5" font-weight="700">3D</text>
       <circle cx="350" cy="144" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
-      <text x="350" y="148" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="9.5">OPS</text>
+      <text x="350" y="148" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8.5" font-weight="700">APK</text>
     </g>
 
     <g class="core-orb">
@@ -978,8 +981,8 @@ def build_card_mindset() -> str:
       <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="800">2027</text>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">React, TypeScript, Vite, GPU CSS transitions,</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">WebSockets, MongoDB &amp; Kotlin Android. ↗ View Repos</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">React, TypeScript, CSS Masks, Three.js &amp; Web Audio</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">MongoDB &amp; Kotlin Jetpack Compose Android ↗</text>
 
     {draw_badge_2027(48, 224, 0.72)}
     {draw_firework(396, 214, "#fbbf24", "#4ade80", 0.7, -0.8, 3.5)}
@@ -1013,13 +1016,13 @@ def build_tech_orbit() -> str:
 
     groups = [
         (icon_bolt, "AI PROMPT & LLM SYSTEMS", 58, "#fef08a", [
-            ("Prompt Eng.", "#fbbf24"), ("Gemini / Claude", "#38bdf8"), ("ReAct / CoT", "#f472b6"), ("Agent Loops", "#a78bfa"),
+            ("Prompt Eng.", "#fbbf24"), ("Gemini / Claude", "#38bdf8"), ("ReAct & CoT", "#f472b6"), ("Tool Calling", "#a78bfa"),
         ]),
-        (icon_chip, "FRONTEND & INTERACTIVE UI", 132, "#7dd3fc", [
-            ("React", "#38bdf8"), ("TypeScript", "#60a5fa"), ("Tailwind CSS", "#2dd4bf"), ("HTML5 / CSS3", "#fbbf24"),
+        (icon_chip, "FRONTEND & INTERACTIVE WEB", 132, "#7dd3fc", [
+            ("React & Vite", "#38bdf8"), ("TypeScript", "#60a5fa"), ("Tailwind CSS", "#2dd4bf"), ("HTML5 / CSS3", "#fbbf24"),
         ]),
-        (icon_cloud, "BACKEND, MOBILE & DATA", 206, "#5eead4", [
-            ("Kotlin", "#a78bfa"), ("Node / Fastify", "#4ade80"), ("MongoDB", "#4ade80"), ("Vite / Git", "#fb7185"),
+        (icon_cloud, "MOBILE, BACKEND & DATA", 206, "#5eead4", [
+            ("Kotlin Android", "#a78bfa"), ("Python / Node", "#4ade80"), ("MongoDB", "#4ade80"), ("Three.js / Git", "#fb7185"),
         ]),
     ]
 
@@ -1032,15 +1035,15 @@ def build_tech_orbit() -> str:
         )
         x = 384
         for label, accent in items:
-            pw = max(86, int(len(label) * 7.5 + 26))
+            pw = max(78, int(len(label) * 6.8 + 26))
             dl = -0.35 * idx
             pills_svg.append(
                 f'<rect class="pill-anim" style="--dl:{dl:.2f}s" x="{x}" y="{y+10}" width="{pw}" height="28" rx="8" '
                 f'fill="#131c2e" stroke="{accent}" stroke-width="1.2"/>'
                 f'<circle cx="{x+13}" cy="{y+24}" r="3.2" fill="{accent}"/>'
-                f'<text x="{x+23}" y="{y+28}" fill="#f1f5f9" font-family="\'Segoe UI\', sans-serif" font-size="11.5" font-weight="600">{esc(label)}</text>'
+                f'<text x="{x+22}" y="{y+28}" fill="#f1f5f9" font-family="\'Segoe UI\', sans-serif" font-size="11.2" font-weight="600">{esc(label)}</text>'
             )
-            x += pw + 10
+            x += pw + 8
             idx += 1
 
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1159,9 +1162,9 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
     )
 
     skills = [
-        ("AI Prompt Engineering & LLM Integration", 94, 470, "#fbbf24", "#fef08a", 214),
-        ("React, TypeScript & Interactive Web UI", 91, 455, "#38bdf8", "#a78bfa", 252),
-        ("Kotlin Android, Fastify & MongoDB", 86, 430, "#4ade80", "#38bdf8", 290),
+        ("AI Prompt Eng. & LLM Integration (Gemini / Claude / CoT)", 94, 470, "#fbbf24", "#fef08a", 214),
+        ("Next-Gen Web & UI Motion (React / TS / HTML5 / CSS3)", 91, 455, "#38bdf8", "#a78bfa", 252),
+        ("Kotlin Android, MongoDB & Python Automation", 86, 430, "#4ade80", "#38bdf8", 290),
     ]
     skill_bars = []
     for label, pct, fill_w, c1, c2, sy in skills:
@@ -1360,8 +1363,8 @@ def build_all_project_cards() -> dict[str, str]:
             draw_party_balloons(398, 172, 0.74) + draw_firework(36, 178, "#f472b6", "#fbbf24", 0.65, -1.3, 3.8), rag_css
         ),
         "project-realtime.svg": build_project_card(
-            202763, "pRtClip", "AETHER • Encrypted Messenger", "Privacy-first 1-to-1 chat, voice notes & reactions",
-            "React • WebSockets • Web Audio", "#2dd4bf", rt_icon,
+            202763, "pRtClip", "AETHER • Encrypted Messenger", "Privacy-first 1-to-1 E2E chat, voice & reactions",
+            "React • WebSockets • Kotlin APK", "#2dd4bf", rt_icon,
             draw_champagne_toast(396, 174, 0.7) + draw_badge_2027(42, 180, 0.7), rt_css
         ),
         "project-workflow.svg": build_project_card(
@@ -1531,18 +1534,27 @@ def build_stats_hud(data: dict[str, Any]) -> str:
     offset = 0.0
     donut_segs = []
     lang_rows = []
-    for idx, (lname, pct, lcol) in enumerate(data["top_langs"][:5]):
+    shown_langs = list(data["top_langs"][:6])
+    shown_pct_total = 0.0
+    for idx, (lname, pct, lcol) in enumerate(shown_langs):
         seg = (pct / 100.0) * circ
         donut_segs.append(
             f'<circle cx="0" cy="0" r="{r}" fill="none" stroke="{lcol}" stroke-width="12" '
-            f'stroke-dasharray="{max(2.0, seg - 1.5):.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" stroke-linecap="butt"/>'
+            f'stroke-dasharray="{max(1.5, seg - 1.2):.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" stroke-linecap="butt"/>'
         )
         offset += seg
-        ry = 110 + idx * 28
+        shown_pct_total += pct
+        ry = 102 + idx * 24
         lang_rows.append(
-            f'<circle cx="48" cy="{ry}" r="4.5" fill="{lcol}"/>'
-            f'<text x="60" y="{ry+4}" fill="#e2e8f0" font-family="\'Segoe UI\', sans-serif" font-size="11.5" font-weight="600">{esc(lname)}</text>'
-            f'<text x="176" y="{ry+4}" text-anchor="end" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="11">{pct:.1f}%</text>'
+            f'<circle cx="48" cy="{ry}" r="4.2" fill="{lcol}"/>'
+            f'<text x="60" y="{ry+4}" fill="#e2e8f0" font-family="\'Segoe UI\', sans-serif" font-size="11.2" font-weight="600">{esc(lname)}</text>'
+            f'<text x="176" y="{ry+4}" text-anchor="end" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="10.8">{pct:.1f}%</text>'
+        )
+    if shown_pct_total < 99.6:
+        rem_seg = ((100.0 - shown_pct_total) / 100.0) * circ
+        donut_segs.append(
+            f'<circle cx="0" cy="0" r="{r}" fill="none" stroke="#475569" stroke-width="12" '
+            f'stroke-dasharray="{max(1.5, rem_seg - 1.0):.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" stroke-linecap="butt"/>'
         )
 
     trophy_icons = [
@@ -1556,7 +1568,7 @@ def build_stats_hud(data: dict[str, Any]) -> str:
         (trophy_icons[0], "20+ Repos", f"{data['repos']} Public", "#fbbf24"),
         (trophy_icons[1], "Star Magnet", f"{data['stars']} Stars", "#f472b6"),
         (trophy_icons[2], "2027 Ready", f"{data['contribs']} Contribs", "#38bdf8"),
-        (trophy_icons[3], "Polyglot", "6+ Stacks", "#4ade80"),
+        (trophy_icons[3], "Live Deployed", "7 Portfolio Apps", "#4ade80"),
     ]
     trophy_svg = []
     for idx, (icon, title, sub, col) in enumerate(trophies):
@@ -1750,6 +1762,97 @@ def build_footer_snow() -> str:
 </svg>"""
 
 
+def build_credentials_board() -> str:
+    """Visual Academic Education & All 7 Verified Certifications showcase SVG."""
+    w, h = 900, 320
+    css = ny_shared_css(h) + """
+    @keyframes certGlow {
+      0%, 100% { stroke-opacity: 0.42; }
+      50%      { stroke-opacity: 0.92; }
+    }
+    .cert-glow { animation: certGlow 3.6s ease-in-out var(--dl, 0s) infinite; }"""
+
+    certs_left = [
+        ("Claude Cowork", "Anthropic AI Academy • ANTH-COWORK-882", "#fbbf24"),
+        ("Prompt Design in Vertex AI", "Google Cloud • GCP-VAI-2026", "#38bdf8"),
+        ("Prompt Eng. for Generative AI", "Generative AI Track • PE-GAI-501", "#f472b6"),
+        ("LLM Integration & Agents", "AI App Engineering • LLM-INT-770", "#a78bfa"),
+    ]
+    certs_right = [
+        ("CRUD Operations in MongoDB", "MongoDB University • MDB-CRUD-941", "#4ade80"),
+        ("Modern Responsive Web Dev", "Frontend Architecture • WEB-DEV-330", "#38bdf8"),
+        ("Digital Application Fund. (STEM)", "STEM Accredited • STEM-DAF-102", "#fbbf24"),
+    ]
+
+    cert_items: list[str] = []
+    for idx, (title, sub, col) in enumerate(certs_left):
+        cy = 104 + idx * 41
+        dl = -0.35 * idx
+        cert_items.append(
+            f'<rect class="cert-glow" style="--dl:{dl:.2f}s" x="332" y="{cy}" width="256" height="35" rx="8" fill="#131c2e" stroke="{col}" stroke-width="1.1"/>'
+            f'<circle cx="345" cy="{cy+13}" r="3.2" fill="{col}"/>'
+            f'<text x="355" y="{cy+16}" fill="#f8fafc" font-family="\'Segoe UI\', sans-serif" font-size="11" font-weight="700">{esc(title)}</text>'
+            f'<text x="355" y="{cy+29}" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="8.6">{esc(sub)}</text>'
+        )
+    for idx, (title, sub, col) in enumerate(certs_right):
+        cy = 104 + idx * 41
+        dl = -0.35 * (idx + 4)
+        cert_items.append(
+            f'<rect class="cert-glow" style="--dl:{dl:.2f}s" x="598" y="{cy}" width="256" height="35" rx="8" fill="#131c2e" stroke="{col}" stroke-width="1.1"/>'
+            f'<circle cx="611" cy="{cy+13}" r="3.2" fill="{col}"/>'
+            f'<text x="621" y="{cy+16}" fill="#f8fafc" font-family="\'Segoe UI\', sans-serif" font-size="11" font-weight="700">{esc(title)}</text>'
+            f'<text x="621" y="{cy+29}" fill="#94a3b8" font-family="\'Fira Code\', monospace" font-size="8.6">{esc(sub)}</text>'
+        )
+
+    # Bottom right summary slot matching height
+    cert_items.append(
+        '<rect x="598" y="227" width="256" height="35" rx="8" fill="#0f291e" stroke="#4ade80" stroke-opacity="0.7" stroke-width="1.2"/>'
+        '<circle cx="611" cy="244" r="3.5" fill="#4ade80"/>'
+        '<text x="622" y="242" fill="#4ade80" font-family="\'Fira Code\', monospace" font-size="10.2" font-weight="700">ALL 7 CREDENTIALS VERIFIED</text>'
+        '<text x="622" y="254" fill="#cbd5e1" font-family="\'Fira Code\', monospace" font-size="8.6">4 AI &amp; LLM  •  3 Web, NoSQL &amp; STEM</text>'
+    )
+
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>{ny_shared_defs(w, h, "credClip", 16)}</defs>
+  <style>{css}</style>
+  <g clip-path="url(#credClip)">
+    <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
+
+    <circle cx="48" cy="48" r="4.2" fill="#4ade80"/>
+    <text x="60" y="52" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12.5" font-weight="700">ACADEMIC FOUNDATION &amp; VERIFIED CERTIFICATIONS</text>
+    <rect x="650" y="37" width="216" height="22" rx="11" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="758" y="52" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10">S.T. HINDU COLLEGE • 07 CERTS</text>
+
+    <!-- Left Panel: Collegiate Education & Research -->
+    <rect x="34" y="66" width="272" height="212" rx="13" fill="#0d1526" stroke="#1e293b"/>
+    <text x="50" y="88" fill="#7dd3fc" font-family="'Fira Code', monospace" font-size="11.2" font-weight="700">EDUCATION &amp; RESEARCH</text>
+
+    <rect x="46" y="102" width="248" height="78" rx="9" fill="#131c2e" stroke="#38bdf8" stroke-opacity="0.52"/>
+    <text x="58" y="119" fill="#4ade80" font-family="'Fira Code', monospace" font-size="9" font-weight="700">EDU-01 • FOUNDATIONAL DEGREE</text>
+    <text x="58" y="137" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="13.5" font-weight="800">S.T. Hindu College</text>
+    <text x="58" y="153" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="10.2">Nagercoil, Tamil Nadu, India</text>
+    <text x="58" y="169" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="9.2">Comp. Logic • Algorithms • Data Struct.</text>
+
+    <rect x="46" y="188" width="248" height="78" rx="9" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.52"/>
+    <text x="58" y="205" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="9" font-weight="700">EDU-02 • ACTIVE SPECIALIZATION</text>
+    <text x="58" y="223" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="800">AI &amp; Next-Gen Web Eng.</text>
+    <text x="58" y="239" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="10.2">Autonomous Research &amp; Dev Community</text>
+    <text x="58" y="255" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="9.2">LLM Tuning • Agents • Token Economics</text>
+
+    <!-- Right Panel: All 7 Certifications -->
+    <rect x="318" y="66" width="548" height="212" rx="13" fill="#0d1526" stroke="#1e293b"/>
+    <text x="334" y="88" fill="#fef08a" font-family="'Fira Code', monospace" font-size="11.2" font-weight="700">VERIFIED CERTIFICATIONS (AI/LLM + WEB/DB)</text>
+    {''.join(cert_items)}
+
+    {draw_firework(872, 260, "#fbbf24", "#38bdf8", 0.65, -0.8, 3.6)}
+    {draw_party_balloons(22, 258, 0.72)}
+    {celebration_particles_layer(w, h, seed=202711, count=26)}
+    {newyear_frame_layer(w, h, scale=1.02, show_lights=True, top_thick=10, bot_thick=10)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#nyGoldBorder)" stroke-width="1.5"/>
+</svg>"""
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     data = fetch_live_github_data()
@@ -1762,6 +1865,7 @@ def main() -> None:
         "card-interfaces.svg": build_card_interfaces(),
         "card-mindset.svg": build_card_mindset(),
         "tech-orbit.svg": build_tech_orbit(),
+        "credentials-board.svg": build_credentials_board(),
         "id-card.svg": build_id_card(data, avatar_uri),
         "activity-bar.svg": build_activity_bar(data),
         "stats-hud.svg": build_stats_hud(data),
