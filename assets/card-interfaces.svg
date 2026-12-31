@@ -135,8 +135,8 @@
       </g>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">System Prompts, CoT, ReAct &amp; Structured JSON</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Gemini, Claude &amp; OpenAI Orchestration ↗</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">System Prompts, CoT, ReAct &amp; Evaluation</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Claude 3.7, Gemini Vertex AI &amp; OpenAI ↗</text>
 
     
   <g transform="translate(394,214) scale(0.72)">

@@ -191,8 +191,8 @@
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.4" font-weight="500">AI Prompt Engineer • Next-Gen Web &amp; Kotlin Android Apps</text>
-    <rect x="656" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.4" font-weight="500">AI Prompt Engineer • LLM Integration • Interactive Web Apps</text>
+    <rect x="658" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
     <rect x="166" y="190" width="568" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
@@ -202,7 +202,7 @@
     <circle cx="472" cy="207" r="2" fill="#4ade80"/>
     <text x="536" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.2">7 Live Apps</text>
     <circle cx="600" cy="207" r="2" fill="#f472b6"/>
-    <text x="664" y="211" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="11.2">Nagercoil, IN</text>
+    <text x="664" y="211" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="11.2">Nagercoil, TN</text>
 
     <g class="ny-particles" pointer-events="none">
   <g class="cf-a" style="--d:9.99s;--dl:-9.17s;" opacity="0.78"><g transform="translate(182,0)"><g class="cf-spin"><rect x="-2.6" y="-1.2" width="5.3" height="2.3" rx="1" fill="#fbbf24"/></g></g></g>

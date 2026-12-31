@@ -783,8 +783,8 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     </g>
 
     <!-- Subtitle + Blinking Caret -->
-    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.4" font-weight="500">AI Prompt Engineer • Next-Gen Web &amp; Kotlin Android Apps</text>
-    <rect x="656" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
+    <text x="442" y="166" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.4" font-weight="500">AI Prompt Engineer • LLM Integration • Interactive Web Apps</text>
+    <rect x="658" y="152" width="8" height="15" rx="2" fill="#fbbf24" class="caret"/>
 
     <!-- Telemetry Strip -->
     <rect x="166" y="190" width="568" height="33" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1"/>
@@ -794,7 +794,7 @@ def build_hero_banner(data: dict[str, Any]) -> str:
     <circle cx="472" cy="207" r="2" fill="#4ade80"/>
     <text x="536" y="211" text-anchor="middle" fill="#4ade80" font-family="'Fira Code', monospace" font-size="11.2">7 Live Apps</text>
     <circle cx="600" cy="207" r="2" fill="#f472b6"/>
-    <text x="664" y="211" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="11.2">Nagercoil, IN</text>
+    <text x="664" y="211" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="11.2">Nagercoil, TN</text>
 
     {celebration_particles_layer(w, h, seed=20271, count=36)}
     {newyear_frame_layer(w, h, scale=1.08, show_lights=True, top_thick=11, bot_thick=11)}
@@ -909,8 +909,8 @@ def build_card_interfaces() -> str:
       </g>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">System Prompts, CoT, ReAct &amp; Structured JSON</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Gemini, Claude &amp; OpenAI Orchestration ↗</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">System Prompts, CoT, ReAct &amp; Evaluation</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Claude 3.7, Gemini Vertex AI &amp; OpenAI ↗</text>
 
     {draw_champagne_toast(394, 214, 0.72)}
     {draw_party_balloons(38, 212, 0.78)}
@@ -949,7 +949,7 @@ def build_card_mindset() -> str:
   <g clip-path="url(#mindClip)">
     <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
     {draw_firework(386, 48, "#f472b6", "#fbbf24", 0.72, -1.2, 3.8)}
-    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Interactive Web UI &amp; Kotlin Mobile</text>
+    <text x="219" y="46" text-anchor="middle" fill="#7dd3fc" font-family="'Segoe UI', sans-serif" font-size="15.5" font-weight="700">Next-Gen Web &amp; Interactive UX</text>
 
     <rect x="44" y="60" width="350" height="124" rx="12" fill="#111a2e" stroke="#253554" stroke-width="1.2"/>
     <circle cx="219" cy="122" r="64" fill="url(#mindGlow)"/>
@@ -967,13 +967,13 @@ def build_card_mindset() -> str:
 
     <g>
       <circle cx="88" cy="100" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">WEB</text>
+      <text x="88" y="104" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="8.5" font-weight="700">CSS</text>
       <circle cx="88" cy="144" r="14" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
       <text x="88" y="148" text-anchor="middle" fill="#ddd6fe" font-family="monospace" font-size="8.5" font-weight="700">UX</text>
       <circle cx="350" cy="100" r="14" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
-      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="8.5" font-weight="700">3D</text>
+      <text x="350" y="104" text-anchor="middle" fill="#bbf7d0" font-family="monospace" font-size="8.5" font-weight="700">JS</text>
       <circle cx="350" cy="144" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
-      <text x="350" y="148" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8.5" font-weight="700">APK</text>
+      <text x="350" y="148" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="8.5" font-weight="700">APP</text>
     </g>
 
     <g class="core-orb">
@@ -981,8 +981,8 @@ def build_card_mindset() -> str:
       <text x="219" y="126" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="800">2027</text>
     </g>
 
-    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">React, TypeScript, CSS Masks, Three.js &amp; Web Audio</text>
-    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">MongoDB &amp; Kotlin Jetpack Compose Android ↗</text>
+    <text x="219" y="206" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="11.2">HTML5, CSS3 Masks, React, TS &amp; Web Audio API</text>
+    <text x="219" y="222" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.2">Spotlight Reveals, Canvas 2D &amp; Glassmorphism ↗</text>
 
     {draw_badge_2027(48, 224, 0.72)}
     {draw_firework(396, 214, "#fbbf24", "#4ade80", 0.7, -0.8, 3.5)}
@@ -1016,13 +1016,13 @@ def build_tech_orbit() -> str:
 
     groups = [
         (icon_bolt, "AI PROMPT & LLM SYSTEMS", 58, "#fef08a", [
-            ("Prompt Eng.", "#fbbf24"), ("Gemini / Claude", "#38bdf8"), ("ReAct & CoT", "#f472b6"), ("Tool Calling", "#a78bfa"),
+            ("System Prompts", "#fbbf24"), ("CoT & ReAct", "#38bdf8"), ("Claude / OpenAI", "#f472b6"), ("Gemini / Vertex", "#a78bfa"),
         ]),
-        (icon_chip, "FRONTEND & INTERACTIVE WEB", 132, "#7dd3fc", [
+        (icon_chip, "NEXT-GEN WEB & UX MOTION", 132, "#7dd3fc", [
             ("React & Vite", "#38bdf8"), ("TypeScript", "#60a5fa"), ("Tailwind CSS", "#2dd4bf"), ("HTML5 / CSS3", "#fbbf24"),
         ]),
-        (icon_cloud, "MOBILE, BACKEND & DATA", 206, "#5eead4", [
-            ("Kotlin Android", "#a78bfa"), ("Python / Node", "#4ade80"), ("MongoDB", "#4ade80"), ("Three.js / Git", "#fb7185"),
+        (icon_cloud, "DATA, MOBILE & SHIPPING", 206, "#5eead4", [
+            ("MongoDB", "#4ade80"), ("Kotlin Android", "#a78bfa"), ("Python / Node", "#4ade80"), ("Canvas / Audio", "#fb7185"),
         ]),
     ]
 
@@ -1030,20 +1030,20 @@ def build_tech_orbit() -> str:
     idx = 0
     for icon, title, y, tcolor, items in groups:
         pills_svg.append(
-            f'<g transform="translate(384, {y-11})">{icon}</g>'
-            f'<text x="402" y="{y}" fill="{tcolor}" font-family="\'Segoe UI\', sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">{esc(title)}</text>'
+            f'<g transform="translate(376, {y-11})">{icon}</g>'
+            f'<text x="394" y="{y}" fill="{tcolor}" font-family="\'Segoe UI\', sans-serif" font-size="12.2" font-weight="700" letter-spacing="0.4">{esc(title)}</text>'
         )
-        x = 384
+        x = 376
         for label, accent in items:
-            pw = max(78, int(len(label) * 6.8 + 26))
+            pw = max(78, int(len(label) * 6.4 + 22))
             dl = -0.35 * idx
             pills_svg.append(
                 f'<rect class="pill-anim" style="--dl:{dl:.2f}s" x="{x}" y="{y+10}" width="{pw}" height="28" rx="8" '
                 f'fill="#131c2e" stroke="{accent}" stroke-width="1.2"/>'
-                f'<circle cx="{x+13}" cy="{y+24}" r="3.2" fill="{accent}"/>'
-                f'<text x="{x+22}" y="{y+28}" fill="#f1f5f9" font-family="\'Segoe UI\', sans-serif" font-size="11.2" font-weight="600">{esc(label)}</text>'
+                f'<circle cx="{x+12}" cy="{y+24}" r="3" fill="{accent}"/>'
+                f'<text x="{x+20}" y="{y+28}" fill="#f1f5f9" font-family="\'Segoe UI\', sans-serif" font-size="10.8" font-weight="600">{esc(label)}</text>'
             )
-            x += pw + 8
+            x += pw + 7
             idx += 1
 
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1162,9 +1162,10 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
     )
 
     skills = [
-        ("AI Prompt Eng. & LLM Integration (Gemini / Claude / CoT)", 94, 470, "#fbbf24", "#fef08a", 214),
-        ("Next-Gen Web & UI Motion (React / TS / HTML5 / CSS3)", 91, 455, "#38bdf8", "#a78bfa", 252),
-        ("Kotlin Android, MongoDB & Python Automation", 86, 430, "#4ade80", "#38bdf8", 290),
+        ("AI Prompt Eng. (System / CoT / ReAct / Eval)", 96, 480, "#fbbf24", "#fef08a", 194),
+        ("LLM Orchestration (Claude / Gemini / OpenAI / Tools)", 94, 470, "#f472b6", "#fbbf24", 226),
+        ("Next-Gen Web & UX Motion (HTML5 / CSS3 / React / TS)", 92, 460, "#38bdf8", "#a78bfa", 258),
+        ("MongoDB, SheetJS, Kotlin Android & Automation", 86, 430, "#4ade80", "#38bdf8", 290),
     ]
     skill_bars = []
     for label, pct, fill_w, c1, c2, sy in skills:
@@ -1173,13 +1174,13 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
         skill_bars.append(
             f'<defs>'
             f'<linearGradient id="{gid}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="{c1}"/><stop offset="100%" stop-color="{c2}"/></linearGradient>'
-            f'<clipPath id="{cid}"><rect x="325" y="{sy}" width="{fill_w}" height="8" rx="4"/></clipPath>'
+            f'<clipPath id="{cid}"><rect x="325" y="{sy}" width="{fill_w}" height="7" rx="3.5"/></clipPath>'
             f'</defs>'
-            f'<text x="325" y="{sy-7}" fill="#cbd5e1" font-family="\'Fira Code\', monospace" font-size="11.5">{esc(label)}</text>'
-            f'<text x="825" y="{sy-7}" text-anchor="end" fill="{c1}" font-family="\'Fira Code\', monospace" font-size="11.5" font-weight="700">{pct}%</text>'
-            f'<rect x="325" y="{sy}" width="500" height="8" rx="4" fill="#1e293b"/>'
-            f'<rect x="325" y="{sy}" width="{fill_w}" height="8" rx="4" fill="url(#{gid})"/>'
-            f'<g clip-path="url(#{cid})"><rect class="bar-shimmer" x="325" y="{sy}" width="90" height="8" fill="#ffffff" opacity="0.35"/></g>'
+            f'<text x="325" y="{sy-6}" fill="#cbd5e1" font-family="\'Fira Code\', monospace" font-size="10.8">{esc(label)}</text>'
+            f'<text x="825" y="{sy-6}" text-anchor="end" fill="{c1}" font-family="\'Fira Code\', monospace" font-size="10.8" font-weight="700">{pct}%</text>'
+            f'<rect x="325" y="{sy}" width="500" height="7" rx="3.5" fill="#1e293b"/>'
+            f'<rect x="325" y="{sy}" width="{fill_w}" height="7" rx="3.5" fill="url(#{gid})"/>'
+            f'<g clip-path="url(#{cid})"><rect class="bar-shimmer" x="325" y="{sy}" width="90" height="7" fill="#ffffff" opacity="0.35"/></g>'
         )
 
     return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -1237,20 +1238,20 @@ def build_id_card(data: dict[str, Any], avatar_uri: str) -> str:
       {draw_party_hat(184, 70, scale=0.72)}
     </g>
 
-    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12.5" font-weight="600">// CANDIDATE SNAPSHOT • AI &amp; WEB ARCHITECT</text>
-    <text x="325" y="86" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="800">Engineering Impact at a Glance</text>
+    <text x="325" y="60" fill="#fbbf24" font-family="'Fira Code', monospace" font-size="12" font-weight="600">// CANDIDATE DOSSIER • NAGERCOIL, TN, INDIA</text>
+    <text x="325" y="84" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="21" font-weight="800">AI Prompt Engineer &amp; Web Architect</text>
 
-    <rect x="325" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="342" y="134" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">@{esc(data['login'])}</text>
-    <text x="342" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">GitHub Handle</text>
+    <rect x="325" y="102" width="156" height="60" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="342" y="129" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">@{esc(data['login'])}</text>
+    <text x="342" y="149" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11">1K+ LinkedIn • IST</text>
 
-    <rect x="497" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="514" y="134" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['repos']} Repos • {data['stars']}★</text>
-    <text x="514" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Public Proof</text>
+    <rect x="497" y="102" width="156" height="60" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="514" y="129" fill="#4ade80" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">{data['repos']} Repos • {data['stars']}★</text>
+    <text x="514" y="149" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11">7 Live • 7 Certs</text>
 
-    <rect x="669" y="106" width="156" height="64" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
-    <text x="686" y="134" fill="#fbbf24" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800">{data['contribs']} Contribs</text>
-    <text x="686" y="155" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11.5">Last 12 Months</text>
+    <rect x="669" y="102" width="156" height="60" rx="12" fill="#131c2e" stroke="#253554" stroke-width="1.2"/>
+    <text x="686" y="129" fill="#fbbf24" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="800">{data['contribs']} Contribs</text>
+    <text x="686" y="149" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11">Last 12 Months</text>
 
     {''.join(skill_bars)}
 
@@ -1300,6 +1301,113 @@ def build_project_card(
     {ny_svg}
     {celebration_particles_layer(w, h, seed=seed, count=20)}
     {newyear_frame_layer(w, h, scale=0.82, show_lights=True, top_thick=10, bot_thick=10)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#nyGoldBorder)" stroke-width="1.5"/>
+</svg>"""
+
+
+def build_mini_project_card(
+    seed: int,
+    clip_id: str,
+    tag: str,
+    title: str,
+    line1: str,
+    line2: str,
+    stack: str,
+    accent: str,
+    icon_svg: str,
+) -> str:
+    """Compact 3-per-row clickable visual card for live deployments and GitHub suites."""
+    w, h = 288, 168
+    css = ny_shared_css(h)
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>{ny_shared_defs(w, h, clip_id, 14)}</defs>
+  <style>{css}</style>
+  <g clip-path="url(#{clip_id})">
+    <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
+    <circle cx="28" cy="40" r="3.2" fill="{accent}"/>
+    <text x="38" y="43.5" fill="{accent}" font-family="'Fira Code', monospace" font-size="8.6" font-weight="700">{esc(tag)}</text>
+
+    <rect x="22" y="54" width="46" height="46" rx="10" fill="#111a2e" stroke="{accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+    {icon_svg}
+
+    <text x="78" y="71" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800">{esc(title)}</text>
+    <text x="78" y="87" fill="#cbd5e1" font-family="'Segoe UI', sans-serif" font-size="9.6">{esc(line1)}</text>
+    <text x="78" y="100" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="9.6">{esc(line2)}</text>
+
+    <rect x="22" y="114" width="244" height="22" rx="6" fill="#131c2e" stroke="#253554"/>
+    <text x="144" y="128.5" text-anchor="middle" fill="#cbd5e1" font-family="'Fira Code', monospace" font-size="9.2">{esc(stack)}</text>
+
+    {draw_firework(264, 42, accent, "#fbbf24", 0.52, -0.7, 3.6)}
+    {celebration_particles_layer(w, h, seed=seed, count=14)}
+    {newyear_frame_layer(w, h, scale=0.68, show_lights=True, top_thick=8, bot_thick=8)}
+  </g>
+  <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" stroke="url(#nyGoldBorder)" stroke-width="1.4"/>
+</svg>"""
+
+
+def build_capabilities_pipeline() -> str:
+    """Visual 4-stage AI Prompt -> LLM -> Interactive Web -> Production flow diagram."""
+    w, h = 900, 225
+    css = ny_shared_css(h) + """
+    @keyframes nodePulse {
+      0%, 100% { stroke-opacity: 0.48; }
+      50%      { stroke-opacity: 0.96; }
+    }
+    .cap-card { animation: nodePulse 3.4s ease-in-out var(--dl, 0s) infinite; }"""
+
+    stages = [
+        (36, "#fbbf24", "01 • PROMPT DESIGN", "System Prompting", ["Chain-of-Thought", "Few-Shot", "ReAct Loop", "Eval Matrix"]),
+        (248, "#38bdf8", "02 • LLM ENGINE", "Model Orchestration", ["Claude 3.7", "Gemini Vertex", "OpenAI API", "JSON Tools"]),
+        (460, "#f472b6", "03 • INTERACTIVE UI", "Next-Gen Frontend", ["React / Vite", "TypeScript", "CSS Masks", "Web Audio"]),
+        (672, "#4ade80", "04 • DATA & SHIP", "Full-Stack Systems", ["MongoDB", "SheetJS / DB", "Kotlin App", "Vercel / GH"]),
+    ]
+
+    cards_svg: list[str] = []
+    for idx, (sx, col, step_tag, headline, pills) in enumerate(stages):
+        dl = -0.5 * idx
+        p_svg = []
+        for pidx, plabel in enumerate(pills):
+            px = sx + 12 + (pidx % 2) * 86
+            py = 122 + (pidx // 2) * 26
+            p_svg.append(
+                f'<rect x="{px}" y="{py}" width="82" height="20" rx="5" fill="#131c2e" stroke="{col}" stroke-opacity="0.45"/>'
+                f'<text x="{px+41}" y="{py+13}" text-anchor="middle" fill="#e2e8f0" font-family="\'Fira Code\', monospace" font-size="8.4">{esc(plabel)}</text>'
+            )
+        cards_svg.append(
+            f'<rect class="cap-card" style="--dl:{dl:.2f}s" x="{sx}" y="68" width="192" height="114" rx="11" fill="#0d1526" stroke="{col}" stroke-width="1.3"/>'
+            f'<text x="{sx+14}" y="86" fill="{col}" font-family="\'Fira Code\', monospace" font-size="9" font-weight="700">{esc(step_tag)}</text>'
+            f'<text x="{sx+14}" y="106" fill="#f8fafc" font-family="\'Segoe UI\', sans-serif" font-size="13.5" font-weight="800">{esc(headline)}</text>'
+            f'{"".join(p_svg)}'
+        )
+
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>{ny_shared_defs(w, h, "pipeClip", 16)}</defs>
+  <style>{css}</style>
+  <g clip-path="url(#pipeClip)">
+    <rect width="{w}" height="{h}" fill="url(#nyBg)"/>
+    <circle cx="48" cy="48" r="4.2" fill="#4ade80"/>
+    <text x="60" y="52" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12.5" font-weight="700">CORE ENGINEERING WORKFLOW • END-TO-END ARCHITECTURE</text>
+    <rect x="652" y="37" width="212" height="22" rx="11" fill="#131c2e" stroke="#fbbf24" stroke-opacity="0.6"/>
+    <text x="758" y="52" text-anchor="middle" fill="#fef08a" font-family="'Fira Code', monospace" font-size="10">AI PROMPT + INTERACTIVE WEB</text>
+
+    <!-- Animated Signal Bus Behind Stage Cards -->
+    <path id="capFlowPath" d="M 132,125 L 768,125" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+    <circle r="4.5" fill="#fef08a">
+      <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#capFlowPath"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#38bdf8">
+      <animateMotion dur="3.4s" begin="-1.7s" repeatCount="indefinite"><mpath href="#capFlowPath"/></animateMotion>
+    </circle>
+
+    {''.join(cards_svg)}
+
+    <text x="450" y="201" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="9.5">PROMPT DESIGN  --&gt;  LLM INTEGRATION  --&gt;  REACTIVE WEB UI  --&gt;  SHIPPED LIVE APPS</text>
+
+    {draw_firework(872, 192, "#fbbf24", "#38bdf8", 0.58, -1.1, 3.6)}
+    {draw_party_balloons(22, 192, 0.65)}
+    {celebration_particles_layer(w, h, seed=202712, count=22)}
+    {newyear_frame_layer(w, h, scale=1.0, show_lights=True, top_thick=9, bot_thick=9)}
   </g>
   <rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="16" stroke="url(#nyGoldBorder)" stroke-width="1.5"/>
 </svg>"""
@@ -1363,14 +1471,57 @@ def build_all_project_cards() -> dict[str, str]:
             draw_party_balloons(398, 172, 0.74) + draw_firework(36, 178, "#f472b6", "#fbbf24", 0.65, -1.3, 3.8), rag_css
         ),
         "project-realtime.svg": build_project_card(
-            202763, "pRtClip", "AETHER • Encrypted Messenger", "Privacy-first 1-to-1 E2E chat, voice & reactions",
-            "React • WebSockets • Kotlin APK", "#2dd4bf", rt_icon,
+            202763, "pRtClip", "AETHER • Encrypted Messenger", "Obsidian 1-to-1 E2E chat, voice notes & reactions",
+            "React • WebSockets • Web Audio", "#2dd4bf", rt_icon,
             draw_champagne_toast(396, 174, 0.7) + draw_badge_2027(42, 180, 0.7), rt_css
         ),
         "project-workflow.svg": build_project_card(
-            202764, "pWfClip", "AMAL • Voice AI Reminder", "Voice comment -> Gemini schedules 3 due alarms",
-            "React • TypeScript • Fastify • Gemini", "#4ade80", wf_icon,
+            202764, "pWfClip", "TypeBlast • Speed Typing Arcade", "Retro arcade WPM challenge & accuracy tracking",
+            "React • TypeScript • Tailwind CSS", "#4ade80", wf_icon,
             draw_firework(400, 174, "#4ade80", "#fef08a", 0.72, -2.0, 3.5) + draw_party_balloons(38, 174, 0.7), ""
+        ),
+        "mini-cardcraft.svg": build_mini_project_card(
+            202765, "mCcClip", "LIVE APP 05 • GENAI STUDIO ↗", "CardCraft AI",
+            "AI invitation & visiting card", "studio with 1,000+ styles",
+            "React • GenAI • Canvas", "#f472b6",
+            '<rect x="31" y="64" width="28" height="26" rx="4" fill="#311042" stroke="#f472b6" stroke-width="1.5"/>'
+            '<path d="M 38,77 L 45,70 L 52,77 L 45,84 Z" fill="#fef08a"/>'
+        ),
+        "mini-magai.svg": build_mini_project_card(
+            202766, "mMagClip", "LIVE APP 06 • EDITORIAL AI ↗", "Mag AI Publisher",
+            "Auto-formats stories & photos", "into multi-page PDF layouts",
+            "React • Editorial AI • PDF", "#fbbf24",
+            '<rect x="32" y="63" width="26" height="28" rx="3" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>'
+            '<line x1="37" y1="71" x2="53" y2="71" stroke="#fbbf24" stroke-width="2"/>'
+            '<line x1="37" y1="77" x2="53" y2="77" stroke="#38bdf8" stroke-width="1.5"/>'
+            '<line x1="37" y1="83" x2="48" y2="83" stroke="#94a3b8" stroke-width="1.5"/>'
+        ),
+        "mini-gamezone.svg": build_mini_project_card(
+            202767, "mGzClip", "LIVE APP 07 • ARCADE HUB ↗", "Game Zone Portal",
+            "Multiplayer .io, FPS & retro", "web games in responsive portal",
+            "React • Vite • Arcade UI", "#38bdf8",
+            '<rect x="30" y="67" width="30" height="20" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>'
+            '<circle cx="38" cy="77" r="2.5" fill="#fbbf24"/><circle cx="52" cy="75" r="2" fill="#4ade80"/><circle cx="52" cy="80" r="2" fill="#f472b6"/>'
+        ),
+        "mini-amal.svg": build_mini_project_card(
+            202768, "mAmalClip", "VOICE AI REPO • GITHUB ↗", "AMAL (VOX TASK)",
+            "Speak a task -> Gemini parses", "-> triggers 3 ringing alarms",
+            "React • TS • Fastify • Gemini", "#4ade80",
+            '<circle cx="45" cy="77" r="11" fill="#064e3b" stroke="#4ade80" stroke-width="1.6"/>'
+            '<path d="M 45,70 V 78 L 50,81" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>'
+        ),
+        "mini-coupleverse.svg": build_mini_project_card(
+            202769, "mCvClip", "3D VIRTUAL WORLD • REPO ↗", "CoupleVerse 3D",
+            "Private real-time 3D world", "with shared Rocketbox avatars",
+            "React • Three.js • SQLite", "#a78bfa",
+            '<polygon points="45,63 57,72 52,88 38,88 33,72" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.6"/>'
+            '<circle cx="45" cy="77" r="3" fill="#fef08a"/>'
+        ),
+        "mini-devhub.svg": build_mini_project_card(
+            202770, "mDhClip", "AUTOMATION & KOTLIN • HUB ↗", "Dev Hub & Android",
+            "AI prompt vault, live pulse &", "Kotlin 1:1 Chat / Workflow apps",
+            "Python • Kotlin • GH Actions", "#38bdf8",
+            '<path d="M 35,70 L 42,77 L 35,84 M 44,84 H 55" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>'
         ),
     }
 
@@ -1864,6 +2015,7 @@ def main() -> None:
         "snow-divider.svg": build_snow_divider(seed=77),
         "card-interfaces.svg": build_card_interfaces(),
         "card-mindset.svg": build_card_mindset(),
+        "capabilities-pipeline.svg": build_capabilities_pipeline(),
         "tech-orbit.svg": build_tech_orbit(),
         "credentials-board.svg": build_credentials_board(),
         "id-card.svg": build_id_card(data, avatar_uri),
